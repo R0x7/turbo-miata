@@ -1,0 +1,5 @@
+# TunerStudio tunes are ISO-8859-1 XML with CRLF line endings. Keep the bytes as they are, but still show diffs.
+*.msq -text diff
+# Datalogs are binary.
+*.mlg binary
+*.msl -text

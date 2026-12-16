@@ -1,0 +1,62 @@
+# Change log
+
+Every change to the car and the tune, newest first. Tune file details are in [tunes/README.md](tunes/README.md).
+
+## 2026-12-15
+
+- **Power goal set at about 200 hp, safety first.** Stay on wastegate spring pressure, no boost controller, conservative timing and a rich mixture in boost.
+- **Decision: keep the current 265 cc injectors for now.** Boost will be limited to what they can supply.
+- Block notes recorded: ring gaps were set larger than stock for turbo use; cold compression 155 / 152 / 155 / 162 psi (measured June 2025).
+- This repo created.
+
+## 2026-12-14
+
+- Parts and costs gathered from receipts (29 orders, July 2023 – July 2026). See [docs/parts-and-costs.md](docs/parts-and-costs.md).
+
+## 2026-12-13
+
+Full notes: [sessions/2026-12-13.md](sessions/2026-12-13.md)
+
+- VE raised around 500–1500 rpm × 45–70 kPa (×1.15, then ×1.10 on part of it) while chasing a hunting idle.
+- **Fuel pressure gauge removed** (kept seeping at the gauge thread). Feed line back to one continuous hose; no leaks.
+- Tune changes now made as dated `.msq` files (steps 1–7).
+- **Idle hunt fixed:** the idle RPM timing correction curve was backwards; mirrored it. Timing mode back to "Use Table".
+- Idle VE +10% (500–1500 rpm × 35–40 kPa) → warm idle AFR 14.0–14.2. Off-idle VE raised at 1500–2300 rpm × 30–50 kPa.
+- **Ignition timing set with a timing light: Trigger Angle -19.** CAS paint-marked to the head.
+- Step 7 loaded and burned: "Use Table" with Trigger Angle -19. Light at warm idle read ~13–14° BTDC against ~14° commanded.
+- **Alternator found not charging** (charge light on, belt tight, 12.5–13.5 V running with a charger connected).
+- Fan confirmed working; coolant reached 202°F at a long stationary idle.
+
+## 2026-12-11 → 12-13
+
+- **No-RPM fault fixed by fully charging the battery.**
+- Fluidampr yellow mark confirmed as true TDC (zip-tie test).
+- Timing found ~26° retarded; **Trigger Angle 10 → -15**; engine started.
+
+## 2026-12-11
+
+- **Inline fuel pressure gauge installed** in the feed hose. Key-on prime ~40 psi. Gauge-to-tee thread leaked; retightened, held ~33.5 psi.
+
+## 2026-12-02
+
+- Inline fuel pressure gauge picked out; no-start checklist reordered.
+
+## 2026-11-13
+
+- ECU identified as MSPNP-Pro MM9495. Oil pressure sensor, second coolant temp sensor and boost control solenoid kit are on hand, not installed.
+- AEM X-Series 30-0300 wideband already installed; it is the ECU's AFR input. The AMP wideband that came with the ECU order is a spare.
+- Corrected the record: 94–95 cars use a hot-wire MAF, not a vane AFM.
+- **GM IAT wired** into the MAF harness plug (pin 3 signal, pin 4 ground). MAF unplugged and kept as an air filter spacer.
+- **AEM wideband wired to the ECU:** white → old FM piggyback orange wire (on the factory Red/Blue O2 signal), brown → options pin A. Narrowband unplugged.
+- EGO 1 Port changed to O2 In, EGO algorithm to No correction. AFR (7.31–19.19) and GM IAT calibrations loaded. TPS recalibrated. Timing set to Fixed 10° for a timing check.
+- **No-start:** 0 RPM while cranking, empty tooth logger. Battery died.
+- Tune reviewed against the Oct 17 backup: trigger settings unchanged, so the no-start was hardware, wiring or battery.
+
+## 2026-11-05
+
+- Confirmed: GT2560R turbo, oil feed restrictor present, light wastegate spring, 93 octane.
+
+## 2026-10-17 and earlier
+
+- Firmware upgraded to MS3 1.6.1 (backup tune saved first).
+- Build as listed in [docs/build.md](docs/build.md): engine rebuilt (2024), turbo kit, fuel system, clutch, coolant reroute.

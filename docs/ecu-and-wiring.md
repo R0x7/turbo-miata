@@ -1,0 +1,117 @@
+# ECU and wiring
+
+## ECU
+
+| Item | Detail |
+|---|---|
+| Unit | **MSPNP-Pro MM9495** (AMP / DIYAutoTune MS3Pro plug-and-play for the 94–95 NA8 1.8, manual trans). Plugs into the factory harness |
+| Firmware | MS3 1.6.1 release (2024-11-11), signature MS3 Format 0592.13P. Upgraded 2026-10-17 |
+| Bought | July 2026 |
+| MAP sensor | Internal 4-bar (jumper J9 default) |
+| Tuning cable | M8 serial cable + USB-to-serial adapter (FTDI, 115200 baud) |
+| Software | TunerStudio MS Lite 3.3.01, project "BlueMiata". Live tune is `CurrentTune.msq`; logs go in `DataLogs` |
+| Jumpers | J4 VTPS (90–93 only), J5 tach out (95.5+), J6 fan (90–93 only), J9 MAP int/ext, J13 5V on DB9 pin 9 |
+
+Docs:
+
+- [AMP MM9495 install guide](https://ampenginemanagement.com/blogs/mspnp-pro-documentation/pro-mm9495-installation)
+- [DIYAutoTune product page](https://www.diyautotune.com/product/mspnppro-mm9495/)
+- [MS3Pro manual, firmware 1.6.1](https://cdn.shopify.com/s/files/1/0960/0014/7754/files/MS3Pro_User_Manual_Firmware_1.6.1_MSPNP.pdf) (pinouts defer to the install guide)
+
+## Rear option connector (26-pin)
+
+From the AMP MM9495 install page.
+
+| Pin | Function | Default | Notes |
+|---|---|---|---|
+| A | Sensor Ground | | **AEM brown wired here.** Shared ground for sensors |
+| B | Knock Sensor | | |
+| C | Analog Input 2 | | Planned: oil pressure signal |
+| D | Analog Input 1 | MAF | Planned: second coolant temp signal |
+| E | IAT | | |
+| F | External MAP Sensor | | |
+| G | CANL | | |
+| H | +5VRef | | Planned: oil pressure sensor 5 V |
+| I | CANH | | |
+| J | +12V Ignition | | Max 0.5 A |
+| K | Digital Freq. In 3 | | |
+| L | Digital Freq. In 2 | VSS | |
+| M | Digital In 1 | | Flex |
+| N | Digital In 2 | Clutch Signal | |
+| O | Digital In 12V (DI4) | | |
+| P | High Current 1 | | VVT |
+| Q | High Current 3 | Nitrous | |
+| R | High Current 2 | Boost Control | Planned: boost solenoid |
+| S | Ignition D Logic Level | | |
+| T | Injector H | | High Z or GPIO only |
+| U | Ignition C Logic Level | | |
+| V | Injector G | | High Z or GPIO only |
+| W | Ignition B Logic Level | | |
+| X | Injector F | | High Z or GPIO only |
+| Y | Ignition A Logic Level | | |
+| Z | Injector E | | High Z or GPIO only |
+
+Notes:
+
+- **There is no dedicated O2 input on this connector.** The wideband signal goes to the factory O2 signal wire.
+- The physical connector (wire side) is mirrored relative to AMP's diagram. Confirm pin A by continuity (~0 Ω) to MAF harness plug pin 4 (sensor ground).
+- Terminals insert from the wire side, locking tab toward the cavity notch, until they click. Tug-test each one.
+- **Sensor grounds:** pin A is shared by several sensors. Splice them together near the connector into one wire into pin A. Sensor grounds go to sensor ground, never chassis.
+- Factory ECU pin labels from Flyin' Miata docs ("2N", "2C") are Mazda terminal names and may not match labels on the MSPNP-Pro connectors. Identify wires by color and continuity.
+
+## Wideband: AEM 30-0300 power/IO harness (35-3430)
+
+Wired to the ECU 2026-11-13.
+
+| Wire | Function | Connected to |
+|---|---|---|
+| Red | Switched 12 V (5 A fuse) | Key-on 12 V |
+| Black | Power ground | Chassis ground |
+| White | 0–5 V analog output + | Old FM piggyback orange wire → factory **Red/Blue** O2 signal (ECU 2N) |
+| Brown | 0–5 V analog output − | Options connector **pin A** (sensor ground) |
+| Green/Black | AEMnet− / CANL | Unused, taped off |
+| White/Black | AEMnet+ / CANH | Unused, taped off |
+| Blue | RS-232 serial out | Unused, taped off |
+
+Calibration in the tune: linear, **0 V = 7.31 AFR, 5 V = 19.19 AFR** (AEM's 7.3125 + 2.375 × V). Matches the gauge at idle within ~0.05 AFR; off-idle agreement is still to confirm.
+
+The Flyin' Miata piggyback has been removed. Its orange wire was already spliced to the factory O2 signal wire, so it is reused for the AEM signal.
+
+## IAT
+
+GM open-element sensor, wired 2026-11-13 into the harness MAF plug:
+
+| MAF plug pin | Key-on reading | Use now |
+|---|---|---|
+| 1 | 11 V | MAF power, unused |
+| 2 | 0 | |
+| 3 | 5 V | **IAT signal** |
+| 4 | 0 | **IAT ground** (sensor ground) |
+| 5 | 0 | |
+
+Calibration: GM values (−40 °C 100,700 Ω / 30 °C 2,238 Ω / 99 °C 177 Ω), bias 2490 Ω.
+
+Still to do: fit a proper adapter pigtail, Ballenger CONN-86059 (Yazaki 090II 5-way with male terminals; plugs into the harness MAF plug).
+
+## Tune settings (confirmed in the .msq)
+
+| Setting | Value |
+|---|---|
+| Fuel and ignition algorithm | Speed Density (secondary algorithms disabled) |
+| Spark mode | **4G63** (the MS3 mode for the Miata NA CAS), wasted spark, noise filters off |
+| Trigger Angle / Offset | **-19** (was 10 until 2026-12-13). Each point moves timing about 1°; lowering it advances. Only meant to adjust ±20°; anything beyond that should come from rotating the CAS |
+| Injectors | 265 cc, required fuel 11.8 ms, 4 cylinders, fully sequential |
+| Dead-time curve | 1.935 / 1.410 / 1.115 / 0.915 / 0.850 / 0.785 ms at 8 / 10 / 12 / 14 / 15 / 16 V |
+| EGO | Wide band, 1 sensor, port O2 In, **no correction** (closed loop off for VE tuning) |
+| Boost control | Off |
+| Overboost cut | Fuel + spark at 191 kPa (~13 psi). Lower to ~170 kPa for first boost |
+| Rev limit | Coolant-based: 4500 rpm cold → 6000 rpm warm, progressive retard + fuel cut |
+| Idle | PWM valve, closed loop (Kp 65 / Ki 155 / Kd 15). Targets 1,100 rpm cold → 950 rpm at 160–210°F. Closed duty 10.2% |
+| Idle advance | On: 14° at 35 kPa and above, up to 30° at 20 kPa |
+| Idle timing assist | Closed loop, on. Curve: +5 / +4 / +3 / +2.5 / 0 / -1 / -2 / -3° over -400 … +300 rpm from target (corrected 2026-12-13) |
+| Cranking timing | 10° |
+| Fixed timing value | 10° (used only for timing-light checks) |
+| TPS | Min 116, max 780 |
+| Fan | On, PWM Out 2 |
+
+A key-on, engine-off AFR reading of ~18 is expected (the sensor sees air), as long as it matches the AEM gauge.

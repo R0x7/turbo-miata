@@ -1,0 +1,119 @@
+# Build sheet
+
+What's on the car. ECU and wiring details are in [ecu-and-wiring.md](ecu-and-wiring.md).
+
+## Vehicle
+
+| Item | Detail |
+|---|---|
+| Car | 1994 Mazda Miata (NA, 1.8L) |
+| Fuel | 93 octane pump gas |
+| Where it's tuned | Southern California, ~850 ft (close enough to sea level; ~101 kPa baro assumption is fine) |
+| Power goal | **About 200 hp, safety first.** The exact number doesn't matter; conservative beats pushing it |
+| Boost plan | Wastegate spring only (~7 psi, roughly 200 crank / 170 wheel hp), no boost controller, conservative timing and a rich mixture in boost |
+
+### Injector limit
+
+The 265 cc injectors reach 85% duty at roughly 150–175 crank hp and are flat out at roughly 190–205 (estimates, assuming rated fuel pressure). Flyin' Miata rates its own Stage 1 kit at ~175 wheel hp on the stock 94–95 injectors run to their limit.
+
+**The current injectors are staying for now** (decided 2026-12-15). So boost has to stay within what they can feed: log injector duty and limit revs in boost. About 200 hp with a safety margin waits for bigger injectors.
+
+## Engine
+
+| Area | Work / part | Notes |
+|---|---|---|
+| Block | +1 mm overbore | Machined at Steve's Machine Shop, Azusa (June 2024): bored and honed to new hypereutectic pistons, Hastings chrome rings file-fit to the shop's "Mild Turbo" gap, deck resurfaced, crank reground and balanced (.25 mm / .25 mm bearings), rods resized with ARP rod bolts. Ring gaps were set a bit larger than stock for turbo use on the machinist's advice; exact figures not recorded |
+| Compression test | **155 / 152 / 155 / 162 psi** cold, cylinders 1–4 | Taken about 100–150 miles after the rebuild (June 2025). Spread 10 psi, about 6%. Static compression ratio not recorded |
+| Head | 1999–2000 (NB1) cylinder head | Rebuilt as a solid-lifter head: valves ground, seats cut, resurfaced, Supertech springs with titanium retainers, Supertech black-nitrided stainless exhaust valves |
+| Fasteners | ARP head studs (218-4701), ARP main studs (218-5401), ARP rod bolts | |
+| Oiling | Boundary Engineering Stage 1 oil pump; oil pan baffle kit | |
+| Cooling | Hawley Performance MX-5 Premium coolant reroute kit | The FM turbo kit was ordered with FM's reroute connection kit. Fan confirmed running 2026-12-13 |
+| Engine mounts | Mazda Competition mounts | |
+| Timing belt | Gates TCK179 kit (belt, idler, tensioner), Feb 2025 | A Gates T179RB belt was bought April 2026; not confirmed which is fitted |
+| EGR | Delete kit for 1999–2000 (intake block-off plates, exhaust plug) | |
+| Intake manifold | 1999–2000 with VICS butterflies **installed but not hooked up** | Delete, or confirm open and secure the screws, before boost. A loose butterfly screw can be ingested |
+
+## Turbo system
+
+| Area | Work / part | Notes |
+|---|---|---|
+| Kit | Flyin' Miata Stage 1 turbo system for the NA8 chassis (July 2023) | |
+| Turbo | **Garrett GT2560R**, ball bearing | Spools early and hard; full boost expected in the low 3,000s rpm |
+| Intercooler | Flyin' Miata, from the kit | |
+| Oil feed | -4AN stainless braided line, with the kit's feed restrictor installed | |
+| Oil drain | | Must run downhill with no kinks |
+| Wastegate | Stock kit spring, "pretty light" | Assumed ~7 psi until a boosted datalog confirms it |
+| Boost control | None. Solenoid kit on hand, not installed | |
+
+## Fuel system
+
+| Item | Detail |
+|---|---|
+| Pump | DeatschWerks 165 L/h (Flyin' Miata NA8/NB kit, Jan 2025), with a new fuel filter |
+| Rail | Modified to a return-type system |
+| Feed line | Factory 5/16" (8 mm) hard line, then one continuous 5/16" fuel-injection hose to the rail. Leak-checked 2026-12-13: none. Return line size not confirmed |
+| Injectors | NB2 "purple top", 265 cc. Harness plugs are the stock grey 2-pin Denso type (broken originals replaced like-for-like with HiSport pigtails, Jan 2026). Injectors sold as plug-in for this car fit; EV6/USCAR injectors need Denso adapters |
+| Dead times | Voltage curve in the tune (0.915 ms @ 14 V). Still to verify against published purple-top data |
+| Regulator | Type not confirmed. A return-style rail needs a boost-referenced 1:1 regulator |
+| Pressure | Key-on prime ~40 psi, held ~33.5 psi (2026-12-11). Idle pressure and the vacuum-reference check were never done; the inline gauge was removed because it seeped |
+
+## Ignition and trigger
+
+| Area | Work / part | Notes |
+|---|---|---|
+| Trigger | Stock NA CAS **from a 1.6** on the NB head; no crank trigger wheel | Tune uses 4G63 mode, wasted spark. This CAS clocking on this head needs **Trigger Angle -19** |
+| Crank damper | **Fluidampr** 521001 | Two paint marks: **yellow = true TDC** (zip-tie test) and a white mark about 10° ahead of it. At 10° BTDC the yellow mark sits on the cover's 10 line and the white mark on T |
+| Timing cover scale | T line painted yellow; the long line is 10° BTDC | Read it straight across the pulley edge; from above the marks look shifted |
+| Coil | Stock NA coil pack (wasted spark, 1-4 / 2-3) | |
+| Plugs | NGK BKR7E gapped 0.026" | One step colder with a tight gap, right for boost. NGK 9160 plug wires |
+| Timing | **Verified with a timing light 2026-12-13** at fixed 10°, Trigger Angle -19 | CAS paint-marked to the head. Recheck at ~3,000 rpm, and whenever the CAS is disturbed |
+
+## Intake and sensors
+
+| Area | Work / part | Notes |
+|---|---|---|
+| MAF | Stock 94–95 hot-wire MAF still in place as a spacer to locate the air filter, **unplugged** | Plan: replace with a PA6-CF 3D-printed spacer. The stock MAF restricts pre-turbo airflow; fine at low boost |
+| IAT | GM open-element sensor in the tube between intercooler outlet and throttle body | Wired into the harness MAF plug. Reads ambient |
+| Wideband | **AEM X-Series 30-0300** (Bosch LSU 4.9) in one of the two FM downpipe bungs | The old narrowband sits in the other bung, unplugged |
+| Load sensing | ECU's internal 4-bar MAP, speed density | |
+
+## Drivetrain
+
+| Area | Work / part | Notes |
+|---|---|---|
+| Clutch | 949 Racing (Supermiata) 4-puck | Should hold FM turbo power |
+| Clutch hydraulics | Exedy slave, LuK master, Techna-Fit stainless line (April 2026) | |
+
+## Electrical
+
+| Item | Detail |
+|---|---|
+| Battery | Duralast 8AMU1R-DL (group U1R), replaced June 2026. Was weak in November 2026, which caused a no-RPM fault. Cranks at only 8.2–8.9 V at the ECU. Kept on a charger during tuning |
+| Alternator | **Remy 14243** remanufactured unit, the correct type for a 94 1.8 (not a 1999+ ECU-controlled unit). **Not charging as of 2026-12-13** |
+
+## Body and chassis
+
+- Hardtop, with 5X Racing bracket set
+- Shifter rebuild kit (1990–97)
+- New taillamp gaskets and trunk seal
+
+## On hand, not yet installed
+
+All came with the ECU order. Planned pins refer to the option connector in [ecu-and-wiring.md](ecu-and-wiring.md).
+
+| Item | Purpose | Planned wiring |
+|---|---|---|
+| LDM 0–150 psi pressure sensor (15 ft cable) | Oil pressure input for engine protection | 5 V → **H**, ground → **A**, signal → **C** (Analog Input 2) |
+| GM closed-element coolant/oil temp sensor | Second coolant temp for protection | Signal → **D** (Analog Input 1, reassigned from MAF), other wire → **A** |
+| Electronic boost control solenoid kit | Closed-loop boost control | Switched side → **R** (High Current 2), other wire → switched 12 V. Only after the base tune is solid on spring pressure |
+| AMP wideband controller with sensor | Spare. The AEM is staying | Could feed the ECU over CAN (pins G/I) if ever needed |
+
+## Build notes
+
+- **Knock risk:** with the GT2560R the mid-range around peak torque is the most knock-sensitive area. Timing should be most conservative there.
+- **Spark table** is the base map's and untested under load. Review the boost rows before any boost.
+- **Injector headroom:** duty cycle will likely limit boost before the turbo does.
+- **Fuel pressure relief:** the 94 fuel pump relay is the circuit opening relay, on a bracket behind the driver's side of the dash. Pull-relay-and-run only works when the engine runs; otherwise disconnect battery negative and crack the hose slowly into a rag.
+- **ECU safeties in place:** overboost fuel/spark cut (191 kPa; lower to ~170 kPa before first boost), coolant-based rev limit.
+- **Old FM piggyback splices** remain in the factory harness near the ECU. Disturbing them can break factory circuits.
+- A crank trigger wheel is a possible later upgrade for steadier timing.

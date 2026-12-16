@@ -1,0 +1,10 @@
+# TunerStudio working files
+*.bak
+*.tmp
+restorePoints/
+projectCfg/*.cache
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
