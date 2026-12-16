@@ -12,19 +12,56 @@ Found 2026-12-15. With the engine idling:
 | +B to GND in the under-hood diagnostic box | 12.4–12.7 V |
 | At the ECU (TunerStudio) | 12.5–12.6 V |
 
-So the ECU's reading is right, and the feed it measures is about 1.7 V low. That feed is the white/red wire from the main relay; it powers the ECU, the injectors, the idle valve, the cam angle sensor and the fuel pump relay. A loss that size means a poor connection that will run hot, and it will get worse under boost when the injectors and pump draw more.
+So the ECU's reading is right, and the feed it measures is about 1.3–1.7 V low. That feed is the white/red wire from the main relay; it powers the ECU, the injectors, the idle valve, the cam angle sensor, the diagnostic box +B terminal and, through the circuit opening relay under the dash, the fuel pump.
 
-The heavy cables are probably fine: the alternator is at the front and the battery at the back still sees 14.15 V. Suspects, in order: the main relay and its connector, the INJ 30 A fuse and its contacts in the main fuse block (right rear of the engine bay), then the feed to that fuse or a ground. The main relay being at fault is a guess until it is measured. References disagree on where the relay sits (inside the engine-bay fuse and relay block, or at the left rear of the engine bay), so find it by its white/red wire.
+#### Researched 2026-12-15 (nothing new measured on the car)
 
-Next test, engine idling, black probe on the diagnostic box GND, red probe on each side of the INJ fuse:
+**It is real and it is resistance, roughly 0.25 Ω between the battery and the white/red feed.** The datalogs show it: with the key on and the engine off, the ECU reads 10.5–10.8 V during the two-second fuel pump prime and 11.6–12.0 V as soon as the pump stops (`2026-12-15_20.40.19.mlg`, `2026-12-13_13.58.23.mlg`). The pump alone costs about 1.0–1.1 V, and a 165 L/h pump of this type is rated at about 4.2 A. A reading that moves with load like this is not an ECU calibration error.
 
-| Reading | Meaning |
-|---|---|
-| About 14 V on both sides | The fault is after the fuse: the main relay, its connector or the wiring after it |
-| About 14 V on one side, 12.5 V on the other | The fuse or its contacts |
-| About 12.5 V on both sides | The fault is before the fuse, or on a ground |
+What follows from that:
 
-Fix before boost, and preferably before the first drive. The tune stays valid either way: the ECU measures the same feed the injectors run on, so its voltage corrections have been right and will follow when the voltage comes up.
+- The 7.9–8.9 V the ECU sees while cranking includes this loss, so the battery itself is probably nearer 9.5–10 V while cranking (estimate).
+- The loss grows with current. In boost, with injector duty and pump load up, it should pass 2 V (estimate).
+- A contact carrying this is how main relays overheat and fail, which stalls the engine.
+- The ignition coils are fed separately from the ignition switch, so the ECU is running slightly more dwell than the coils need. Harmless at this level.
+
+**Other owners have had it.** The Miata runs the pump, ECU and injectors through one relay and one feed, and a gap between battery and ECU voltage is a regular forum topic. Reports are usually 0.5–1 V, so this car is at the high end. The closest match is an NA6 whose ECU supply sagged until the main relay melted; moving the fuel pump to its own battery-fed relay left 0.1–0.2 V. No one was found documenting a fix for a case of exactly this size.
+
+**Where it probably is.** The path is battery → 80 A MAIN fuse → INJ 30 A fuse → white/green → main relay → white/red.
+
+- White/green also feeds the alternator's voltage-sense terminal. A bad INJ fuse contact would make the alternator overcharge to compensate (about 15.5 V at the battery), and the battery sits at 14.2 V. So the INJ fuse and everything before the white/green split are probably fine.
+- That leaves the main relay contacts, its socket terminals, then the white/red wire up to its first splice.
+- A bad ground is not ruled out until tests 1 and 2 below are done.
+- On a 94 the main relay is in or beside the main fuse block (right rear of the engine bay), marked FUEL INJ on the lid. One diagram index says "left rear of engine compartment"; owners' descriptions of 94 cars do not agree with it. Its four wires: white/green (feed), white/red (out), black/white (coil, from the ENGINE 15 A fuse), black (coil ground).
+
+This trace comes from forum descriptions of NA wiring and a 1990 diagram. The 1994 factory diagram itself was not opened, so confirm wire colours on the car.
+
+**Next tests, engine idling:**
+
+| # | Probes | Reading | Meaning |
+|---|---|---|---|
+| 1 | Red on diagnostic box +B, black on bare engine metal (alternator case or a lifting hook) | About 12.5 V | The loss is on the positive side |
+| | | About 14 V | The diagnostic box / ECU ground is the fault |
+| 2 | Black on diagnostic box GND, red on bare engine metal | Under 0.1 V | Ground is good |
+| 3 | One probe on the back of the white/green wire at the main relay plug, the other on the back of the white/red wire | Over about 0.3 V | The relay or its socket |
+| | | Near zero, with white/green already low | INJ fuse contacts or the fuse block |
+| 4 | After ten minutes of idling, feel the relay and the INJ fuse | Noticeably warm | That contact is the bad one |
+
+**Fix.** Fit a new main relay (Mazda B5B4-18-811) and clean or tighten its socket terminals, then measure again. If more than about 0.5 V is still missing, put the fuel pump on its own fused relay fed from the battery (battery and pump are both at the back of the car).
+
+Fix before boost, and preferably before the first drive. The tune stays valid either way: the ECU measures the same feed the injectors run on, so its voltage corrections have been right and will follow when the voltage comes up. Expect the ECU reading to rise to about 14 V and dwell to shorten slightly.
+
+Sources:
+
+- [OEM ECU wiring circuit: is voltage drop on 12V-IGN to ECU intended behavior?](https://www.miataturbo.net/ecus-tuning-54/oem-ecu-wiring-circuit-voltage-drop-12v-ign-ecu-intended-behavior-79223/) (97 Miata, 0.6 V; not by design)
+- [An NA6 build thread, page 3](https://www.miataturbo.net/build-threads-57/bartons-na6-85627/page3/) (melted main relay; pump on its own relay left 0.1–0.2 V)
+- [Voltage discrepancy on 12V+ to Megasquirt](https://www.miataturbo.net/megasquirt-18/voltage-discrepancy-12v-megasquirt-problem-61837/) (0.5–0.75 V)
+- [14.6V at battery, MS reporting 13.2V](https://www.miataturbo.net/megasquirt-18/14-6v-battery-ms-reporting-13-2v-102009/) (MSPNP Pro; no resolution found)
+- [Main relay failure](https://www.miataturbo.net/general-miata-chat-9/main-relay-failure-91002/) (contact resistance, heat, relay failure)
+- [Miata charging circuit](https://grassrootsmotorsports.com/forum/grm/miata-charging-circuit-need-some-learning/258297/page1/) (what the INJ fuse and main relay feed, 1990 diagram)
+- [Flyin' Miata stock main relay](https://flyinmiata.com/products/stock-main-relay) (part number; check the socket for corrosion)
+
+The MiataTurbo threads were read from search excerpts only; the site did not allow the pages to be opened.
 
 ### Fuel readings to correct
 
@@ -51,7 +88,7 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 
 ## To verify
 
-- [ ] Where the voltage drop in the switched engine feed is (INJ fuse test above)
+- [ ] Where the voltage drop in the switched engine feed is (tests 1–4 above)
 - [ ] Timing rechecked at ~3,000 rpm with Trigger Angle -19
 - [ ] Are the 700–1200 rpm × 45–50 kPa VE cells too rich?
 - [ ] Injector dead times match published purple-top data

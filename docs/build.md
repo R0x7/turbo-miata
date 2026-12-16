@@ -90,7 +90,7 @@ The 265 cc injectors reach 85% duty at roughly 150–175 crank hp and are flat o
 |---|---|
 | Battery | Duralast 8AMU1R-DL (group U1R), replaced June 2026. Was weak in November 2026, which caused a no-RPM fault. Cranks at only 7.9–8.9 V at the ECU. No charger is needed for tuning sessions now that the alternator is known to charge |
 | Alternator | **Remy 14243** remanufactured unit, the correct type for a 94 1.8 (not a 1999+ ECU-controlled unit). **Charging: 14.2 V across the battery terminals at idle (2026-12-15).** It was thought dead on 2026-12-13 because the ECU showed only 12.5–13.5 V; the low reading comes from a voltage drop in the switched feed, not from the alternator. The charge light goes out once the car idles |
-| Switched engine feed | **Open fault (2026-12-15):** about 1.7 V lower than the battery with the engine running (12.4–12.7 V at the diagnostic box +B, 12.5–12.6 V at the ECU). See [open-issues.md](open-issues.md) |
+| Switched engine feed | **Open fault (2026-12-15):** about 1.3–1.7 V lower than the battery with the engine running (12.4–12.7 V at the diagnostic box +B, 12.5–12.6 V at the ECU). Roughly 0.25 Ω of resistance in the feed; the main relay and its socket are the first suspects, not yet measured. See [open-issues.md](open-issues.md) |
 
 ## Body and chassis
 

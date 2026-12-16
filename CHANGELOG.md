@@ -12,6 +12,7 @@ Full notes: [sessions/2026-12-15.md](sessions/2026-12-15.md)
 - Free-rev fuel measured at steady holds: within about 3% lean (1,500 rpm) to 6% rich (3,000 rpm). No fuel change.
 - **Alternator confirmed charging:** 14.2 V across the battery terminals at idle, with no charger connected all session. The charge light goes out at idle.
 - **Voltage drop found in the switched engine feed:** 12.4–12.7 V at the diagnostic box +B and 12.5–12.6 V at the ECU against 14.15 V at the battery. Not yet traced.
+- **Voltage drop researched (no new measurements on the car):** confirmed real and resistive, roughly 0.25 Ω; in the logs the fuel pump alone pulls the ECU feed down about 1 V. Circuit traced from wiring references: the main relay and its socket are the first suspects and the INJ fuse is probably fine. Test plan and fix options are in [docs/open-issues.md](docs/open-issues.md).
 - **Boost guard added: overboost cut 191 → 115 kPa** (`2026-12-15_step9-boost-guard.msq`, burned) for no-boost driving.
 - Tune files and the datalogs worth keeping copied into this repo.
 - **Power goal set at about 200 hp, safety first.** Stay on wastegate spring pressure, no boost controller, conservative timing and a rich mixture in boost.
