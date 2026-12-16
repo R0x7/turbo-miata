@@ -20,7 +20,7 @@ _Last updated: 2026-12-15_
 
 ## Next steps
 
-1. **Trace the voltage drop in the switched engine feed.** Four meter tests with the engine idling, listed in [docs/open-issues.md](docs/open-issues.md): diagnostic box +B to bare engine metal, diagnostic box GND to bare engine metal, across the main relay plug, then feel the relay and INJ fuse for heat. Likely fix: a new main relay and a cleaned socket. Fix it before boost, and preferably before the first drive.
+1. **Trace the voltage drop in the switched engine feed.** Five tests with the engine idling, listed in [docs/open-issues.md](docs/open-issues.md): diagnostic box +B to bare engine metal, diagnostic box GND to bare engine metal, across the main relay plug, feel the relay and INJ fuse for heat, then a meter across each engine fuse. Likely fix: a new main relay and a cleaned socket. Fix it before boost, and preferably before the first drive.
 2. **First light-load drive with a log running**, for the rest of the VE table. No boost: the overboost cut is set to 115 kPa as a guard. Light throttle only, under about 3,500 rpm and under about 90 kPa MAP, with steady cruises of 10 s or so at a few speeds. Watch coolant.
 3. **Recheck timing at ~3,000 rpm** with Trigger Angle -19.
 4. **Verify fuel pressure at idle**, vacuum line on and off.

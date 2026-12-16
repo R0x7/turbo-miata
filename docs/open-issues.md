@@ -31,10 +31,15 @@ What follows from that:
 
 - White/green also feeds the alternator's voltage-sense terminal. A bad INJ fuse contact would make the alternator overcharge to compensate (about 15.5 V at the battery), and the battery sits at 14.2 V. So the INJ fuse and everything before the white/green split are probably fine.
 - That leaves the main relay contacts, its socket terminals, then the white/red wire up to its first splice.
-- A bad ground is not ruled out until tests 1 and 2 below are done.
-- On a 94 the main relay is in or beside the main fuse block (right rear of the engine bay), marked FUEL INJ on the lid. One diagram index says "left rear of engine compartment"; owners' descriptions of 94 cars do not agree with it. Its four wires: white/green (feed), white/red (out), black/white (coil, from the ENGINE 15 A fuse), black (coil ground).
+- On a 94 the main relay is in the main fuse/relay block at the right rear corner of the engine bay, near the firewall, marked FUEL INJ on the lid (1994 component locator). The wiring diagram's own label says "left rear of engine compartment"; the locator and owners both contradict it. Its four wires: white/green (feed), white/red (out), black/white (coil, from the ENGINE 15 A fuse), black (coil ground).
 
-This trace comes from forum descriptions of NA wiring and a 1990 diagram. The 1994 factory diagram itself was not opened, so confirm wire colours on the car.
+**Checked against the 1994 wiring diagrams on 2026-12-16** (engine performance, two sheets, and charging). They confirm the path above and the white/green wire to the alternator plug, and add:
+
+- **Everything on white/red:** ECU pin 1B, the four injectors, the fuel pump relay (its coil and the pump's own power), diagnostic box +B, CAS, MAF plug, idle valve, purge valve, the two EGR solenoids and the pressure regulator solenoid.
+- **Not on white/red:** the ignition coils (blue wire from the ignition switch) and the O2 sensor heater (METER 10 A fuse).
+- **Grounds:** the diagnostic box GND and the ECU's power grounds (2A, 2B, 2C) share one point, G115 at the rear of the engine, so those two readings would agree even with a bad G115. The fuel pump grounds separately at G402 in the left rear wheel well. The pump alone moves the ECU reading by about 1 V and its current never passes through G115, so **at least that 1 V is lost on the positive side**. A bad G115 could only explain the remainder; tests 1 and 2 below check it.
+
+The diagrams are schematic and do not show where the white/red splices physically sit in the harness.
 
 **Next tests, engine idling:**
 
@@ -46,6 +51,10 @@ This trace comes from forum descriptions of NA wiring and a 1990 diagram. The 19
 | 3 | One probe on the back of the white/green wire at the main relay plug, the other on the back of the white/red wire | Over about 0.3 V | The relay or its socket |
 | | | Near zero, with white/green already low | INJ fuse contacts or the fuse block |
 | 4 | After ten minutes of idling, feel the relay and the INJ fuse | Noticeably warm | That contact is the bad one |
+| 5 | One probe on each side of a fuse: MAIN 80 A, INJ 30 A, COOLING FAN 30 A and ST SIG 10 A under the hood, ENGINE 15 A in the cabin panel | Under about 0.05 V | Healthy |
+| | | Over 0.1 V | That fuse or its socket is losing voltage |
+
+The relay sits in the fuse block, so if the backs of its wires can't be reached for test 3, skip it and swap the relay. Do test 5 after tests 1–4, so reseating fuses doesn't hide the fault before it has been measured. Afterwards, with battery negative off, pull each fuse and look for corrosion, browned plastic or loose terminals. The MAIN fuse is bolted in; clean the bolt faces and tighten. Replace like for like, never with a higher rating.
 
 **Fix.** Fit a new main relay (Mazda B5B4-18-811) and clean or tighten its socket terminals, then measure again. If more than about 0.5 V is still missing, put the fuel pump on its own fused relay fed from the battery (battery and pump are both at the back of the car).
 
@@ -60,6 +69,8 @@ Sources:
 - [Main relay failure](https://www.miataturbo.net/general-miata-chat-9/main-relay-failure-91002/) (contact resistance, heat, relay failure)
 - [Miata charging circuit](https://grassrootsmotorsports.com/forum/grm/miata-charging-circuit-need-some-learning/258297/page1/) (what the INJ fuse and main relay feed, 1990 diagram)
 - [Flyin' Miata stock main relay](https://flyinmiata.com/products/stock-main-relay) (part number; check the socket for corrosion)
+- [1994 system wiring diagrams](https://www.mellens.net/mazda/Mazda-Miata-1994/wiring.pdf) (Mitchell set: page 16 and 18 engine performance, page 54 charging)
+- [1994 electrical component locator](https://www.mellens.net/mazda/Mazda-Miata-1994/electrical_component_locations.pdf) (main relay and fuse block locations)
 
 The MiataTurbo threads were read from search excerpts only; the site did not allow the pages to be opened.
 
@@ -88,7 +99,7 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 
 ## To verify
 
-- [ ] Where the voltage drop in the switched engine feed is (tests 1–4 above)
+- [ ] Where the voltage drop in the switched engine feed is (tests 1–5 above)
 - [ ] Timing rechecked at ~3,000 rpm with Trigger Angle -19
 - [ ] Are the 700–1200 rpm × 45–50 kPa VE cells too rich?
 - [ ] Injector dead times match published purple-top data

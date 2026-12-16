@@ -2,6 +2,10 @@
 
 Every change to the car and the tune, newest first. Tune file details are in [tunes/README.md](tunes/README.md).
 
+## 2026-12-16
+
+- **1994 wiring diagrams found and read.** They confirm the voltage-drop trace, list everything on the white/red feed, show the diagnostic box and ECU sharing ground G115, and place the main relay in the main fuse/relay block. At least 1 V of the drop is on the positive side. Fuse-by-fuse check added as test 5. No measurements taken on the car yet. See [docs/open-issues.md](docs/open-issues.md).
+
 ## 2026-12-15
 
 Full notes: [sessions/2026-12-15.md](sessions/2026-12-15.md)
