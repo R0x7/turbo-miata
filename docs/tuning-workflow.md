@@ -26,7 +26,7 @@ Rules:
 - **The ECU reads about 1.7 V below the battery** with the engine running, because the feed it measures really is that low (open fault, 2026-12-15).
 - Idle AFR drifts from about 14.5 at 170°F to 14.1–14.2 at 184°F and above.
 - The fan switches on at 190°F and off at 185°F.
-- The "Engine" field is a bit field: 1 = running, 2 = cranking, 4 = afterstart enrichment, 8 = warm-up.
+- The "Engine" field is a bit field: 1 = running, 2 = cranking, 4 = afterstart enrichment, 8 = warm-up, 16 = accel enrichment, 32 = decel.
 - Watch for lost-sync events. A count that appears at a stall is the stall itself, not a trigger fault.
 
 ## A good fuel-tuning log

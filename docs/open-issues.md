@@ -14,7 +14,7 @@ Found 2026-12-15. With the engine idling:
 
 So the ECU's reading is right, and the feed it measures is about 1.7 V low. That feed is the white/red wire from the main relay; it powers the ECU, the injectors, the idle valve, the cam angle sensor and the fuel pump relay. A loss that size means a poor connection that will run hot, and it will get worse under boost when the injectors and pump draw more.
 
-The heavy cables are probably fine: the alternator is at the front and the battery at the back still sees 14.15 V. Suspects, in order: the main relay and its connector, the INJ 30 A fuse and its contacts in the main fuse block, then the feed to that fuse or a ground.
+The heavy cables are probably fine: the alternator is at the front and the battery at the back still sees 14.15 V. Suspects, in order: the main relay and its connector, the INJ 30 A fuse and its contacts in the main fuse block (right rear of the engine bay), then the feed to that fuse or a ground. The main relay being at fault is a guess until it is measured. References disagree on where the relay sits (inside the engine-bay fuse and relay block, or at the left rear of the engine bay), so find it by its white/red wire.
 
 Next test, engine idling, black probe on the diagnostic box GND, red probe on each side of the INJ fuse:
 

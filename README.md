@@ -21,7 +21,7 @@ _Last updated: 2026-12-15_
 ## Next steps
 
 1. **Trace the voltage drop in the switched engine feed.** Engine idling, black probe on the diagnostic box GND, red probe on each side of the INJ 30 A fuse. Fix it before boost, and preferably before the first drive.
-2. **First light-load drive with a log running**, for the rest of the VE table. No boost: the overboost cut is set to 115 kPa as a guard.
+2. **First light-load drive with a log running**, for the rest of the VE table. No boost: the overboost cut is set to 115 kPa as a guard. Light throttle only, under about 3,500 rpm and under about 90 kPa MAP, with steady cruises of 10 s or so at a few speeds. Watch coolant.
 3. **Recheck timing at ~3,000 rpm** with Trigger Angle -19.
 4. **Verify fuel pressure at idle**, vacuum line on and off.
 5. **Afterstart fuel** (minor): the mixture reads 15–16 for about 10 s after a hot start.

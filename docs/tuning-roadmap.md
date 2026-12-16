@@ -31,6 +31,7 @@ The plan from first start to boost, in order. Checked items are done.
 ## Guard rails
 
 - No boost until the base tune, fuel pressure and safety checks above are done.
+- First drives: light throttle, under about 3,500 rpm and under about 90 kPa MAP, with a log running. The spark table has never been tested under load.
 - Tune fuel only when fully warm.
 - Injector duty decides how much boost is safe on the current injectors.
 - Timing stays conservative, most of all around peak torque.
