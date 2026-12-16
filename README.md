@@ -10,24 +10,21 @@ _Last updated: 2026-12-15_
 
 | | |
 |---|---|
-| Running? | **Starts, idles steadily and free-revs.** Not yet driven |
-| Warm idle | ~950–1,050 rpm, AFR ~14.0–14.2 |
+| Running? | **Starts hot and cold without throttle, idles steadily and free-revs cleanly.** Not yet driven |
+| Warm idle | ~950 rpm, AFR ~14.1–14.5 |
 | Ignition timing | Verified with a timing light, Trigger Angle **-19**, on "Use Table" |
-| Tune in the ECU | `2026-12-13_step7-timing-set.msq` |
-| Open fault | **Alternator is not charging** (charge light on) |
+| Tune in the ECU | `2026-12-15_step9-boost-guard.msq` |
+| Open fault | **The switched power feed to the ECU and injectors runs about 1.7 V below battery voltage.** The alternator itself is charging (14.2 V at the battery) |
 | Power goal | About 200 hp, safety first: wastegate spring only (~7 psi), no boost controller, conservative timing |
 | Boost | None yet. Base tune first |
 
 ## Next steps
 
-1. **Fix the charging fault.** Check the alternator plug, the heavy B+ cable on its stud and the main/alternator fuses, then test or replace the alternator. The car can't be driven until this is fixed.
-2. **Wideband cross-check.** Compare the AEM gauge and TunerStudio AFR at a steady 2,000 rpm hold. All fuel tuning rests on this.
-3. **Log a hot restart** on the current tune to see whether the hot-start problem is gone now that timing is correct.
-4. **Off-idle fuel corrections** from a fresh warm log.
-5. **Idle valve duty / idle screw** recheck with the corrected timing.
-6. **Recheck timing at ~3,000 rpm** with Trigger Angle -19.
-7. **Verify fuel pressure at idle**, vacuum line on and off.
-8. Then gentle light-load driving logs for the rest of the VE table. No boost yet.
+1. **Trace the voltage drop in the switched engine feed.** Engine idling, black probe on the diagnostic box GND, red probe on each side of the INJ 30 A fuse. Fix it before boost, and preferably before the first drive.
+2. **First light-load drive with a log running**, for the rest of the VE table. No boost: the overboost cut is set to 115 kPa as a guard.
+3. **Recheck timing at ~3,000 rpm** with Trigger Angle -19.
+4. **Verify fuel pressure at idle**, vacuum line on and off.
+5. **Afterstart fuel** (minor): the mixture reads 15–16 for about 10 s after a hot start.
 
 Details for each are in [docs/open-issues.md](docs/open-issues.md) and [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
 

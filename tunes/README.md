@@ -2,15 +2,17 @@
 
 Tune files (`.msq`) for the MSPNP-Pro, one file per change. File names start with the date.
 
-**In the ECU now:** `2026-12-13_step7-timing-set.msq`
+**In the ECU now:** `2026-12-15_step9-boost-guard.msq`
 
-The files themselves live in the TunerStudio project folder on the tuning laptop and still need copying in here. The history below is complete.
+Every file listed below is in this folder.
 
 ## History
 
 | File | Change from the one before |
 |---|---|
-| `2026-12-13_step7-timing-set.msq` | **Latest.** Use Table, Trigger Angle -19 |
+| `2026-12-15_step9-boost-guard.msq` | **Latest.** Overboost cut 191 → 115 kPa (fuel and spark cut, 10 kPa hysteresis unchanged), so the engine cannot make more than about 2 psi by accident during no-boost tuning. Raise it to about 170 kPa for the first boost run |
+| `2026-12-15_step8-crank-rpm.msq` | Cranking RPM 700 → 400. Fixes the hot-restart stall |
+| `2026-12-13_step7-timing-set.msq` | Use Table, Trigger Angle -19 |
 | `2026-12-13_step6-use-table.msq` | Fallback only (Use Table with Trigger Angle -17). Superseded |
 | `2026-12-13_step5-timing-check.msq` | Timing → Fixed 10° for the timing-light check |
 | `2026-12-13_step4-offidle.msq` | VE at 1800–2300 rpm: ×1.25 (30–40 kPa), ×1.20 (45 kPa), ×1.10 (50 kPa). 1500 rpm × 30–40 kPa set to the midpoint of its neighbours |

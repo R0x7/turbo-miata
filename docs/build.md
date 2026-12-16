@@ -27,7 +27,7 @@ The 265 cc injectors reach 85% duty at roughly 150–175 crank hp and are flat o
 | Head | 1999–2000 (NB1) cylinder head | Rebuilt as a solid-lifter head: valves ground, seats cut, resurfaced, Supertech springs with titanium retainers, Supertech black-nitrided stainless exhaust valves |
 | Fasteners | ARP head studs (218-4701), ARP main studs (218-5401), ARP rod bolts | |
 | Oiling | Boundary Engineering Stage 1 oil pump; oil pan baffle kit | |
-| Cooling | Hawley Performance MX-5 Premium coolant reroute kit | The FM turbo kit was ordered with FM's reroute connection kit. Fan confirmed running 2026-12-13 |
+| Cooling | Hawley Performance MX-5 Premium coolant reroute kit | The FM turbo kit was ordered with FM's reroute connection kit. Fan confirmed running 2026-12-13; the tune switches it on at 190°F and off at 185°F |
 | Engine mounts | Mazda Competition mounts | |
 | Timing belt | Gates TCK179 kit (belt, idler, tensioner), Feb 2025 | A Gates T179RB belt was bought April 2026; not confirmed which is fitted |
 | EGR | Delete kit for 1999–2000 (intake block-off plates, exhaust plug) | |
@@ -88,8 +88,9 @@ The 265 cc injectors reach 85% duty at roughly 150–175 crank hp and are flat o
 
 | Item | Detail |
 |---|---|
-| Battery | Duralast 8AMU1R-DL (group U1R), replaced June 2026. Was weak in November 2026, which caused a no-RPM fault. Cranks at only 8.2–8.9 V at the ECU. Kept on a charger during tuning |
-| Alternator | **Remy 14243** remanufactured unit, the correct type for a 94 1.8 (not a 1999+ ECU-controlled unit). **Not charging as of 2026-12-13** |
+| Battery | Duralast 8AMU1R-DL (group U1R), replaced June 2026. Was weak in November 2026, which caused a no-RPM fault. Cranks at only 7.9–8.9 V at the ECU. No charger is needed for tuning sessions now that the alternator is known to charge |
+| Alternator | **Remy 14243** remanufactured unit, the correct type for a 94 1.8 (not a 1999+ ECU-controlled unit). **Charging: 14.2 V across the battery terminals at idle (2026-12-15).** It was thought dead on 2026-12-13 because the ECU showed only 12.5–13.5 V; the low reading comes from a voltage drop in the switched feed, not from the alternator. The charge light goes out once the car idles |
+| Switched engine feed | **Open fault (2026-12-15):** about 1.7 V lower than the battery with the engine running (12.4–12.7 V at the diagnostic box +B, 12.5–12.6 V at the ECU). See [open-issues.md](open-issues.md) |
 
 ## Body and chassis
 
@@ -114,6 +115,6 @@ All came with the ECU order. Planned pins refer to the option connector in [ecu-
 - **Spark table** is the base map's and untested under load. Review the boost rows before any boost.
 - **Injector headroom:** duty cycle will likely limit boost before the turbo does.
 - **Fuel pressure relief:** the 94 fuel pump relay is the circuit opening relay, on a bracket behind the driver's side of the dash. Pull-relay-and-run only works when the engine runs; otherwise disconnect battery negative and crack the hose slowly into a rag.
-- **ECU safeties in place:** overboost fuel/spark cut (191 kPa; lower to ~170 kPa before first boost), coolant-based rev limit.
+- **ECU safeties in place:** overboost fuel/spark cut (115 kPa since 2026-12-15 as a guard for no-boost driving; set to ~170 kPa before first boost), coolant-based rev limit.
 - **Old FM piggyback splices** remain in the factory harness near the ECU. Disturbing them can break factory circuits.
 - A crank trigger wheel is a possible later upgrade for steadier timing.

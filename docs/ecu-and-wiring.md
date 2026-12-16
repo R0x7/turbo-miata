@@ -73,7 +73,7 @@ Wired to the ECU 2026-11-13.
 | White/Black | AEMnet+ / CANH | Unused, taped off |
 | Blue | RS-232 serial out | Unused, taped off |
 
-Calibration in the tune: linear, **0 V = 7.31 AFR, 5 V = 19.19 AFR** (AEM's 7.3125 + 2.375 × V). Matches the gauge at idle within ~0.05 AFR; off-idle agreement is still to confirm.
+Calibration in the tune: linear, **0 V = 7.31 AFR, 5 V = 19.19 AFR** (AEM's 7.3125 + 2.375 × V). Matches the gauge at idle within ~0.05 AFR and at a steady ~1,900 rpm hold (confirmed 2026-12-15).
 
 The Flyin' Miata piggyback has been removed. Its orange wire was already spliced to the factory O2 signal wire, so it is reused for the AEM signal.
 
@@ -104,14 +104,15 @@ Still to do: fit a proper adapter pigtail, Ballenger CONN-86059 (Yazaki 090II 5-
 | Dead-time curve | 1.935 / 1.410 / 1.115 / 0.915 / 0.850 / 0.785 ms at 8 / 10 / 12 / 14 / 15 / 16 V |
 | EGO | Wide band, 1 sensor, port O2 In, **no correction** (closed loop off for VE tuning) |
 | Boost control | Off |
-| Overboost cut | Fuel + spark at 191 kPa (~13 psi). Lower to ~170 kPa for first boost |
+| Overboost cut | Fuel + spark at **115 kPa** (about 2 psi) since 2026-12-15, as a guard for no-boost driving; it was 191 kPa. Set to ~170 kPa for first boost |
 | Rev limit | Coolant-based: 4500 rpm cold → 6000 rpm warm, progressive retard + fuel cut |
 | Idle | PWM valve, closed loop (Kp 65 / Ki 155 / Kd 15). Targets 1,100 rpm cold → 950 rpm at 160–210°F. Closed duty 10.2% |
 | Idle advance | On: 14° at 35 kPa and above, up to 30° at 20 kPa |
 | Idle timing assist | Closed loop, on. Curve: +5 / +4 / +3 / +2.5 / 0 / -1 / -2 / -3° over -400 … +300 rpm from target (corrected 2026-12-13) |
 | Cranking timing | 10° |
+| Cranking RPM | **400** (was 700 until 2026-12-15). Below this the ECU treats the engine as cranking |
 | Fixed timing value | 10° (used only for timing-light checks) |
 | TPS | Min 116, max 780 |
-| Fan | On, PWM Out 2 |
+| Fan | On, PWM Out 2. On at 190°F, off at 185°F |
 
 A key-on, engine-off AFR reading of ~18 is expected (the sensor sees air), as long as it matches the AEM gauge.

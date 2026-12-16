@@ -4,6 +4,16 @@ Every change to the car and the tune, newest first. Tune file details are in [tu
 
 ## 2026-12-15
 
+Full notes: [sessions/2026-12-15.md](sessions/2026-12-15.md)
+
+- **Hot-restart stall fixed: Cranking RPM 700 → 400** (`2026-12-15_step8-crank-rpm.msq`). The engine dipped under 700 rpm just after firing and the ECU dropped back into cranking mode. Three no-throttle hot starts since, all clean.
+- **Idle air screw turned in.** Warm idle now holds 950 rpm with the idle valve at 27–33% duty (it was 1,100+ rpm with the valve pinned closed at 10.2%).
+- **Wideband cross-check passed:** the AEM gauge matches TunerStudio at a ~1,900 rpm hold as well as at idle.
+- Free-rev fuel measured at steady holds: within about 3% lean (1,500 rpm) to 6% rich (3,000 rpm). No fuel change.
+- **Alternator confirmed charging:** 14.2 V across the battery terminals at idle, with no charger connected all session. The charge light goes out at idle.
+- **Voltage drop found in the switched engine feed:** 12.4–12.7 V at the diagnostic box +B and 12.5–12.6 V at the ECU against 14.15 V at the battery. Not yet traced.
+- **Boost guard added: overboost cut 191 → 115 kPa** (`2026-12-15_step9-boost-guard.msq`, burned) for no-boost driving.
+- Tune files and the datalogs worth keeping copied into this repo.
 - **Power goal set at about 200 hp, safety first.** Stay on wastegate spring pressure, no boost controller, conservative timing and a rich mixture in boost.
 - **Decision: keep the current 265 cc injectors for now.** Boost will be limited to what they can supply.
 - Block notes recorded: ring gaps were set larger than stock for turbo use; cold compression 155 / 152 / 155 / 162 psi (measured June 2025).

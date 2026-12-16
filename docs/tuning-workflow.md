@@ -2,7 +2,7 @@
 
 ## How tune changes are made
 
-1. Record a datalog in TunerStudio.
+1. Connect the tune folder at the start of the session, so the tune in the ECU can be checked first and each log read as soon as it is stopped. Record a datalog in TunerStudio.
 2. The log and the current tune are read (with Claude's help), and each change is written as a **new** dated `.msq` file with a list of exactly what changed.
 3. Load it in TunerStudio (File → Open Tune), burn it, run the engine and record another log.
 4. Save the `.msq` into [../tunes/](../tunes/) and add a row to its table.
@@ -22,8 +22,12 @@ Rules:
 - **For the first ~12 s after key-on the AFR reads ~7.6** while the sensor heats. Ignore it.
 - **Tune fuel only when fully warm.** Warm-up enrichment ends at about 172°F, and the mixture drifts richer as the engine warms even beyond what the enrichment accounts for.
 - **At warm idle on table timing the ECU commands about 14°,** so a timing light shows ~14°, not 10°.
-- **Cranking voltage is only 8.2–8.9 V at the ECU.**
-- Watch for lost-sync events. One appeared in a short log on 2026-12-13.
+- **Cranking voltage is only 7.9–8.9 V at the ECU**, and cranking speed is 200–240 rpm.
+- **The ECU reads about 1.7 V below the battery** with the engine running, because the feed it measures really is that low (open fault, 2026-12-15).
+- Idle AFR drifts from about 14.5 at 170°F to 14.1–14.2 at 184°F and above.
+- The fan switches on at 190°F and off at 185°F.
+- The "Engine" field is a bit field: 1 = running, 2 = cranking, 4 = afterstart enrichment, 8 = warm-up.
+- Watch for lost-sync events. A count that appears at a stall is the stall itself, not a trigger fault.
 
 ## A good fuel-tuning log
 
@@ -37,4 +41,4 @@ Engine fully warm (180°F+), shut off, wait 2–3 minutes, start a log, restart 
 
 **`.msq` (tune)** is XML in ISO-8859-1 with CRLF line endings. Option strings must match exactly (`"Use Table"`, `"Fixed timing"`). VE table rows are MAP (15…200 kPa, low first), columns RPM (500, 700, 1200, 1500, 1800, 2300, 2900…). The repo's `.gitattributes` keeps git from changing the line endings.
 
-**`.mlg` (datalog)** is binary MLVLG v2: a 24-byte header (record length at byte 20, field count at 22), 89-byte field definitions (bit-field types are 0x10–0x12), then data blocks of 4 header bytes + record + 1 checksum byte.
+**`.mlg` (datalog)** is binary MLVLG v2, big-endian: a 24-byte header (data start at byte 16, record length at byte 20, field count at 22), 89-byte field definitions (type, 34-byte name, 10-byte units, display style, float scale, float transform, digits, category; value = (raw + transform) × scale; bit-field types are 0x10–0x12), then data blocks of 4 header bytes + record + 1 checksum byte.
