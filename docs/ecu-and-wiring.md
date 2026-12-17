@@ -25,7 +25,7 @@ From the AMP MM9495 install page.
 | Pin | Function | Default | Notes |
 |---|---|---|---|
 | A | Sensor Ground | | **AEM brown wired here.** Shared ground for sensors |
-| B | Knock Sensor | | |
+| B | Knock Sensor | | Not used. No knock sensor is fitted or planned |
 | C | Analog Input 2 | | Planned: oil pressure signal |
 | D | Analog Input 1 | MAF | Planned: second coolant temp signal |
 | E | IAT | | |
@@ -101,11 +101,11 @@ Still to do: fit a proper adapter pigtail, Ballenger CONN-86059 (Yazaki 090II 5-
 | Spark mode | **4G63** (the MS3 mode for the Miata NA CAS), wasted spark, noise filters off |
 | Trigger Angle / Offset | **-19** (was 10 until 2026-12-13). Each point moves timing about 1°; lowering it advances. Only meant to adjust ±20°; anything beyond that should come from rotating the CAS |
 | Injectors | 265 cc, required fuel 11.8 ms, 4 cylinders, fully sequential |
-| Dead-time curve | 1.935 / 1.410 / 1.115 / 0.915 / 0.850 / 0.785 ms at 8 / 10 / 12 / 14 / 15 / 16 V |
+| Dead-time curve | 1.935 / 1.410 / 1.115 / 0.915 / 0.850 / 0.785 ms at 8 / 10 / 12 / 14 / 15 / 16 V. No reliable published curve for these injectors was found (2026-12-17); to be checked on the car |
 | EGO | Wide band, 1 sensor, port O2 In, **no correction** (closed loop off for VE tuning) |
 | Boost control | Off |
-| Overboost cut | Fuel + spark at **115 kPa** (about 2 psi) since 2026-12-15, as a guard for no-boost driving; it was 191 kPa. Set to ~170 kPa for first boost |
-| Rev limit | Coolant-based: 4500 rpm cold → 6000 rpm warm, progressive retard + fuel cut |
+| Overboost cut | Fuel + spark at **115 kPa** (about 2 psi) since 2026-12-15, as a guard for no-boost driving; it was 191 kPa. To become fuel cut only before the first drive (catalytic converter). Set to ~170 kPa for first boost |
+| Rev limit | Coolant-based curve: 4,500 rpm up to 100°F, 6,000 at 120–140°F, **7,200 at 160–215°F**, 3,000 at 220°F. Fixed hard limit 7,000, which applies instead of the curve above 90% throttle. Progressive retard + fuel cut. (Corrected 2026-12-17: this row used to say 6,000 warm.) Planned: 5,500 for the boost phase |
 | Idle | PWM valve, closed loop (Kp 65 / Ki 155 / Kd 15). Targets 1,100 rpm cold → 950 rpm at 160–210°F. Closed duty 10.2% |
 | Idle advance | On: 14° at 35 kPa and above, up to 30° at 20 kPa |
 | Idle timing assist | Closed loop, on. Curve: +5 / +4 / +3 / +2.5 / 0 / -1 / -2 / -3° over -400 … +300 rpm from target (corrected 2026-12-13) |
@@ -114,5 +114,16 @@ Still to do: fit a proper adapter pigtail, Ballenger CONN-86059 (Yazaki 090II 5-
 | Fixed timing value | 10° (used only for timing-light checks) |
 | TPS | Min 116, max 780 |
 | Fan | On, PWM Out 2. On at 190°F, off at 185°F |
+| AFR safety | **On.** Active above 55 kPa and 2,500 rpm. Trips when the mixture is leaner than target by 1.2 AFR (at 55 kPa) down to 0.9 (at 150 kPa) for 1.0 s. Cuts spark for 0.5 s, then fuel. Recovers below 20% throttle, 95 kPa and 3,000 rpm. The spark-kill time is to become 0 s before the first drive (catalytic converter) |
+| AFR targets | 12.7–13.0 at 100 kPa, 12.4 at 125, 12.2 at 150, 12.0 at 175, 11.6 at 200. "Include AFR target" is on, so changing a target changes fuel directly |
+| Spark in boost | 150 kPa row: 15.0° at 2,240 rpm, 16.0° at 2,683, 16.5° at 3,092, 17.0–17.5° from 3,488 rpm up. Only three load rows sit above 100 kPa (110, 150, 200), in the spark and VE tables alike |
+| Base-map tables | The spark table, the AFR target table and the boost rows of the VE table are identical in every saved tune back to the Oct 17 backup. Never run under load |
+| Knock control | Disabled. Filter 4.95 kHz (about 6.8 kHz would suit this bore). No knock sensor is fitted or planned |
+| Oil pressure | Input off, shutdown off. Sensor on hand, not fitted |
+| Intake-temp timing retard | 0° up to 180°F, 2° at 200°F, 4° at 220°F |
+| Dwell | 2.5 ms nominal, 1.0 ms spark duration (3.0 ms in the logs at the 12.6 V the ECU sees) |
+| Engine size | 1,860 cc, which matches a +0.5 mm bore. The build sheet says +1 mm (1,884 cc); see [open-issues.md](open-issues.md) |
+
+The rows from AFR safety down were read from `2026-12-15_step9-boost-guard.msq` on 2026-12-17.
 
 A key-on, engine-off AFR reading of ~18 is expected (the sensor sees air), as long as it matches the AEM gauge.

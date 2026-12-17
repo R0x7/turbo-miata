@@ -74,6 +74,17 @@ Sources:
 
 The MiataTurbo threads were read from search excerpts only; the site did not allow the pages to be opened.
 
+### Protections that cut spark, with a catalytic converter fitted
+
+Found 2026-12-17 in a review of the tune. The car has a catalytic converter, and two protections that are live in the ECU cut spark:
+
+- **Overboost protection** cuts fuel and spark together (the 115 kPa guard).
+- **AFR safety** kills spark for 0.5 s with the injectors still firing, then cuts fuel.
+
+The MS3Pro manual says not to use spark cut for overboost on a car with a catalytic converter, because backfires can damage it, and to set the AFR-safety spark-kill time to 0. Both protections are likely to act on the first drives: the turbo can reach 115 kPa, and an untuned part of the fuel table can trip AFR safety.
+
+**Fix, before the first drive:** a new tune (step 10, not yet written) with overboost on fuel cut only and the AFR-safety spark-kill time at 0 s.
+
 ### Fuel readings to correct
 
 Steady free-rev holds, fully warm, 2026-12-15 (wideband cross-check passed):
@@ -100,9 +111,10 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 ## To verify
 
 - [ ] Where the voltage drop in the switched engine feed is (tests 1–5 above)
+- [ ] Step 10 burned before the first drive (overboost fuel cut only, AFR-safety spark-kill time 0 s)
 - [ ] Timing rechecked at ~3,000 rpm with Trigger Angle -19
 - [ ] Are the 700–1200 rpm × 45–50 kPa VE cells too rich?
-- [ ] Injector dead times match published purple-top data
+- [ ] Injector dead times. No reliable published curve for the purple-top injectors was found (2026-12-17; forum values run from 0.6 ms at 13.2 V to 1.2–1.3 ms in vendor base maps). Check on the car: note warm idle AFR before and after the voltage-drop fix. A shift of more than about 0.3 means the curve's voltage slope is off
 - [ ] Fuel pressure at idle, vacuum line on vs off
 - [ ] Fuel pressure regulator type: is it boost-referenced 1:1?
 - [ ] Return line size (measure before buying fittings)
@@ -112,9 +124,14 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 - [ ] Which timing belt is fitted: the Gates TCK179 kit belt (Feb 2025) or the Gates T179RB (April 2026)?
 - [ ] Some parts were listed by the vendor for a 1.6 car (valve cover gasket and seals, clutch master and slave). Confirm they went on this car
 - [ ] VICS butterflies: resting position; delete or secure before boost
+- [ ] Bore oversize: the build sheet says +1 mm (1,884 cc); the tune's engine size is 1,860 cc, which matches +0.5 mm. The machine shop invoice gives no figure
 
 ## Resolved
 
+- [x] **Rev limit in the record (2026-12-17)** → the tune's warm limit is 7,200 rpm, or 7,000 above 90% throttle. The record said 6,000, which is the 120–140°F entry of the coolant curve. It comes down to 5,500 for the boost phase.
+- [x] **Fuel octane (2026-12-17)** → 91, California pump premium. The record said 93 until then.
+- [x] **Catalytic converter (2026-12-17)** → fitted.
+- [x] **Knock sensor (2026-12-17)** → none fitted and none planned.
 - [x] **Hot-restart stall (2026-12-13 → 2026-12-15)** → Cranking RPM was set to 700 (already so in the Oct 17 backup). On a hot start the engine fires to about 735–750 rpm, then dips to about 700 for a moment; below the Cranking RPM setting the ECU treats the engine as cranking, so it switched back to cranking mode on a running engine (timing 14° → 10°, dwell about 6 → 11 ms, pulse width about 10 → 18 ms) and it died. A throttle start worked because RPM went straight past 700. Cranking RPM 700 → 400 (the starter turns the engine at 200–240 rpm); three no-throttle hot starts at 181–186°F since, all clean. Low timing during the 2026-12-13 timing check was not the cause.
 - [x] **"Alternator not charging" (2026-12-13 → 2026-12-15)** → it charges: 14.2 V across the battery terminals at idle, and the charge light goes out once the car idles. The low voltage seen at the ECU comes from the drop in the switched feed (open fault above).
 - [x] **Idle valve pinned closed with idle above target** → idle air screw turned in (2026-12-15). Warm idle holds 940–955 rpm at 27–33% idle valve duty.

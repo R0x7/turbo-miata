@@ -2,6 +2,20 @@
 
 Every change to the car and the tune, newest first. Tune file details are in [tunes/README.md](tunes/README.md).
 
+## 2026-12-17
+
+Desk review of the tune in the ECU and of the whole setup. No work on the car and no tune change.
+
+- **Record corrected: the warm rev limit is 7,200 rpm** (7,000 above 90% throttle), not 6,000. The 6,000 is the 120–140°F entry of the coolant curve.
+- **Record corrected: the fuel is 91 octane** (California pump premium), not 93.
+- **Injector capacity re-estimated.** About 140–155 crank hp at 85% duty and 165–180 flat out with a rich boost mixture. On the tune's own tables at 7 psi the injectors pass 85% duty at about 5,000–5,500 rpm and are fully open by about 6,000–6,500 rpm. See [docs/build.md](docs/build.md).
+- **Recorded from the tune:** AFR safety is on; knock control is disabled; the spark table, the AFR targets and the boost rows of the VE table are base-map values that have never run under load; intake-temp timing retard starts at 180°F; engine size is entered as 1,860 cc. See [docs/ecu-and-wiring.md](docs/ecu-and-wiring.md).
+- No reliable published dead-time curve was found for the purple-top injectors. To be checked on the car instead.
+- **Catalytic converter recorded as fitted.** Overboost protection and AFR safety both cut spark today. A step 10 tune (overboost fuel cut only, AFR-safety spark-kill time 0 s) is needed before the first drive. Not yet written. See [docs/open-issues.md](docs/open-issues.md).
+- **Decision: the 265 cc injectors still stay for now.** The boost phase gets a 5,500 rpm limit.
+- **Decision: no knock sensor.** None is fitted and none is planned. Boost timing will start 3–4° under the base map and stay there.
+- First-boost plan written into [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
+
 ## 2026-12-16
 
 - **1994 wiring diagrams found and read.** They confirm the voltage-drop trace, list everything on the white/red feed, show the diagnostic box and ECU sharing ground G115, and place the main relay in the main fuse/relay block. At least 1 V of the drop is on the positive side. Fuse-by-fuse check added as test 5. No measurements taken on the car yet. See [docs/open-issues.md](docs/open-issues.md).

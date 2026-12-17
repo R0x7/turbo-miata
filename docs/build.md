@@ -7,16 +7,29 @@ What's on the car. ECU and wiring details are in [ecu-and-wiring.md](ecu-and-wir
 | Item | Detail |
 |---|---|
 | Car | 1994 Mazda Miata (NA, 1.8L) |
-| Fuel | 93 octane pump gas |
+| Fuel | **91 octane**, California pump premium (confirmed 2026-12-17; this record said 93 until then) |
+| Catalytic converter | **Fitted.** The ECU's protections must not cut spark while fuel is still flowing; see [open-issues.md](open-issues.md) |
 | Where it's tuned | Southern California, ~850 ft (close enough to sea level; ~101 kPa baro assumption is fine) |
 | Power goal | **About 200 hp, safety first.** The exact number doesn't matter; conservative beats pushing it |
 | Boost plan | Wastegate spring only (~7 psi, roughly 200 crank / 170 wheel hp), no boost controller, conservative timing and a rich mixture in boost |
 
 ### Injector limit
 
-The 265 cc injectors reach 85% duty at roughly 150–175 crank hp and are flat out at roughly 190–205 (estimates, assuming rated fuel pressure). Flyin' Miata rates its own Stage 1 kit at ~175 wheel hp on the stock 94–95 injectors run to their limit.
+The 265 cc injectors reach 85% duty at roughly 140–155 crank hp and are flat out at roughly 165–180, at the fuel use normally assumed for a rich boost mixture, 0.55–0.60 lb per hp per hour (re-estimated 2026-12-17; the earlier figures of 150–175 and 190–205 assume a leaner mixture, about 0.50). Flyin' Miata rates its own Stage 1 kit at ~175 wheel hp on the stock 94–95 injectors run to their limit.
 
-**The current injectors are staying for now** (decided 2026-12-15). So boost has to stay within what they can feed: log injector duty and limit revs in boost. About 200 hp with a safety margin waits for bigger injectors.
+Forecast from the tune's own tables at 150 kPa (about 7 psi), 110°F intake air and 13.8 V. The boost rows of the VE table are untested, so this is a forecast:
+
+| rpm | Duty, tune as it is | Duty if real VE is 10% higher and the target is 11.8 |
+|---|---|---|
+| 4,500 | 69% | 78% |
+| 5,000 | 78% | 88% |
+| 5,500 | 85% | 96% |
+| 6,000 | 93% | 105% (full) |
+| 6,500 | 100% (full) | full |
+
+An airflow estimate agrees: at 6,000 rpm and 150 kPa the engine moves about 18 lb/min of air, which needs about 940 cc/min of fuel at 11.8:1, against about 1,000 cc/min from four 265s fully open.
+
+**The current injectors are staying for now** (decided 2026-12-15, confirmed 2026-12-17). So boost has to stay within what they can feed: a 5,500 rpm limit for the boost phase, injector duty logged on every pull, and no pull extended past 85% duty. About 200 hp with a safety margin waits for bigger injectors.
 
 ## Engine
 
@@ -53,7 +66,7 @@ The 265 cc injectors reach 85% duty at roughly 150–175 crank hp and are flat o
 | Rail | Modified to a return-type system |
 | Feed line | Factory 5/16" (8 mm) hard line, then one continuous 5/16" fuel-injection hose to the rail. Leak-checked 2026-12-13: none. Return line size not confirmed |
 | Injectors | NB2 "purple top", 265 cc. Harness plugs are the stock grey 2-pin Denso type (broken originals replaced like-for-like with HiSport pigtails, Jan 2026). Injectors sold as plug-in for this car fit; EV6/USCAR injectors need Denso adapters |
-| Dead times | Voltage curve in the tune (0.915 ms @ 14 V). Still to verify against published purple-top data |
+| Dead times | Voltage curve in the tune (0.915 ms @ 14 V). No reliable published purple-top data was found (2026-12-17); to be checked on the car, see [open-issues.md](open-issues.md) |
 | Regulator | Type not confirmed. A return-style rail needs a boost-referenced 1:1 regulator |
 | Pressure | Key-on prime ~40 psi, held ~33.5 psi (2026-12-11). Idle pressure and the vacuum-reference check were never done; the inline gauge was removed because it seeped |
 
@@ -112,9 +125,10 @@ All came with the ECU order. Planned pins refer to the option connector in [ecu-
 ## Build notes
 
 - **Knock risk:** with the GT2560R the mid-range around peak torque is the most knock-sensitive area. Timing should be most conservative there.
-- **Spark table** is the base map's and untested under load. Review the boost rows before any boost.
-- **Injector headroom:** duty cycle will likely limit boost before the turbo does.
+- **Spark table** is the base map's and untested under load. Review the boost rows before any boost. Reviewed 2026-12-17: 17° at 150 kPa from 3,488 rpm up. On 91 octane with no knock sensing, the first-boost tune takes 4° out at and below about 4,400 rpm and 3° out above, and the timing stays there unless the car goes on a load-bearing dyno.
+- **Injector headroom:** duty cycle will likely limit boost before the turbo does. See the forecast under Injector limit.
 - **Fuel pressure relief:** the 94 fuel pump relay is the circuit opening relay, on a bracket behind the driver's side of the dash. Pull-relay-and-run only works when the engine runs; otherwise disconnect battery negative and crack the hose slowly into a rag.
-- **ECU safeties in place:** overboost fuel/spark cut (115 kPa since 2026-12-15 as a guard for no-boost driving; set to ~170 kPa before first boost), coolant-based rev limit.
+- **ECU safeties in place:** overboost fuel/spark cut (115 kPa since 2026-12-15 as a guard for no-boost driving; to become fuel cut only before the first drive, because of the catalytic converter; set to ~170 kPa before first boost), AFR safety (on), coolant-based rev limit (7,200 rpm warm; 5,500 planned for the boost phase). Oil-pressure shutdown waits for the sensor to be fitted.
+- **No knock sensor** is fitted or planned (decided 2026-12-17), so nothing measures knock margin. That is why boost timing goes in conservative and stays there.
 - **Old FM piggyback splices** remain in the factory harness near the ECU. Disturbing them can break factory circuits.
 - A crank trigger wheel is a possible later upgrade for steadier timing.
