@@ -115,8 +115,9 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 - [ ] Step 10 burned before the first drive (overboost fuel cut only, AFR-safety spark-kill time 0 s)
 - [ ] Timing rechecked at ~3,000 rpm with Trigger Angle -19
 - [ ] Are the 700–1200 rpm × 45–50 kPa VE cells too rich?
-- [ ] Injector dead times. No reliable published curve for the purple-top injectors was found (2026-12-17; forum values run from 0.6 ms at 13.2 V to 1.2–1.3 ms in vendor base maps). Check on the car: note warm idle AFR before and after the voltage-drop fix. A shift of more than about 0.3 means the curve's voltage slope is off
-- [ ] Fuel pressure at idle, vacuum line on vs off
+- [ ] Injector dead times. No reliable published curve for the purple-top injectors was found (2026-12-17; forum values run from 0.6 ms at 13.2 V to 1.2–1.3 ms in vendor base maps). Check on the car: note warm idle AFR before and after the voltage-drop fix. A shift of more than about 0.3 means the curve's voltage slope is off. Second check (added 2026-12-18), before the driving logs: step the idle AFR target from 14.5 to 13.0 in a temporary tune; the measured AFR should fall by the same ratio (14.1 to about 12.6). Less means dead time is set too long, more means too short
+- [ ] Fuel pressure at idle, vacuum line on vs off, plus a 7 psi hand-pump test of the regulator. **Gate: before the driving logs** (2026-12-18)
+- [ ] Knock sensing. None is fitted (decided 2026-12-17); reopened 2026-12-18, to be revisited later. Suggested in the meantime, not decided: a one-time listen with det cans on the first boost pulls, or pulling the plugs afterwards
 - [ ] Fuel pressure regulator type: is it boost-referenced 1:1?
 - [ ] Return line size (measure before buying fittings)
 - [ ] How high coolant gets at a long idle and on the road
@@ -132,7 +133,6 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 - [x] **Rev limit in the record (2026-12-17)** → the tune's warm limit is 7,200 rpm, or 7,000 above 90% throttle. The record said 6,000, which is the 120–140°F entry of the coolant curve. It comes down to 5,500 for the boost phase.
 - [x] **Fuel octane (2026-12-17)** → 91, California pump premium. The record said 93 until then.
 - [x] **Catalytic converter (2026-12-17)** → fitted.
-- [x] **Knock sensor (2026-12-17)** → none fitted and none planned.
 - [x] **Hot-restart stall (2026-12-13 → 2026-12-15)** → Cranking RPM was set to 700 (already so in the Oct 17 backup). On a hot start the engine fires to about 735–750 rpm, then dips to about 700 for a moment; below the Cranking RPM setting the ECU treats the engine as cranking, so it switched back to cranking mode on a running engine (timing 14° → 10°, dwell about 6 → 11 ms, pulse width about 10 → 18 ms) and it died. A throttle start worked because RPM went straight past 700. Cranking RPM 700 → 400 (the starter turns the engine at 200–240 rpm); three no-throttle hot starts at 181–186°F since, all clean. Low timing during the 2026-12-13 timing check was not the cause.
 - [x] **"Alternator not charging" (2026-12-13 → 2026-12-15)** → it charges: 14.2 V across the battery terminals at idle, and the charge light goes out once the car idles. The low voltage seen at the ECU comes from the drop in the switched feed (open fault above).
 - [x] **Idle valve pinned closed with idle above target** → idle air screw turned in (2026-12-15). Warm idle holds 940–955 rpm at 27–33% idle valve duty.

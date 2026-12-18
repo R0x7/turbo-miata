@@ -12,17 +12,22 @@ The plan from first start to boost, in order. Checked items are done.
   - [x] AFR matches the gauge off idle (steady ~1,900 rpm, 2026-12-15)
 - [x] **Ignition timing check** (2026-12-13, Trigger Angle -19, CAS paint-marked)
   - [ ] Recheck at ~3,000 rpm
-- [ ] **Fuel pressure.** Not verified at idle. Refit a gauge that seals, or use a rail test port: idle with the regulator vacuum line on (expect ~8–10 psi below base), then off and plugged (should return to base)
+- [ ] **Fuel pressure. A gate before the driving logs for the VE table** (since 2026-12-18). Not verified at idle. Refit a gauge that seals, or use a rail test port: idle with the regulator vacuum line on (expect ~8–10 psi below base), then off and plugged (should return to base, about 43.5 psi). Then, engine off and pump running, put 7 psi into the regulator port with a hand pump: fuel pressure should rise about 7 psi. The fuel table absorbs whatever the pressure is doing, and the 5,500 rpm limit assumes the regulator follows boost
 - [ ] **Idle and drivability**
   - [x] Idle hunt fixed (timing correction curve)
   - [x] Idle fuel ~14.0–14.2 warm
   - [x] Idle screw set: 950 rpm at about 30% idle valve duty (2026-12-15)
-  - [ ] Injector dead times checked on the car (no reliable published purple-top data; see [open-issues.md](open-issues.md))
+  - [ ] Injector dead times checked on the car before the driving logs, two ways (no reliable published purple-top data; see [open-issues.md](open-issues.md)): idle AFR before and after the voltage-drop fix, and the AFR-target step test at idle
   - [ ] Warm-up enrichment (mixture read lean of target between ~120 and 160°F) and afterstart enrichment
   - [x] Hot restart without throttle (Cranking RPM 700 → 400, 2026-12-15)
 - [ ] **Fix the voltage drop in the switched engine feed** (found 2026-12-15; see [open-issues.md](open-issues.md))
 - [ ] **Step 10 before the first drive.** Overboost protection to fuel cut only and the AFR-safety spark-kill time to 0 s, because the car has a catalytic converter (see [open-issues.md](open-issues.md))
 - [ ] **VE table.** Free-rev cells are within a few percent of target from idle to 3,000 rpm (2026-12-15). Next: gentle **off-boost** driving at light throttle and cruise, corrected from logs. The overboost cut sits at 115 kPa as a guard while this is done
+- [ ] **Drivability pass, before any boost** (added 2026-12-18). Each from logs, in this order:
+  - [ ] Accel enrichment: TPS-based, threshold set just above what a steady throttle produces, then the added pulse tuned from tip-ins (lean first means more, rich first means less). After the VE table, because it is added on top of it
+  - [ ] Overrun fuel cut: no bucking on lift-off, clean pick-up
+  - [ ] Warm-up and afterstart enrichment, from one cold-start log per session
+  - [ ] Closed-loop EGO back on, last, with small authority below 90 kPa and none in boost
 - [ ] **Safety sensors and protections.** Oil pressure and second coolant temp into the ECU, with timing pull or boost cut on low oil pressure or high coolant temp
 - [ ] **Boost leak test** before adding boost. Pressurize the intake through the turbo inlet with shop air to about 15–20 psi (a PVC cap with a tire valve works)
 - [ ] **Before first boost:** deal with the VICS butterflies, then a first-boost tune (plan of 2026-12-17):
@@ -33,8 +38,11 @@ The plan from first start to boost, in order. Checked items are done.
   - [ ] Rev limit 5,500 rpm, on the fixed limit and on the warm end of the coolant curve
   - [ ] Intake-temp timing retard of 1° per 10°F above 120°F (it starts at 180°F now)
   - [ ] AFR safety tightened to 0.7 AFR for 0.5 s at 150 kPa and above
-  - [ ] Overboost cut to ~170 kPa (it is at 115 kPa for no-boost driving)
-- [ ] **First boost on spring pressure.** Somewhere legal and empty, or on a dyno. Third gear from 2,500 rpm, full throttle to 4,000 rpm, lift, and read the log before the next pull. Then 4,500, 5,000 and 5,500 rpm, one step per log, correcting fuel in between. Stop extending at 85% injector duty. Abort if the gauge shows leaner than 12.5 in boost. Log peak MAP; MAP minus about 101 kPa gives the true spring pressure, and the log shows whether boost holds flat or creeps up with revs
+  - [ ] Overboost cut to 135 kPa to start (it is at 115 kPa for no-boost driving), then raised in stages as below
+- [ ] **First boost on spring pressure, approached in stages** (changed 2026-12-18). A fixed spring cannot be turned down, so the throttle and the overboost cut do it. Somewhere legal and empty, or on a dyno. The first-boost tune above goes in before the first stage
+  - [ ] **Part-throttle boost, cut at 135 kPa.** Third or fourth gear, 2,500–4,000 rpm, hold 105–130 kPa for 3–5 s at a time. Log, correct fuel, repeat. This measures the trend into boost before any full-throttle pull
+  - [ ] **Full-throttle pulls, cut at 155 kPa, then 170.** Third gear from 2,500 rpm, full throttle to 4,000 rpm, lift, and read the log before the next pull. Then 4,500, 5,000 and 5,500 rpm, one step per log, correcting fuel in between. Stop extending at 85% injector duty. Abort if the gauge shows leaner than 12.5 in boost. Log peak MAP; MAP minus about 101 kPa gives the true spring pressure, and the log shows whether boost holds flat or creeps up with revs. If the cut trips at 155 kPa, the spring is holding about 8 psi or boost is spiking: read the log, then go to 170
+  - [ ] **One fourth-gear pull** over the same range, once third gear is clean to 5,500 rpm. More load and heat; boost often runs slightly higher in a taller gear
 - [ ] **Boost solenoid.** Closed-loop boost control, only after low-end fuel and spark are stable. Not needed for the current goal
 
 ## Guard rails
@@ -43,6 +51,6 @@ The plan from first start to boost, in order. Checked items are done.
 - First drives: light throttle, under about 3,500 rpm and under about 90 kPa MAP, with a log running. The spark table has never been tested under load.
 - Tune fuel only when fully warm.
 - Injector duty decides how much boost is safe on the current injectors. The forecast is 85% duty at about 5,000–5,500 rpm at 7 psi, so 5,500 rpm is the limit for the boost phase (see [build.md](build.md)).
-- Timing stays conservative, most of all around peak torque. With 91 octane and no knock sensor, none is added back without a load-bearing dyno.
+- Timing stays conservative, most of all around peak torque. With 91 octane and no knock sensor, none is added back without a load-bearing dyno. Whether to add knock sensing will be revisited later (2026-12-18).
 - AFR safety is on. Above 55 kPa and 2,500 rpm, a mixture more than about 1.1–1.2 AFR leaner than target for a full second stops the engine as if the key were turned off. Lift off completely and let revs fall below 3,000; it comes back. Save the log.
 - The 115 kPa overboost guard cuts in if the turbo makes boost during no-boost driving.

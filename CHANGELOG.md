@@ -2,6 +2,17 @@
 
 Every change to the car and the tune, newest first. Tune file details are in [tunes/README.md](tunes/README.md).
 
+## 2026-12-18
+
+Desk review of the tuning method against published practice (DIYAutoTune, the MegaSquirt manual, HP Academy, Miata turbo forums). The order of work was found sound. No work on the car and no tune change.
+
+- **Fuel pressure is now a gate before the driving logs** for the VE table: idle with the regulator hose on, then off and plugged, then a 7 psi hand-pump test of the regulator. It was "when convenient".
+- **Second injector dead-time check added:** step the idle AFR target from 14.5 to 13.0 and see whether the measured mixture follows by the same ratio. Before the driving logs.
+- **Drivability pass added before boost:** accel enrichment, overrun fuel cut, warm-up and afterstart, then closed-loop EGO back on.
+- **Boost is approached in stages:** part-throttle boost with the overboost cut at 135 kPa, then full-throttle pulls at 155 and 170 kPa, then one fourth-gear pull. The plan used to go straight from 115 kPa to full-throttle pulls.
+- **Knock sensor: still none, but no longer closed.** The question will be revisited later. A one-time check (det cans on the first boost pulls, or pulling the plugs afterwards) has been suggested and not decided.
+- All of the above is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md) and [docs/open-issues.md](docs/open-issues.md).
+
 ## 2026-12-17
 
 Desk review of the tune in the ECU and of the whole setup. No work on the car and no tune change.
