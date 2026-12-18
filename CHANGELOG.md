@@ -13,6 +13,13 @@ Desk review of the tuning method against published practice (DIYAutoTune, the Me
 - **Knock sensor: still none, but no longer closed.** The question will be revisited later. A one-time check (det cans on the first boost pulls, or pulling the plugs afterwards) has been suggested and not decided.
 - All of the above is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md) and [docs/open-issues.md](docs/open-issues.md).
 
+Forum search of miataturbo.net and miata.net the same day, read signed in (about 45 threads). Nothing found contradicts the plan. No work on the car and no tune change.
+
+- **Dead-time check widened from one step to a mixture sweep.** The idle AFR target is stepped through 15.5, 14.5, 13.5, 12.5 and 11.5, and pulse width is plotted against MAP ÷ AFR; where the line meets zero fuel is the dead time. Reason: the one forum figure for the purple-top injectors is 0.6 ms at 13.2 V, against about 1.0 ms at 13.2 V on the tune's curve. One step can only say "too long" or "too short".
+- **Ignition switch feed added to the voltage-drop checks** (test 6 in [docs/open-issues.md](docs/open-issues.md)). A melted ignition switch plug is a known fault on these cars. On the 1994 diagram the switch feeds only the main relay's coil, so it is a side check, not the prime suspect.
+- **Decision: no AI plugin for TunerStudio.** A plugin released on 2026-12-08 (tunerstudio-mcp) lets an AI read and change the tune through TunerStudio, but needs a registered copy. Reading the logs and writing dated tune files stays the method.
+- **Backed up by other owners' reports:** the same kit and turbo on stock injectors ran out of fuel near 5,500 rpm; the NA regulator holds about 35 psi at idle and 45 psi with the hose off; fuel cut, not spark cut, with a catalytic converter; 11.7–11.8 AFR at 125–150 kPa.
+
 ## 2026-12-17
 
 Desk review of the tune in the ECU and of the whole setup. No work on the car and no tune change.

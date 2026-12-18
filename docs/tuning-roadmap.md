@@ -17,7 +17,7 @@ The plan from first start to boost, in order. Checked items are done.
   - [x] Idle hunt fixed (timing correction curve)
   - [x] Idle fuel ~14.0–14.2 warm
   - [x] Idle screw set: 950 rpm at about 30% idle valve duty (2026-12-15)
-  - [ ] Injector dead times checked on the car before the driving logs, two ways (no reliable published purple-top data; see [open-issues.md](open-issues.md)): idle AFR before and after the voltage-drop fix, and the AFR-target step test at idle
+  - [ ] Injector dead times checked on the car before the driving logs, two ways (no reliable published purple-top data; see [open-issues.md](open-issues.md)): idle AFR before and after the voltage-drop fix, and a five-step mixture sweep at idle with a line fit (widened from a single AFR-target step on 2026-12-18)
   - [ ] Warm-up enrichment (mixture read lean of target between ~120 and 160°F) and afterstart enrichment
   - [x] Hot restart without throttle (Cranking RPM 700 → 400, 2026-12-15)
 - [ ] **Fix the voltage drop in the switched engine feed** (found 2026-12-15; see [open-issues.md](open-issues.md))

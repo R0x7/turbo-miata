@@ -53,8 +53,14 @@ The diagrams are schematic and do not show where the white/red splices physicall
 | 4 | After ten minutes of idling, feel the relay and the INJ fuse | Noticeably warm | That contact is the bad one |
 | 5 | One probe on each side of a fuse: MAIN 80 A, INJ 30 A, COOLING FAN 30 A and ST SIG 10 A under the hood, ENGINE 15 A in the cabin panel | Under about 0.05 V | Healthy |
 | | | Over 0.1 V | That fuse or its socket is losing voltage |
+| 6 | Red on each of the two test points on top of the ENGINE 15 A fuse in the cabin panel, black on bare metal; compare with the battery | Within about 0.5 V of the battery | The ignition switch feed is healthy |
+| | | More than about 0.5 V lower | Look at the ignition switch plug under the steering column |
 
 The relay sits in the fuse block, so if the backs of its wires can't be reached for test 3, skip it and swap the relay. Do test 5 after tests 1–4, so reseating fuses doesn't hide the fault before it has been measured. Afterwards, with battery negative off, pull each fuse and look for corrosion, browned plastic or loose terminals. The MAIN fuse is bolted in; clean the bolt faces and tighten. Replace like for like, never with a higher rating.
+
+Test 6 was added on 2026-12-18 after a forum search. One owner burnt three main relays before finding the ignition switch plug under the dash melted, and a melted switch plug is a known fault on these cars. On the 1994 diagram the switch does not carry the white/red feed; it only powers the main relay's coil through the ENGINE 15 A fuse. So it is a side check, not the prime suspect. To look at the plug: battery negative off and wait a few minutes (air bag); drop the lower steering column cover (on a 1990, four Phillips screws from below, one deeply recessed and one a machine screw that goes back in its own hole; not confirmed for the 1994 column); find the white six-terminal plug on the switch, on the side of the column away from the key; look for browned or melted plastic and discoloured terminals. Leave any yellow connector alone.
+
+Test 4 is weak evidence either way: owners report that a healthy main relay runs hot in normal use.
 
 **Fix.** Fit a new main relay (Mazda B5B4-18-811) and clean or tighten its socket terminals, then measure again. If more than about 0.5 V is still missing, put the fuel pump on its own fused relay fed from the battery (battery and pump are both at the back of the car).
 
@@ -69,11 +75,15 @@ Sources:
 - [Main relay failure](https://www.miataturbo.net/general-miata-chat-9/main-relay-failure-91002/) (contact resistance, heat, relay failure)
 - [Miata charging circuit](https://grassrootsmotorsports.com/forum/grm/miata-charging-circuit-need-some-learning/258297/page1/) (what the INJ fuse and main relay feed, 1990 diagram)
 - [Flyin' Miata stock main relay](https://flyinmiata.com/products/stock-main-relay) (part number; check the socket for corrosion)
+- [Ignition switch story (burning main relays)](https://www.miataturbo.net/general-miata-chat-9/ignition-switch-story-burning-main-relays-108742/) (three relays burnt, switch plug melted; cured by a dedicated fuel pump relay)
+- [Main relay gets very hot](https://forum.miata.net/vb/showthread.php?t=698380) (a healthy relay runs hot)
+- [Cleaning the ignition switch](https://www.miata.net/garage/CleaningIgnitionSwitch.html) (1990 car: column cover, switch and plug)
+- [Flyin' Miata fuel pump rewire kit](https://www.flyinmiata.com/products/trackspeed-fuel-pump-rewire) (a ready-made dedicated pump relay)
 - [1994 system wiring diagrams](https://www.mellens.net/mazda/Mazda-Miata-1994/wiring.pdf) (Mitchell set: page 16 and 18 engine performance, page 54 charging)
 - [1994 electrical component locator](https://www.mellens.net/mazda/Mazda-Miata-1994/electrical_component_locations.pdf) (main relay and fuse block locations)
 - [1994 fuses and circuit breakers](reference/1994-fuses-and-circuit-breakers.pdf) (Mitchell, 7 pages: fuse block locations and what each fuse feeds; copy of [the original](https://www.mellens.net/mazda/Mazda-Miata-1994/fuses.pdf))
 
-The MiataTurbo threads were read from search excerpts only; the site did not allow the pages to be opened.
+The first MiataTurbo thread and the ignition switch thread were read in full on 2026-12-18. The other MiataTurbo threads were read from search excerpts only.
 
 ### Protections that cut spark, with a catalytic converter fitted
 
@@ -111,11 +121,11 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 
 ## To verify
 
-- [ ] Where the voltage drop in the switched engine feed is (tests 1–5 above)
+- [ ] Where the voltage drop in the switched engine feed is (tests 1–6 above)
 - [ ] Step 10 burned before the first drive (overboost fuel cut only, AFR-safety spark-kill time 0 s)
 - [ ] Timing rechecked at ~3,000 rpm with Trigger Angle -19
 - [ ] Are the 700–1200 rpm × 45–50 kPa VE cells too rich?
-- [ ] Injector dead times. No reliable published curve for the purple-top injectors was found (2026-12-17; forum values run from 0.6 ms at 13.2 V to 1.2–1.3 ms in vendor base maps). Check on the car: note warm idle AFR before and after the voltage-drop fix. A shift of more than about 0.3 means the curve's voltage slope is off. Second check (added 2026-12-18), before the driving logs: step the idle AFR target from 14.5 to 13.0 in a temporary tune; the measured AFR should fall by the same ratio (14.1 to about 12.6). Less means dead time is set too long, more means too short
+- [ ] Injector dead times. No reliable published curve for the purple-top injectors was found (2026-12-17; forum values run from 0.6 ms at 13.2 V to 1.2–1.3 ms in vendor base maps). Check on the car: note warm idle AFR before and after the voltage-drop fix. A shift of more than about 0.3 means the curve's voltage slope is off. Second check (added 2026-12-18 as one AFR-target step, widened the same day to a sweep), before the driving logs: step the idle AFR target through 15.5, 14.5, 13.5, 12.5 and 11.5, holding each for 30–40 s, and plot pulse width against MAP ÷ AFR. The points should lie on a line, and where it meets zero fuel is the dead time at that voltage. The one forum figure for these injectors, 0.6 ms at 13.2 V, is well under the tune's curve (about 1.0 ms at 13.2 V), which is why one step was not enough. Method: [How to find your injector dead time](https://www.miataturbo.net/ecus-tuning-54/how-find-your-injector-dead-time-56061/)
 - [ ] Fuel pressure at idle, vacuum line on vs off, plus a 7 psi hand-pump test of the regulator. **Gate: before the driving logs** (2026-12-18)
 - [ ] Knock sensing. None is fitted (decided 2026-12-17); reopened 2026-12-18, to be revisited later. Suggested in the meantime, not decided: a one-time listen with det cans on the first boost pulls, or pulling the plugs afterwards
 - [ ] Fuel pressure regulator type: is it boost-referenced 1:1?

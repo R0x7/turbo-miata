@@ -38,6 +38,10 @@ Fully warm, then: idle 30 s, steady holds at 1,500 / 2,000 / 2,500 / 3,000 rpm, 
 
 Engine fully warm (180°F+), shut off, wait 2–3 minutes, start a log, restart **without touching the throttle**. Repeat once.
 
+## A dead-time sweep log
+
+Fully warm, closed-loop off, nothing switching on or off (lights, blower), and note whether the radiator fan is running. Step the idle AFR target through 15.5, 14.5, 13.5, 12.5 and 11.5, holding each for 30–40 s. Skip a step if the idle turns rough or misfires. From the log: average pulse width, MAP, measured AFR and voltage for each step, then pulse width plotted against MAP ÷ AFR. The line's intercept is the dead time at that voltage. Put the normal tune back afterwards.
+
 ## File formats
 
 **`.msq` (tune)** is XML in ISO-8859-1 with CRLF line endings. Option strings must match exactly (`"Use Table"`, `"Fixed timing"`). VE table rows are MAP (15…200 kPa, low first), columns RPM (500, 700, 1200, 1500, 1800, 2300, 2900…). The repo's `.gitattributes` keeps git from changing the line endings.
