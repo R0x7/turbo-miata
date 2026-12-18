@@ -20,17 +20,19 @@ I don't know yet whether this is a good way to tune a car, and finding out is ha
 
 ## How it's gone so far
 
-The first thing I learned is that the obvious explanation was usually wrong.
+So far, the obvious explanation has usually been wrong.
 
-At first the car wouldn't start. First it was a weak battery (no RPM signal while cranking). Then, once it synced, the ignition timing turned out to be about 26° retarded. The cam angle sensor is from a 1.6 and sits on a later head, and that combination needs a Trigger Angle of -19. A timing light sorted it out.
+**It wouldn't start.** The first time, the ECU saw no RPM at all while cranking. The battery was sagging so far under the starter that the trigger signal disappeared, and fully charging it fixed that. After that the engine synced but still wouldn't fire, and a timing light showed why: it was about 26° retarded, sparking after top dead center when the ECU was asking for 10° before. The cam angle sensor is from a 1.6 on a later head, and that combination is clocked differently from what the ECU expects. We confirmed true TDC on the crank pulley (the zip-tie test), then walked the Trigger Angle setting from 10 to -19 until the light agreed with the ECU. The sensor is paint-marked now so it can't move unnoticed.
 
-Then the idle hunted up and down every couple of seconds. We chased it with fuel for a while, which probably left part of the fuel table too rich (it's flagged to recheck). The real problem was the idle timing correction curve. It was backwards, and had been since before I started. Mirroring it fixed the hunt.
+**The idle hunted** between about 820 and 1,350 rpm every couple of seconds. We chased it with fuel at first, and that probably left a patch of the fuel table too rich (the wideband lags, so the lean reading was likely from a different cell). It's flagged to recheck. The real cause was the idle timing correction curve. It was backwards: it took timing away when the idle dropped and added it when the idle rose, so it kept pushing the engine further off target. It had been like that since before I started. Mirroring the curve stopped the hunt.
 
-Then hot restarts stalled unless I touched the throttle. The log showed the engine catching at about 735 rpm and dipping to 698. Cranking RPM was set to 700, so the ECU decided the engine was cranking again. Dropping it to 400 fixed it.
+**Hot restarts stalled** unless I touched the throttle. The log showed the engine firing to about 735 rpm, dipping to 698, and then the ECU switching back to cranking mode. Cranking RPM was set to 700, so anything below that counted as cranking. Timing, dwell and fuel all jumped to cranking values on a running engine and it died. A throttle start got past 700 in one go, which is why it worked. The starter only turns the engine at 200–240 rpm, so dropping the setting to 400 fixed it, and every hot start since has been clean.
 
-For a couple of days I thought the alternator was dead, because the ECU only saw about 12.5 V. A meter across the battery said 14.2 V. In the logs the ECU voltage drops about a volt every time the fuel pump runs, so there's resistance somewhere between the battery and the ECU's power feed. More meter tests showed the ground side is fine and that the drop moves around, which points to a bad contact. The original main relay is the main suspect, and a new one is on order.
+**The idle sat too high,** over 1,100 rpm against a 950 target, with the idle valve already fully closed. The ECU had nothing left to pull, so I turned the idle air screw in. Now it idles at 950 with the valve around 30% open and room to work in both directions.
 
-Guessing wouldn't have fixed any of those. Most of them came from going through a log line by line.
+**The alternator looked dead.** The ECU only saw about 12.5 V, but a meter across the battery read 14.2 V, so the alternator was fine and something between the battery and the ECU was losing voltage. In the logs the ECU voltage drops about a volt every time the fuel pump runs. That means resistance in the shared power feed to the ECU, injectors and fuel pump. More meter tests showed the ground side is good and the loss wanders from minute to minute, which points to a bad contact. The original main relay is the prime suspect. A new one is on order, along with fresh fuses. This one isn't fixed yet.
+
+Most of these were found by going through a log sample by sample, not by guessing.
 
 ## Some ground rules
 
