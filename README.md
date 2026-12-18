@@ -6,6 +6,18 @@ It's not hooked into the laptop with a plugin. It's more low-tech than that. I g
 
 I don't know yet if this is a good way to tune a car. That's kind of the point. This repo is the notebook.
 
+## Contents
+
+- [How it's gone so far](#how-its-gone-so-far)
+- [Some ground rules](#some-ground-rules)
+- [Where the information comes from](#where-the-information-comes-from)
+  - [Sources used so far](#sources-used-so-far)
+- [Where it's headed](#where-its-headed)
+- [Current status](#current-status)
+- [Next steps](#next-steps)
+- [What's in here](#whats-in-here)
+- [Recording a change](#recording-a-change)
+
 ## How it's gone so far
 
 The first thing I learned is that the obvious explanation was usually wrong.
