@@ -31,6 +31,53 @@ These came out of the first few sessions, mostly from things going sideways:
 - When something in these notes turns out to be wrong (it's happened with the octane and the rev limit), fix it and say when.
 - Mark guesses as guesses. Some numbers in here, like injector duty in boost, are calculated rather than measured, and they say so.
 
+## Where the information comes from
+
+Most of what Claude works from is the car itself. That means the TunerStudio logs, the tune files and whatever I measure with a meter, a timing light or a gauge. Claude reads the `.mlg` logs directly rather than looking at screenshots of graphs, so it can see every sample of RPM, MAP, AFR, timing, pulse width and voltage. The tune files are plain XML, and a new tune is always built from the one that's actually in the ECU.
+
+When a question can't be answered from the car, it goes looking. Roughly in this order of trust:
+
+1. **Factory documents.** The 1994 wiring diagrams, the component locator and the fuse chart settled where the main relay is and what's on its circuit. The diagram's own label puts the relay on the wrong side of the engine bay, and the locator and other owners both disagree with it. So even the factory paperwork gets checked against something.
+2. **The ECU maker's documentation.** The AMP install guide for this exact unit (pinouts, jumpers) and the MS3Pro manual (for example, don't use spark cut with a catalytic converter).
+3. **Forums.** Mostly miataturbo.net and forum.miata.net, plus a Grassroots Motorsports thread on the charging circuit. This is where other people's real-world numbers come from, like how much voltage drop is normal, injector dead times, and where the same kit on the same injectors ran out of fuel. On 2026-12-18 it went through about 45 threads, read signed in. Earlier searches could only see excerpts, and the notes say which threads were read in full and which weren't.
+4. **General tuning references.** DIYAutoTune, the MegaSquirt manual and HP Academy, used to check that the order of work made sense.
+5. **Parts vendors.** Flyin' Miata, mainly for part numbers and what their own kit is rated at.
+
+The rule is that a forum post is a data point, not an answer. Where sources disagree, or there's only one of them (the purple-top dead time is a single forum figure), the plan is to measure it on the car instead.
+
+The build history comes from my own paperwork: about 29 order receipts from 2023 to 2026, the machine shop invoice and my compression test numbers. That's what [docs/parts-and-costs.md](docs/parts-and-costs.md) and [docs/build.md](docs/build.md) are built from.
+
+### Sources used so far
+
+Factory and ECU documents:
+
+- [1994 system wiring diagrams](https://www.mellens.net/mazda/Mazda-Miata-1994/wiring.pdf)
+- [1994 electrical component locator](https://www.mellens.net/mazda/Mazda-Miata-1994/electrical_component_locations.pdf)
+- [1994 fuses and circuit breakers](docs/reference/1994-fuses-and-circuit-breakers.pdf) (a copy is kept in this repo)
+- [AMP MM9495 install guide](https://ampenginemanagement.com/blogs/mspnp-pro-documentation/pro-mm9495-installation)
+- [MS3Pro manual, firmware 1.6.1](https://cdn.shopify.com/s/files/1/0960/0014/7754/files/MS3Pro_User_Manual_Firmware_1.6.1_MSPNP.pdf)
+- [DIYAutoTune MSPNP-Pro MM9495 page](https://www.diyautotune.com/product/mspnppro-mm9495/)
+
+Forum threads:
+
+- [OEM ECU wiring circuit: is voltage drop on 12V-IGN to ECU intended behavior?](https://www.miataturbo.net/ecus-tuning-54/oem-ecu-wiring-circuit-voltage-drop-12v-ign-ecu-intended-behavior-79223/)
+- [Voltage discrepancy on 12V+ to Megasquirt](https://www.miataturbo.net/megasquirt-18/voltage-discrepancy-12v-megasquirt-problem-61837/)
+- [14.6V at battery, MS reporting 13.2V](https://www.miataturbo.net/megasquirt-18/14-6v-battery-ms-reporting-13-2v-102009/)
+- [Main relay failure](https://www.miataturbo.net/general-miata-chat-9/main-relay-failure-91002/)
+- [Main relay gets very hot](https://forum.miata.net/vb/showthread.php?t=698380)
+- [Ignition switch story (burning main relays)](https://www.miataturbo.net/general-miata-chat-9/ignition-switch-story-burning-main-relays-108742/)
+- [An NA6 build thread, page 3](https://www.miataturbo.net/build-threads-57/bartons-na6-85627/page3/)
+- [How to find your injector dead time](https://www.miataturbo.net/ecus-tuning-54/how-find-your-injector-dead-time-56061/)
+- [Miata charging circuit](https://grassrootsmotorsports.com/forum/grm/miata-charging-circuit-need-some-learning/258297/page1/) (Grassroots Motorsports)
+- [Cleaning the ignition switch](https://www.miata.net/garage/CleaningIgnitionSwitch.html) (miata.net garage)
+
+Parts:
+
+- [Flyin' Miata stock main relay](https://flyinmiata.com/products/stock-main-relay)
+- [Flyin' Miata fuel pump rewire kit](https://www.flyinmiata.com/products/trackspeed-fuel-pump-rewire)
+
+The rest of the threads from the 2026-12-18 search are summarized in the [change log](CHANGELOG.md) rather than listed one by one.
+
 ## Where it's headed
 
 The goal is roughly 200 hp, but I'd rather have a car that's safe than hit a number. So boost stays on the wastegate spring (around 7 psi), with no boost controller and conservative timing. There's no knock sensor (I may revisit that) and the fuel is 91 octane, so timing in boost will stay well under the base map. The stock-size injectors are staying for now, which caps the boost phase at 5,500 rpm.
