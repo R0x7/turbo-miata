@@ -2,9 +2,9 @@
 
 This is a 1994 Miata with a Flyin' Miata turbo kit (Garrett GT2560R), a rebuilt 1.8 and a MegaSquirt ECU (MSPNP-Pro). I bought the turbo kit in 2023 and the ECU in mid-2026. Somewhere in between I decided to see how far I could get tuning it with Claude.
 
-It's not hooked into the laptop with a plugin. It's more low-tech than that. I go out to the car, start it, record a log in TunerStudio and bring the files back. Claude reads the log and tells me what it thinks is going on. If the tune needs to change, it writes a new tune file with a list of what's different. I load it, burn it and go record another log. Anything that needs hands or eyes, like the timing light, the idle screw or a multimeter, is me.
+There's no plugin wiring Claude into the laptop. Each session I go out to the car, start it, record a log in TunerStudio and bring the files back inside. Claude reads the log and tells me what it thinks is going on, and when the tune needs a change it writes a new tune file listing exactly what's different. I load that, burn it to the ECU and go record another log. I handle anything that needs hands or eyes, like the timing light, the idle screw or the multimeter.
 
-I don't know yet if this is a good way to tune a car. That's kind of the point. This repo is the notebook.
+I don't know yet whether this is a good way to tune a car, and finding out is half the point. This repo is where I'm keeping notes along the way.
 
 ## Contents
 
