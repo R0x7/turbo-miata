@@ -41,6 +41,7 @@ Details for each are in [docs/open-issues.md](docs/open-issues.md) and [docs/tun
 | [docs/tuning-workflow.md](docs/tuning-workflow.md) | How tune changes are made, how to read the logs, file format notes |
 | [docs/open-issues.md](docs/open-issues.md) | Open faults and things still to verify |
 | [docs/parts-and-costs.md](docs/parts-and-costs.md) | Parts bought and what they cost |
+| [docs/reference/](docs/reference/) | Factory and service reference documents (1994 fuse and circuit breaker chart) |
 | [sessions/](sessions/) | Notes from each tuning or wrenching session |
 | [tunes/](tunes/) | Tune files (`.msq`) and the history of what each one changed |
 | [logs/](logs/) | Datalogs (`.mlg`) worth keeping |

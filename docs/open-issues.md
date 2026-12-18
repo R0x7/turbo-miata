@@ -71,6 +71,7 @@ Sources:
 - [Flyin' Miata stock main relay](https://flyinmiata.com/products/stock-main-relay) (part number; check the socket for corrosion)
 - [1994 system wiring diagrams](https://www.mellens.net/mazda/Mazda-Miata-1994/wiring.pdf) (Mitchell set: page 16 and 18 engine performance, page 54 charging)
 - [1994 electrical component locator](https://www.mellens.net/mazda/Mazda-Miata-1994/electrical_component_locations.pdf) (main relay and fuse block locations)
+- [1994 fuses and circuit breakers](reference/1994-fuses-and-circuit-breakers.pdf) (Mitchell, 7 pages: fuse block locations and what each fuse feeds; copy of [the original](https://www.mellens.net/mazda/Mazda-Miata-1994/fuses.pdf))
 
 The MiataTurbo threads were read from search excerpts only; the site did not allow the pages to be opened.
 
