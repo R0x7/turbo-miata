@@ -23,7 +23,7 @@ Rules:
 - **Tune fuel only when fully warm.** Warm-up enrichment ends at about 172°F, and the mixture drifts richer as the engine warms even beyond what the enrichment accounts for.
 - **At warm idle on table timing the ECU commands about 14°,** so a timing light shows ~14°, not 10°.
 - **Cranking voltage is only 7.9–8.9 V at the ECU**, and cranking speed is 200–240 rpm. That figure includes the feed loss below, so the battery itself is probably nearer 9.5–10 V while cranking.
-- **The ECU reads about 1.3–1.7 V below the battery** with the engine running, because the feed it measures really is that low (open fault, 2026-12-15). Key-on with the engine off it reads 10.5–10.8 V while the fuel pump primes and 11.6–12.0 V once the pump stops.
+- **The ECU reads about 1.3–1.7 V below the battery** with the engine running, because the feed it measures really is that low (open fault, 2026-12-15). The gap wanders: at the diagnostic box it was 0.45–0.95 V on 2026-12-17. Expect the ECU reading to rise to about 14 V once it is fixed. Key-on with the engine off it reads 10.5–10.8 V while the fuel pump primes and 11.6–12.0 V once the pump stops.
 - **`porteh` bit 16 is the fuel pump output:** on for the two-second prime at key-on, off until cranking, then on while the engine runs.
 - Idle AFR drifts from about 14.5 at 170°F to 14.1–14.2 at 184°F and above.
 - The fan switches on at 190°F and off at 185°F.

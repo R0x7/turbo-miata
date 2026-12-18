@@ -14,14 +14,14 @@ _Last updated: 2026-12-18_
 | Warm idle | ~950 rpm, AFR ~14.1–14.5 |
 | Ignition timing | Verified with a timing light, Trigger Angle **-19**, on "Use Table" |
 | Tune in the ECU | `2026-12-15_step9-boost-guard.msq` |
-| Open fault | **The switched power feed to the ECU, injectors and fuel pump runs about 1.3–1.7 V below battery voltage** (roughly 0.25 Ω of resistance; the main relay and its socket are the first suspects). The alternator itself is charging (14.2 V at the battery) |
+| Open fault | **The switched power feed to the ECU, injectors and fuel pump runs below battery voltage:** about 1.5–1.8 V low on 2026-12-15, 0.45–0.95 V low on 2026-12-17. The ground side tested good, so the loss is on the positive side, and it wanders, which points to a poor contact. The original main relay is the prime suspect; a new relay and fuses are on order. The alternator itself is charging (14.2–14.35 V at the battery) |
 | Power goal | About 200 hp, safety first: wastegate spring only (~7 psi), no boost controller, conservative timing |
 | Fuel and limits | 91 octane (California pump premium). Catalytic converter fitted. No knock sensor for now (to be revisited). The 265 cc injectors stay for now, so the boost phase is limited to 5,500 rpm |
 | Boost | None yet. Base tune first |
 
 ## Next steps
 
-1. **Trace the voltage drop in the switched engine feed.** Six checks with the engine idling, listed in [docs/open-issues.md](docs/open-issues.md): diagnostic box +B to bare engine metal, diagnostic box GND to bare engine metal, across the main relay plug, feel the relay and INJ fuse for heat, a meter across each engine fuse, then the ignition switch feed at the ENGINE fuse. Likely fix: a new main relay and a cleaned socket. Fix it before boost, and preferably before the first drive.
+1. **Fix the voltage drop in the switched engine feed.** Tests on 2026-12-17 put it on the positive side and point to a poor contact. When the parts arrive: note the warm idle AFR and voltages first, fit the new main relay, clean its socket, replace the tired fuse cartridges, then re-measure battery against diagnostic box +B (target under about 0.3 V). Still to do: the fuse voltage drops and the ignition switch feed at the ENGINE fuse. The steps and readings are in [docs/open-issues.md](docs/open-issues.md). Fix it before boost, and preferably before the first drive.
 2. **Step 10 before the first drive.** The car has a catalytic converter, so overboost protection goes to fuel cut only and the AFR-safety spark-kill time to 0 s. Not yet written.
 3. **Fuel pressure and dead-time checks, before the first drive.** Fuel pressure at idle with the regulator hose on and off, plus a 7 psi hand-pump test of the regulator; and a five-step mixture sweep at idle to measure injector dead time. The fuel table is built on both.
 4. **First light-load drive with a log running**, for the rest of the VE table. No boost: the overboost cut is set to 115 kPa as a guard. Light throttle only, under about 3,500 rpm and under about 90 kPa MAP, with steady cruises of 10 s or so at a few speeds. Watch coolant. AFR safety is on: a lean stretch under load above 2,500 rpm stops the engine until the throttle is lifted.

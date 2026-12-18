@@ -86,11 +86,23 @@ Taken from receipts, July 2023 – July 2026. Totals include tax and shipping un
 |---|---|---|---|
 | 2024-08-04 | RockAuto | Valve cover gasket, 2× cam seal, CAS seal, NGK 4589 plugs ×4, NGK 9160 plug wires (listed by the vendor for a 1.6) | $97.62 |
 
+## Ordered 2026-12-17 for the voltage-drop fix
+
+Prices are as shown at ordering and are not in the totals above.
+
+| Vendor | Items | Price |
+|---|---|---|
+| O'Reilly | 3× Littelfuse PAL030BP 30 A fuse cartridge | $19.47 |
+| O'Reilly | Littelfuse PAL040BP 40 A fuse cartridge | $6.49 |
+| Amazon | 80 A main fuse, Mazda H117-67-099. Listed by Mazda from 1999, same bolt-down style; check the two tabs against the old one before fitting. The fitted fuse looked intact, so this may stay a spare | $17.65 |
+| Amazon | Main relay, an unbranded aftermarket copy of Mazda B5B4-18-811. Good for proving the diagnosis, not the relay to leave in a boosted car | Not recorded |
+| Amazon | 300-piece blade fuse assortment (mini, standard and micro) | $13.31 |
+
 ## Still to buy
 
 | Item | Why | About |
 |---|---|---|
-| Ballenger CONN-86059 pigtail | Proper adapter for the IAT at the MAF harness plug | $8.99 |
+| Ballenger CONN-86059 pigtail (ordered 2026-12-15, not yet fitted) | Proper adapter for the IAT at the MAF harness plug | $8.99 |
 | Fuel pressure gauge that seals, or a rail test port | Idle fuel pressure check | |
-| Alternator (if the current one tests bad) | Charging fault | |
+| Genuine Mazda main relay B5B4-18-811 | To replace the aftermarket copy once the diagnosis is proven | $32.99 at Flyin' Miata |
 | Bigger injectors | Needed for ~200 hp with a safety margin. Not now | |

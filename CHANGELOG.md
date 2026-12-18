@@ -22,7 +22,7 @@ Forum search of miataturbo.net and miata.net the same day, read signed in (about
 
 ## 2026-12-17
 
-Desk review of the tune in the ECU and of the whole setup. No work on the car and no tune change.
+Desk review of the tune in the ECU and of the whole setup. No tune change. The only work on the car was the voltage-drop measurements at the end of this entry.
 
 - **Record corrected: the warm rev limit is 7,200 rpm** (7,000 above 90% throttle), not 6,000. The 6,000 is the 120–140°F entry of the coolant curve.
 - **Record corrected: the fuel is 91 octane** (California pump premium), not 93.
@@ -33,6 +33,14 @@ Desk review of the tune in the ECU and of the whole setup. No work on the car an
 - **Decision: the 265 cc injectors still stay for now.** The boost phase gets a 5,500 rpm limit.
 - **Decision: no knock sensor.** None is fitted and none is planned. Boost timing will start 3–4° under the base map and stay there.
 - First-boost plan written into [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
+
+Evening: voltage-drop tests on the car (multimeter, engine idling; added to this record on 2026-12-18).
+
+- **The ground side is good; the whole loss is on the positive side.** Diagnostic box GND to bare engine metal read 0 V.
+- **The drop wanders: 0.95 V, then about 0.45 V a few minutes later,** against 1.5–1.8 V on 2026-12-15 (battery 14.35 V; diagnostic box +B 13.4 V, then 13.9 V). That points to a poor contact, not wire resistance.
+- The main relay is the original (marked B6S8) and is the prime suspect. **A new main relay, an 80 A main fuse, 30 A and 40 A fuse cartridges and a blade fuse assortment were ordered.**
+- Under-hood fuse box checked against the 1994 chart from a photo: three positions look odd (5 ABS, 7 AIR BAG empty, 10 RETRACTOR) and need confirming on the car.
+- Readings, fuse findings and the steps for when the parts arrive are in [docs/open-issues.md](docs/open-issues.md).
 
 ## 2026-12-16
 

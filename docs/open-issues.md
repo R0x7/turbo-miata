@@ -14,6 +14,41 @@ Found 2026-12-15. With the engine idling:
 
 So the ECU's reading is right, and the feed it measures is about 1.3–1.7 V low. That feed is the white/red wire from the main relay; it powers the ECU, the injectors, the idle valve, the cam angle sensor, the diagnostic box +B terminal and, through the circuit opening relay under the dash, the fuel pump.
 
+#### Measured 2026-12-17
+
+Multimeter, engine idling. TunerStudio was not connected, so there is no ECU reading from this day.
+
+| Where | Voltage |
+|---|---|
+| Across the battery terminals | 14.35 V |
+| Diagnostic box +B to bare engine metal (test 1) | 13.4 V, then 13.9 V on a retest a few minutes later |
+| Diagnostic box GND to bare engine metal (test 2) | 0 V |
+
+- **The ground side is good, so the whole loss is on the positive side.**
+- **The drop wanders:** 0.95 V, then about 0.45 V at the retest (the battery was not re-measured then), against 1.5–1.8 V on 2026-12-15. A drop that moves this much between days and within one session is a poor contact, not wire resistance.
+- Test 3 (across the relay) was not done: the backs of the relay wires can't be reached without pulling the fuse box.
+- Test 4 was inconclusive. The main relay is the original, marked B6S8 (the 1990–97 Denso part). After idling it felt mildly warm, not hot, and the coil alone warms a relay.
+- Not yet done: a wiggle test (meter on +B, press and wiggle the relay and the INJ fuse, watch for a jump), the fuse voltage drops (test 5) and the ignition switch feed (test 6).
+- **Verdict: replace the main relay, inspect and clean its socket, then re-measure battery against +B at idle.** Target is under about 0.3 V. A new relay and fuses are on order (see [parts-and-costs.md](parts-and-costs.md)).
+
+**Under-hood fuse box, the same day,** read from a photo against the [1994 fuse chart](reference/1994-fuses-and-circuit-breakers.pdf):
+
+- Matches the chart: 1 HEAD 30 A, 2 INJ 30 A, 3 MAIN 80 A (bolt-in, looks intact), 4 BTN 40 A, 6 COOLING FAN 30 A, 8 AD FAN 20 A, 9 ST SIG 10 A.
+- Position 5 (ABS 60 A, ABS cars only): a pale pink cartridge is fitted; its rating has not been read.
+- Position 7 (AIR BAG 10 A): the slot looks empty. Not known whether it was pulled on purpose. Leave it empty until that is settled.
+- Position 10 (RETRACTOR 30 A): a yellow fuse that looks like a 20 A is fitted.
+- These three odd positions were read from a blurry photo and have not been confirmed on the car.
+- The cartridges are standard-size female PAL fuses (Littelfuse PAL030BP / PAL040BP, Bussmann BP-FMX-30 / BP-FMX-40), not the mini size.
+
+**When the parts arrive:**
+
+1. Before changing anything, note the warm idle AFR and the battery and +B voltages. The injector dead-time check needs the before and after AFR.
+2. Battery negative off. Wait a few minutes before going near the AIR BAG slot.
+3. Swap the main relay. Look into its socket for green, browned or loose terminals and clean them.
+4. Replace the 30 A cartridges in positions 1, 2 and 6, and the 40 A in position 4. Look hardest at the INJ socket (position 2).
+5. Unbolt the MAIN fuse, clean the bolt faces and retighten, or fit the new one if its tabs match.
+6. Reconnect, idle, and measure battery against +B again, with TunerStudio connected so the ECU reading is logged too. Note the warm idle AFR.
+
 #### Researched 2026-12-15 (nothing new measured on the car)
 
 **It is real and it is resistance, roughly 0.25 Ω between the battery and the white/red feed.** The datalogs show it: with the key on and the engine off, the ECU reads 10.5–10.8 V during the two-second fuel pump prime and 11.6–12.0 V as soon as the pump stops (`2026-12-15_20.40.19.mlg`, `2026-12-13_13.58.23.mlg`). The pump alone costs about 1.0–1.1 V, and a 165 L/h pump of this type is rated at about 4.2 A. A reading that moves with load like this is not an ECU calibration error.
@@ -41,7 +76,7 @@ What follows from that:
 
 The diagrams are schematic and do not show where the white/red splices physically sit in the harness.
 
-**Next tests, engine idling:**
+**Tests, engine idling** (status 2026-12-17: 1 and 2 done, 3 skipped, 4 inconclusive, 5 and 6 not yet done):
 
 | # | Probes | Reading | Meaning |
 |---|---|---|---|
@@ -121,7 +156,8 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 
 ## To verify
 
-- [ ] Where the voltage drop in the switched engine feed is (tests 1–6 above)
+- [ ] Where the voltage drop in the switched engine feed is (tests 1–6 above). 2026-12-17: positive side, a poor contact; new main relay and fuses on order, then re-measure
+- [ ] Under-hood fuse positions 5 (ABS), 7 (AIR BAG, looks empty) and 10 (RETRACTOR, looks like a 20 A in a 30 A position): confirm on the car what is fitted and what belongs there
 - [ ] Step 10 burned before the first drive (overboost fuel cut only, AFR-safety spark-kill time 0 s)
 - [ ] Timing rechecked at ~3,000 rpm with Trigger Angle -19
 - [ ] Are the 700–1200 rpm × 45–50 kPa VE cells too rich?
