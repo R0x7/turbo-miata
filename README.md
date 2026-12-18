@@ -1,56 +1,43 @@
 # Claude is tuning my car
 
-A 1994 Mazda Miata (NA8) with a Flyin' Miata Stage 1 turbo kit (Garrett GT2560R), a rebuilt +1 mm 1.8 with a 1999–2000 solid-lifter head, and an MSPNP-Pro (MS3) ECU tuned in TunerStudio.
+This is a 1994 Miata with a Flyin' Miata turbo kit (Garrett GT2560R), a rebuilt 1.8 and a MegaSquirt ECU (MSPNP-Pro). I bought the turbo kit in 2023 and the ECU in mid-2026. Somewhere in between I decided to see how far I could get tuning it with Claude.
 
-I do the wrenching, hold the timing light and turn the key. Claude reads the datalogs, reads and writes the tune files, researches the wiring and the parts, and keeps this record. Neither of us is a professional tuner, and there is no dyno. So the whole project is built around going slowly, measuring everything, and being able to undo any step.
+It's not hooked into the laptop with a plugin. It's more low-tech than that. I go out to the car, start it, record a log in TunerStudio and bring the files back. Claude reads the log and tells me what it thinks is going on. If the tune needs to change, it writes a new tune file with a list of what's different. I load it, burn it and go record another log. Anything that needs hands or eyes, like the timing light, the idle screw or a multimeter, is me.
 
-This repo is the record of the car: what's on it, how it's wired, every tune revision, every log a change was based on, and the reasoning behind each decision.
+I don't know yet if this is a good way to tune a car. That's kind of the point. This repo is the notebook.
 
-## The approach
+## How it's gone so far
 
-### Who does what
+The first thing I learned is that the obvious explanation was usually wrong.
 
-| Me, at the car | Claude, at the desk |
-|---|---|
-| Starts the engine, records a TunerStudio log, describes what it sounds and feels like | Parses the `.mlg` log directly (the binary format is documented in [docs/tuning-workflow.md](docs/tuning-workflow.md)) and reads RPM, MAP, AFR, timing, pulse width, voltage and engine status bits line by line |
-| Loads and burns the tune Claude wrote | Writes each change as a **new, dated `.msq`** with a list of exactly what changed, built from the tune actually in the ECU |
-| Anything that needs eyes or hands: timing light, idle air screw, multimeter, fuel pressure gauge | Works out what to measure, where to put the probes, and what each reading would mean, before I go out to the car |
-| Decides the goals and the risk | Researches parts, wiring diagrams, forum reports and manuals, and says which claims are measured and which are estimates |
+At first the car wouldn't start. First it was a weak battery (no RPM signal while cranking). Then, once it synced, the ignition timing turned out to be about 26° retarded. The cam angle sensor is from a 1.6 and sits on a later head, and that combination needs a Trigger Angle of -19. A timing light sorted it out.
 
-Claude cannot hear the engine, smell fuel or feel a hot relay. Every conclusion goes back to a measurement I can take. Claude never connects to the ECU itself: a TunerStudio plugin that would let an AI change the tune directly was looked at on 2026-12-18 and turned down, so every change still passes through a file I load and burn.
+Then the idle hunted up and down every couple of seconds. We chased it with fuel for a while, which probably left part of the fuel table too rich (it's flagged to recheck). The real problem was the idle timing correction curve. It was backwards, and had been since before I started. Mirroring it fixed the hunt.
 
-### The rules
+Then hot restarts stalled unless I touched the throttle. The log showed the engine catching at about 735 rpm and dipping to 698. Cranking RPM was set to 700, so the ECU decided the engine was cranking again. Dropping it to 400 fixed it.
 
-- **One change per tune file.** If the next log is worse, there is exactly one thing to undo. The [tune history](tunes/README.md) reads as a chain: `idle-step1` → `idle-step2` → … → `step9-boost-guard`.
-- **Diff before loading.** Every new tune is compared against the one it was built from, so nothing changes by accident.
-- **Never overwrite `CurrentTune.msq`.** TunerStudio owns it.
-- **Tune fuel only when fully warm**, and line AFR up against RPM and MAP with the wideband's lag (the sensor is after the turbo).
-- **Measure before blaming a part.** A wrong diagnosis costs money and hides the real fault.
-- **Write down what was wrong in the record, too.** When an assumption turns out false (octane, rev limit, a "dead" alternator), the correction goes in the change log with the date.
+For a couple of days I thought the alternator was dead, because the ECU only saw about 12.5 V. A meter across the battery said 14.2 V. In the logs the ECU voltage drops about a volt every time the fuel pump runs, so there's resistance somewhere between the battery and the ECU's power feed. More meter tests showed the ground side is fine and that the drop moves around, which points to a bad contact. The original main relay is the main suspect, and a new one is on order.
 
-### Safety first, then power
+Guessing wouldn't have fixed any of those. Most of them came from going through a log line by line.
 
-The goal is about 200 hp, but it is a soft goal. Conservative beats a number.
+## Some ground rules
 
-- **Boost on the wastegate spring only** (~7 psi). No boost controller until the base tune is solid.
-- **No knock sensor for now** (the question is open again since 2026-12-18), and 91 octane California pump fuel. Nothing measures knock margin, so boost timing goes in 3–4° under the base map and stays there without a load-bearing dyno.
-- **The stock-size 265 cc injectors stay for now**, so the forecast injector duty sets the limits: 5,500 rpm for the boost phase, duty logged on every pull, no pull past 85%.
-- **ECU protections stay on while tuning:** an overboost cut at 115 kPa so the car cannot make boost by accident during no-boost driving, AFR safety that stops the engine on a lean stretch under load, and a coolant-based rev limit. Because a catalytic converter is fitted, the protections are moving to fuel cut rather than spark cut.
-- **Boost comes last**, after fuel pressure and injector dead time are measured, the voltage fault is fixed, the VE table is filled in from light-load driving, a drivability pass is done, and the intake has passed a leak test. Even then it comes in stages: part-throttle boost with the overboost cut at 135 kPa, then full-throttle pulls with the cut at 155 and then 170 kPa. The order is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
+These came out of the first few sessions, mostly from things going sideways:
 
-### Why the logs, not guesses
+- One change per tune file. If the next log is worse, there's only one thing to undo. The files are named by date and step, so the [tune history](tunes/README.md) reads in order.
+- Compare each new tune with the one it came from before loading it.
+- Don't touch `CurrentTune.msq`. TunerStudio rewrites it.
+- Only tune fuel when the engine is fully warm.
+- When something in these notes turns out to be wrong (it's happened with the octane and the rev limit), fix it and say when.
+- Mark guesses as guesses. Some numbers in here, like injector duty in boost, are calculated rather than measured, and they say so.
 
-Most of the progress so far came from reading the data instead of trusting the obvious explanation:
+## Where it's headed
 
-- **"Won't start" was timing, not fuel.** The engine synced but fired about 26° retarded, because a 1.6 cam angle sensor sits on the NB head. A timing light and a Trigger Angle of -19 fixed it.
-- **The hunting idle was a backwards correction curve.** The idle timing correction pulled timing when RPM was low and added it when high, so it chased itself every two seconds. It had been that way since before these sessions. Mirroring the curve stopped it.
-- **The hot-restart stall was one setting.** The log showed the engine fire to 735 rpm, dip to 698, and the ECU drop back into cranking mode (timing, dwell and fuel all jumping) because Cranking RPM was set to 700. Setting it to 400 fixed it; three clean hot starts since.
-- **The "dead alternator" was charging all along.** The ECU read 12.5 V, but the battery read 14.2 V. The logs show the ECU voltage falling about 1 V whenever the fuel pump runs, so the loss is resistance in the switched feed. Meter tests on the car then showed the ground side good and a drop that wanders from minute to minute, which points to a poor contact; the original main relay is the prime suspect and a new one is on order. The readings are in [docs/open-issues.md](docs/open-issues.md).
-- **Early fuel changes were partly wrong**, and the record says so. Some cells were raised against a lean reading that, after accounting for wideband delay, belonged to a different row. They are flagged to recheck from driving logs.
+The goal is roughly 200 hp, but I'd rather have a car that's safe than hit a number. So boost stays on the wastegate spring (around 7 psi), with no boost controller and conservative timing. There's no knock sensor (I may revisit that) and the fuel is 91 octane, so timing in boost will stay well under the base map. The stock-size injectors are staying for now, which caps the boost phase at 5,500 rpm.
 
-### Estimates are labelled
+Boost is a long way off. First I need to fix the voltage drop, check fuel pressure and injector dead time, drive gently to fill in the fuel table, sort out drivability and do a boost leak test. Then boost comes in small steps. The full order is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
 
-Where something is calculated rather than measured (injector duty at 7 psi, battery voltage while cranking, hp per injector size) the record says it is an estimate and shows how it was worked out. Research cites its sources, and says when a source could only be read in part.
+This isn't a professional tune and there's no dyno. If something in here looks wrong to you, it might be.
 
 ## Current status
 
