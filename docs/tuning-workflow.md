@@ -42,6 +42,8 @@ Engine fully warm (180°F+), shut off, wait 2–3 minutes, start a log, restart 
 
 Fully warm, closed-loop off, nothing switching on or off (lights, blower), and note whether the radiator fan is running. Step the idle AFR target through 15.5, 14.5, 13.5, 12.5 and 11.5, holding each for 30–40 s. Skip a step if the idle turns rough or misfires. From the log: average pulse width, MAP, measured AFR and voltage for each step, then pulse width plotted against MAP ÷ AFR. The line's intercept is the dead time at that voltage. Put the normal tune back afterwards.
 
+**Pin the idle valve first (learned 2026-12-18).** With closed-loop idle on, the valve moves between steps, MAP shifts, and the intercept then depends on how airflow is assumed to follow MAP. Narrow the closed-loop idle duty limits to one step either side of the normal warm duty for the test. With the valve still and MAP well under half of atmospheric, the idle air flow is choked and constant, so plot pulse width against 1 ÷ (rpm × AFR) instead; idle speed will wander and that is fine. An intercept far below 0.5 ms is not a dead time: look for fuel that does not come from the injectors (fuel in the oil, a leaking regulator diaphragm) before touching the curve.
+
 ## File formats
 
 **`.msq` (tune)** is XML in ISO-8859-1 with CRLF line endings. Option strings must match exactly (`"Use Table"`, `"Fixed timing"`). VE table rows are MAP (15…200 kPa, low first), columns RPM (500, 700, 1200, 1500, 1800, 2300, 2900…). The repo's `.gitattributes` keeps git from changing the line endings.

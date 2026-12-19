@@ -101,7 +101,7 @@ Still to do: fit a proper adapter pigtail, Ballenger CONN-86059 (Yazaki 090II 5-
 | Spark mode | **4G63** (the MS3 mode for the Miata NA CAS), wasted spark, noise filters off |
 | Trigger Angle / Offset | **-19** (was 10 until 2026-12-13). Each point moves timing about 1°; lowering it advances. Only meant to adjust ±20°; anything beyond that should come from rotating the CAS |
 | Injectors | 265 cc, required fuel 11.8 ms, 4 cylinders, fully sequential |
-| Dead-time curve | 1.935 / 1.410 / 1.115 / 0.915 / 0.850 / 0.785 ms at 8 / 10 / 12 / 14 / 15 / 16 V. No reliable published curve for these injectors was found (2026-12-17); the one forum figure is 0.6 ms at 13.2 V, against about 1.0 ms on this curve. To be measured on the car with a mixture sweep at idle (2026-12-18) |
+| Dead-time curve | 1.935 / 1.410 / 1.115 / 0.915 / 0.850 / 0.785 ms at 8 / 10 / 12 / 14 / 15 / 16 V. No reliable published curve for these injectors was found (2026-12-17); the one forum figure is 0.6 ms at 13.2 V, against about 1.0 ms on this curve. Swept at idle twice on 2026-12-18; the fit gives about 0.1 ms, which is not a real dead time, so the curve is unchanged (see [open-issues.md](open-issues.md)) |
 | EGO | Wide band, 1 sensor, port O2 In, **no correction** (closed loop off for VE tuning) |
 | Boost control | Off |
 | Overboost cut | **Fuel cut only** at **115 kPa** (about 2 psi). The 115 kPa guard for no-boost driving dates from 2026-12-15; it was 191 kPa. Fuel cut only since step 10 on 2026-12-18 (catalytic converter); it cut fuel and spark before. Raised in stages for boost: 135 kPa for part-throttle boost, then 155 and 170 kPa for the full-throttle pulls |

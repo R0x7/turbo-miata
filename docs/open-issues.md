@@ -149,6 +149,22 @@ The MS3Pro manual says not to use spark cut for overboost on a car with a cataly
 
 **Fix, before the first drive:** a new tune (step 10) with overboost on fuel cut only and the AFR-safety spark-kill time at 0 s. Done 2026-12-18.
 
+### Dead-time sweep reads about 0.1 ms; fuel in the oil
+
+Found 2026-12-18. Two mixture sweeps at warm idle, the second with the idle valve pinned, both say the fuel delivered at idle behaves like k × (pulse width − about 0.1 ms). The tune's dead time at that voltage is 0.97 ms, and 0.5–0.8 ms is normal for this kind of injector, so 0.1 ms is not a dead time. The mixture follows only about two-thirds of a commanded change. Tables and fits are in [../sessions/2026-12-18.md](../sessions/2026-12-18.md).
+
+Possible causes, not yet told apart:
+
+- **Steady fuel that does not come from the commanded pulse,** 17–28% of idle fuel if the real dead time is 0.65–0.97 ms. The oil has a slight fuel smell (2026-12-18), most likely from an earlier flood, and has not been changed since. Fuel boiling out of hot oil is drawn into the intake through the PCV, and the mixture is known to drift richer as the engine warms. A leaking injector or a regulator diaphragm leaking into its vacuum hose would look the same.
+- **Injectors non-linear at short pulses** (about 1.6–2.0 ms of fuel pulse at idle).
+- **The wideband compressing its readings.** The gauge and the ECU share one sensor, so their agreement does not rule it out.
+
+**Next:** oil and filter change before driving. Then, fully hot, repeat three pinned steps (13.0, 10.5, 15.5). A response closer to one-for-one means the oil was the cause, and that run gives a usable dead time. No change means the regulator hose and the injectors move up the list. The dead-time curve stays as it is meanwhile; setting it to 0.1 ms would be wrong whatever the cause.
+
+### Idle hangs after a rev
+
+Found 2026-12-18. After a throttle blip the idle sits at 1,350–1,550 rpm for 6–8 s before closed loop winds it down. Whenever the throttle leaves closed, the idle valve goes to the closed-loop initial-value table plus the dashpot adder: 40.9% + 3.1% = 43.9%. Since the idle screw was set on 2026-12-15 the engine needs only 28–29% to idle at 950, so it lands with far too much air. A step 11 tune is written (initial-value lookup by coolant instead of intake temperature; the 160 and 200°F rows lowered by about 11 points) and **not loaded yet**. The cold rows were left alone, so some hang may remain during warm-up.
+
 ### Fuel readings to correct
 
 Steady free-rev holds, fully warm, 2026-12-15 (wideband cross-check passed):
@@ -174,14 +190,17 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 
 ## To verify
 
-- [ ] Where the voltage drop in the switched engine feed is (tests 1–6 above). 2026-12-17: positive side, a poor contact; new main relay and fuses on order, then re-measure
+- [x] Where the voltage drop in the switched engine feed is: the MAIN and INJ fuses, replaced 2026-12-18 (0.2–0.3 V left). Test 6, the ignition switch plug, is still worth doing as a side check
+- [ ] Oil and filter change before driving: slight fuel smell in the oil (2026-12-18)
+- [ ] Pinned dead-time sweep repeated on fresh oil (13.0, 10.5 and 15.5 steps)
+- [ ] Step 11 loaded and the idle checked after a rev
 - [ ] Under-hood fuse positions 5 (ABS), 7 (AIR BAG, looks empty) and 10 (RETRACTOR, looks like a 20 A in a 30 A position): confirm on the car what is fitted and what belongs there
 - [x] Step 10 burned 2026-12-18 (overboost fuel cut only, AFR-safety spark-kill time 0 s)
 - [ ] Timing rechecked at ~3,000 rpm with Trigger Angle -19
 - [ ] Are the 700–1200 rpm × 45–50 kPa VE cells too rich?
-- [ ] Injector dead times. No reliable published curve for the purple-top injectors was found (2026-12-17; forum values run from 0.6 ms at 13.2 V to 1.2–1.3 ms in vendor base maps). Check on the car: note warm idle AFR before and after the voltage-drop fix. A shift of more than about 0.3 means the curve's voltage slope is off. Second check (added 2026-12-18 as one AFR-target step, widened the same day to a sweep), before the driving logs: step the idle AFR target through 15.5, 14.5, 13.5, 12.5 and 11.5, holding each for 30–40 s, and plot pulse width against MAP ÷ AFR. The points should lie on a line, and where it meets zero fuel is the dead time at that voltage. The one forum figure for these injectors, 0.6 ms at 13.2 V, is well under the tune's curve (about 1.0 ms at 13.2 V), which is why one step was not enough. Method: [How to find your injector dead time](https://www.miataturbo.net/ecus-tuning-54/how-find-your-injector-dead-time-56061/)
+- [ ] Injector dead times. **Swept twice on 2026-12-18; the result is not a usable dead time (section above). Repeat after the oil change.** Background: no reliable published curve for the purple-top injectors was found (2026-12-17; forum values run from 0.6 ms at 13.2 V to 1.2–1.3 ms in vendor base maps). Check on the car: note warm idle AFR before and after the voltage-drop fix. A shift of more than about 0.3 means the curve's voltage slope is off. Second check (added 2026-12-18 as one AFR-target step, widened the same day to a sweep), before the driving logs: step the idle AFR target through 15.5, 14.5, 13.5, 12.5 and 11.5, holding each for 30–40 s, and plot pulse width against MAP ÷ AFR. The points should lie on a line, and where it meets zero fuel is the dead time at that voltage. The one forum figure for these injectors, 0.6 ms at 13.2 V, is well under the tune's curve (about 1.0 ms at 13.2 V), which is why one step was not enough. Method: [How to find your injector dead time](https://www.miataturbo.net/ecus-tuning-54/how-find-your-injector-dead-time-56061/)
 - [ ] Regulator hose-pull check at warm idle, read on the wideband (about 10% richer with the hose off and plugged; no fuel in the hose). **Before the first drive** (added 2026-12-18)
-- [ ] Fuel pressure with a gauge at idle, vacuum line on vs off, plus a 7 psi hand-pump test of the regulator. **Gate: before any boost** (moved 2026-12-18 from before the driving logs; see [tuning-roadmap.md](tuning-roadmap.md))
+- [ ] Fuel pressure with a gauge at idle, vacuum line on vs off, plus a 7 psi test of the regulator (a parts-store loaner gauge kit with a 5/16" hose tee, and a bicycle pump kept under 10 psi; decided 2026-12-19). **Gate: before any boost** (moved 2026-12-18 from before the driving logs; see [tuning-roadmap.md](tuning-roadmap.md))
 - [ ] Knock sensing. None is fitted (decided 2026-12-17); reopened 2026-12-18, to be revisited later. Suggested in the meantime, not decided: a one-time listen with det cans on the first boost pulls, or pulling the plugs afterwards
 - [ ] Fuel pressure regulator type: is it boost-referenced 1:1?
 - [ ] Return line size (measure before buying fittings)

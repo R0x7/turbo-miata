@@ -4,6 +4,16 @@ Every change to the car and the tune, newest first. Tune file details are in [tu
 
 ## 2026-12-18
 
+Late night: **two dead-time sweeps at idle, and fuel found in the oil.** No tune change; the dead-time curve is as it was. Full numbers in [sessions/2026-12-18.md](sessions/2026-12-18.md).
+
+- **The mixture follows only about two-thirds of a commanded change.** First sweep, closed-loop idle on: targets 15.5 to 11.5 gave 14.80 to 12.16.
+- **Second sweep with the idle valve pinned** (closed-loop duty limits narrowed to 72–73 steps, about 28%), so the idle air flow stays constant and the fit needs no airflow model. A clean line, intercept 0.07 ms (likely range 0.00–0.16 ms) against the 0.97 ms in the tune.
+- **0.1 ms is not a real dead time** (0.5–0.8 ms is normal), so something adds fuel that does not scale with the pulse, or flattens the response another way: fuel-diluted oil venting through the PCV, a leaking injector or regulator diaphragm, injectors that are non-linear at short pulses, or the wideband.
+- **A slight fuel smell in the oil,** most likely from an earlier flood; the oil has not been changed since. Oil and filter change before driving, then three of the pinned steps again.
+- **Idle hang after a rev diagnosed.** The closed-loop initial duty (43.9% with the dashpot adder) is far above the 28–29% the engine has needed since the idle screw was set. A step 11 tune is written and not loaded; it is not in the repo yet.
+- **Record corrected:** the rebuilt engine has about 300 miles on it from break-in on the old piggyback. "Not yet driven" is true only of the new ECU.
+- **Tools for the fuel pressure gauge check:** a loaner test kit and a bicycle pump for the 7 psi step, not a bought hand pump.
+
 Later: **fuel pressure gate moved from before the driving logs to before boost.** No work on the car and no tune change.
 
 - **Why:** the first drives stay under 90 kPa, so the regulator's boost reference is not used. Key-on prime read ~40 psi on 2026-12-11, in the stock range, and the idle tuned normally. The wideband and AFR safety cover a lean mixture.
