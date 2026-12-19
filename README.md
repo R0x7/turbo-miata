@@ -96,7 +96,7 @@ The rest of the threads from the 2026-12-18 search are summarized in the [change
 
 The goal is roughly 200 hp, but I'd rather have a car that's safe than hit a number. So boost stays on the wastegate spring (around 7 psi), with no boost controller and conservative timing. There's no knock sensor (I may revisit that) and the fuel is 91 octane, so timing in boost will stay well under the base map. The stock-size injectors are staying for now, which caps the boost phase at 5,500 rpm.
 
-Boost is a long way off. First I need to check fuel pressure and injector dead time, drive gently to fill in the fuel table, sort out drivability and do a boost leak test. Then boost comes in small steps. The full order is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
+Boost is a long way off. First I need to check injector dead time, drive gently to fill in the fuel table, sort out drivability, check fuel pressure with a gauge and do a boost leak test. Then boost comes in small steps. The full order is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
 
 This isn't a professional tune and there's no dyno. If something in here looks wrong to you, it might be.
 
@@ -117,7 +117,7 @@ _Last updated: 2026-12-18_
 
 ## Next steps
 
-1. **Fuel pressure and dead-time checks, before the first drive.** Fuel pressure at idle with the regulator hose on and off, plus a 7 psi hand-pump test of the regulator; and a five-step mixture sweep at idle to measure injector dead time. The fuel table is built on both.
+1. **Regulator and dead-time checks, before the first drive.** Pull the regulator's vacuum hose at warm idle and plug it: the wideband should go about 10% richer, with no fuel in the hose. Then a five-step mixture sweep at idle to measure injector dead time. The gauge check of fuel pressure (hose on and off, plus a 7 psi hand-pump test of the regulator) now waits until before boost.
 2. **First light-load drive with a log running**, for the rest of the VE table. No boost: the overboost cut is set to 115 kPa as a guard. Light throttle only, under about 3,500 rpm and under about 90 kPa MAP, with steady cruises of 10 s or so at a few speeds. Watch coolant. AFR safety is on: a lean stretch under load above 2,500 rpm stops the engine until the throttle is lifted.
 3. **Recheck timing at ~3,000 rpm** with Trigger Angle -19.
 4. **Drivability pass before any boost:** accel enrichment, overrun fuel cut, warm-up and afterstart (the mixture reads 15–16 for about 10 s after a hot start), then closed-loop EGO back on.

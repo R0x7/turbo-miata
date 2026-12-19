@@ -12,7 +12,7 @@ The plan from first start to boost, in order. Checked items are done.
   - [x] AFR matches the gauge off idle (steady ~1,900 rpm, 2026-12-15)
 - [x] **Ignition timing check** (2026-12-13, Trigger Angle -19, CAS paint-marked)
   - [ ] Recheck at ~3,000 rpm
-- [ ] **Fuel pressure. A gate before the driving logs for the VE table** (since 2026-12-18). Not verified at idle. Refit a gauge that seals, or use a rail test port: idle with the regulator vacuum line on (expect ~8–10 psi below base), then off and plugged (should return to base, about 43.5 psi). Then, engine off and pump running, put 7 psi into the regulator port with a hand pump: fuel pressure should rise about 7 psi. The fuel table absorbs whatever the pressure is doing, and the 5,500 rpm limit assumes the regulator follows boost
+- [ ] **Regulator hose-pull check, before the first drive** (added 2026-12-18; no gauge needed). At warm idle, pull the vacuum hose off the fuel pressure regulator and plug the hose end. The wideband should go about 10% richer straight away (roughly 14.5 → 13.2) and come back when the hose goes on again. No change means the regulator is not seeing vacuum: fix that before logging. Look at and smell the hose end: fuel there means a torn regulator diaphragm, and no drive
 - [ ] **Idle and drivability**
   - [x] Idle hunt fixed (timing correction curve)
   - [x] Idle fuel ~14.0–14.2 warm
@@ -29,6 +29,7 @@ The plan from first start to boost, in order. Checked items are done.
   - [ ] Warm-up and afterstart enrichment, from one cold-start log per session
   - [ ] Closed-loop EGO back on, last, with small authority below 90 kPa and none in boost
 - [ ] **Safety sensors and protections.** Oil pressure and second coolant temp into the ECU, with timing pull or boost cut on low oil pressure or high coolant temp
+- [ ] **Fuel pressure with a gauge. A gate before any boost** (moved 2026-12-18 from before the driving logs). Not verified at idle. Refit a gauge that seals, or use a rail test port: idle with the regulator vacuum line on (expect ~8–10 psi below base), then off and plugged (should return to base, about 43.5 psi). Then, engine off and pump running, put 7 psi into the regulator port with a hand pump: fuel pressure should rise about 7 psi. The 5,500 rpm limit and the injector duty forecast assume the regulator follows boost. The first drives go ahead without it: key-on prime read ~40 psi (2026-12-11), the idle tuned normally and those drives stay under 90 kPa. The fuel table absorbs whatever the pressure is doing, so if this check finds a fault the low-load cells are logged again after the fix
 - [ ] **Boost leak test** before adding boost. Pressurize the intake through the turbo inlet with shop air to about 15–20 psi (a PVC cap with a tire valve works)
 - [ ] **Before first boost:** deal with the VICS butterflies, then a first-boost tune (plan of 2026-12-17):
   - [x] Spark table's boost rows reviewed: 17° at 150 kPa from 3,488 rpm up, base-map values
@@ -47,8 +48,8 @@ The plan from first start to boost, in order. Checked items are done.
 
 ## Guard rails
 
-- No boost until the base tune, fuel pressure and safety checks above are done.
-- First drives: light throttle, under about 3,500 rpm and under about 90 kPa MAP, with a log running. The spark table has never been tested under load.
+- No boost until the base tune, the fuel pressure gauge check and the safety checks above are done.
+- First drives: after the regulator hose-pull check, light throttle, under about 3,500 rpm and under about 90 kPa MAP, with a log running. The spark table has never been tested under load.
 - Tune fuel only when fully warm.
 - Injector duty decides how much boost is safe on the current injectors. The forecast is 85% duty at about 5,000–5,500 rpm at 7 psi, so 5,500 rpm is the limit for the boost phase (see [build.md](build.md)).
 - Timing stays conservative, most of all around peak torque. With 91 octane and no knock sensor, none is added back without a load-bearing dyno. Whether to add knock sensing will be revisited later (2026-12-18).

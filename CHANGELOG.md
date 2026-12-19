@@ -4,6 +4,13 @@ Every change to the car and the tune, newest first. Tune file details are in [tu
 
 ## 2026-12-18
 
+Later: **fuel pressure gate moved from before the driving logs to before boost.** No work on the car and no tune change.
+
+- **Why:** the first drives stay under 90 kPa, so the regulator's boost reference is not used. Key-on prime read ~40 psi on 2026-12-11, in the stock range, and the idle tuned normally. The wideband and AFR safety cover a lean mixture.
+- **What it costs:** the fuel table absorbs whatever the pressure is doing. If the gauge check later finds the regulator not following vacuum, the low-load cells (about 10% off at idle) are logged again after the fix.
+- **Added before the first drive:** a hose-pull check with no gauge. At warm idle, pull the regulator's vacuum hose and plug it; the wideband should go about 10% richer (roughly 14.5 → 13.2). No change, or fuel in the hose, stops the drive.
+- **Unchanged:** the gauge check and the 7 psi hand-pump test are still required before any boost.
+
 Night: **step 10 burned** (`2026-12-18_step10-cat-fuel-cut.msq`). The car has a catalytic converter, so two protections no longer cut spark: overboost protection went from fuel and spark cut to fuel cut only, and the AFR-safety spark-kill time from 0.5 s to 0 s. The overboost cut stays at 115 kPa and AFR safety stays on. Confirmed from the tune TunerStudio saved after the burn. The engine has not been run on it yet.
 
 Evening: **voltage drop fixed.** New engine fuses fitted in the under-hood block. The main relay is still the original. No tune change.

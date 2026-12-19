@@ -68,7 +68,7 @@ An airflow estimate agrees: at 6,000 rpm and 150 kPa the engine moves about 18 l
 | Injectors | NB2 "purple top", 265 cc. Harness plugs are the stock grey 2-pin Denso type (broken originals replaced like-for-like with HiSport pigtails, Jan 2026). Injectors sold as plug-in for this car fit; EV6/USCAR injectors need Denso adapters |
 | Dead times | Voltage curve in the tune (0.915 ms @ 14 V). No reliable published purple-top data was found (2026-12-17); the one forum figure is 0.6 ms at 13.2 V, against about 1.0 ms on this curve. To be measured on the car with a mixture sweep at idle, see [open-issues.md](open-issues.md) |
 | Regulator | Type not confirmed. A return-style rail needs a boost-referenced 1:1 regulator |
-| Pressure | Key-on prime ~40 psi, held ~33.5 psi (2026-12-11). Idle pressure and the vacuum-reference check were never done; the inline gauge was removed because it seeped |
+| Pressure | Key-on prime ~40 psi, held ~33.5 psi (2026-12-11). Idle pressure and the vacuum-reference check were never done; the inline gauge was removed because it seeped. The gauge check is a gate before boost, with a hose-pull check on the wideband before the first drive (2026-12-18) |
 
 ## Ignition and trigger
 
