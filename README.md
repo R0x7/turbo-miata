@@ -109,7 +109,7 @@ _Last updated: 2026-12-18_
 | Running? | **Starts hot and cold without throttle, idles steadily and free-revs cleanly.** Not yet driven |
 | Warm idle | ~950 rpm, AFR ~14.1–14.5 |
 | Ignition timing | Verified with a timing light, Trigger Angle **-19**, on "Use Table" |
-| Tune in the ECU | `2026-12-15_step9-boost-guard.msq` |
+| Tune in the ECU | `2026-12-18_step10-cat-fuel-cut.msq` |
 | Electrical | **Voltage drop fixed 2026-12-18.** A cracked 80 A main fuse and a corroded injector fuse were replaced. Battery 14.2–14.3 V, diagnostic box +B 14.0 V, ECU 13.7 V at idle |
 | Power goal | About 200 hp, safety first: wastegate spring only (~7 psi), no boost controller, conservative timing |
 | Fuel and limits | 91 octane (California pump premium). Catalytic converter fitted. No knock sensor for now (to be revisited). The 265 cc injectors stay for now, so the boost phase is limited to 5,500 rpm |
@@ -117,11 +117,10 @@ _Last updated: 2026-12-18_
 
 ## Next steps
 
-1. **Step 10 before the first drive.** The car has a catalytic converter, so overboost protection goes to fuel cut only and the AFR-safety spark-kill time to 0 s. Not yet written.
-2. **Fuel pressure and dead-time checks, before the first drive.** Fuel pressure at idle with the regulator hose on and off, plus a 7 psi hand-pump test of the regulator; and a five-step mixture sweep at idle to measure injector dead time. The fuel table is built on both.
-3. **First light-load drive with a log running**, for the rest of the VE table. No boost: the overboost cut is set to 115 kPa as a guard. Light throttle only, under about 3,500 rpm and under about 90 kPa MAP, with steady cruises of 10 s or so at a few speeds. Watch coolant. AFR safety is on: a lean stretch under load above 2,500 rpm stops the engine until the throttle is lifted.
-4. **Recheck timing at ~3,000 rpm** with Trigger Angle -19.
-5. **Drivability pass before any boost:** accel enrichment, overrun fuel cut, warm-up and afterstart (the mixture reads 15–16 for about 10 s after a hot start), then closed-loop EGO back on.
+1. **Fuel pressure and dead-time checks, before the first drive.** Fuel pressure at idle with the regulator hose on and off, plus a 7 psi hand-pump test of the regulator; and a five-step mixture sweep at idle to measure injector dead time. The fuel table is built on both.
+2. **First light-load drive with a log running**, for the rest of the VE table. No boost: the overboost cut is set to 115 kPa as a guard. Light throttle only, under about 3,500 rpm and under about 90 kPa MAP, with steady cruises of 10 s or so at a few speeds. Watch coolant. AFR safety is on: a lean stretch under load above 2,500 rpm stops the engine until the throttle is lifted.
+3. **Recheck timing at ~3,000 rpm** with Trigger Angle -19.
+4. **Drivability pass before any boost:** accel enrichment, overrun fuel cut, warm-up and afterstart (the mixture reads 15–16 for about 10 s after a hot start), then closed-loop EGO back on.
 
 Details for each are in [docs/open-issues.md](docs/open-issues.md) and [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
 

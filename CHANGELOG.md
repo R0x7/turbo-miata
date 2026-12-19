@@ -4,6 +4,8 @@ Every change to the car and the tune, newest first. Tune file details are in [tu
 
 ## 2026-12-18
 
+Night: **step 10 burned** (`2026-12-18_step10-cat-fuel-cut.msq`). The car has a catalytic converter, so two protections no longer cut spark: overboost protection went from fuel and spark cut to fuel cut only, and the AFR-safety spark-kill time from 0.5 s to 0 s. The overboost cut stays at 115 kPa and AFR safety stays on. Confirmed from the tune TunerStudio saved after the burn. The engine has not been run on it yet.
+
 Evening: **voltage drop fixed.** New engine fuses fitted in the under-hood block. The main relay is still the original. No tune change.
 
 - **What was found:** the old 80 A MAIN fuse had no plastic cover and had been cracked at some point, and the old INJ 30 A fuse had blue-green corrosion on its element. The rest looked sound.

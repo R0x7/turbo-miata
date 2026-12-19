@@ -21,7 +21,7 @@ The plan from first start to boost, in order. Checked items are done.
   - [ ] Warm-up enrichment (mixture read lean of target between ~120 and 160°F) and afterstart enrichment
   - [x] Hot restart without throttle (Cranking RPM 700 → 400, 2026-12-15)
 - [x] **Fix the voltage drop in the switched engine feed** (found 2026-12-15; fixed 2026-12-18 by replacing a cracked 80 A MAIN fuse and a corroded INJ fuse; 0.2–0.3 V left at idle; see [open-issues.md](open-issues.md))
-- [ ] **Step 10 before the first drive.** Overboost protection to fuel cut only and the AFR-safety spark-kill time to 0 s, because the car has a catalytic converter (see [open-issues.md](open-issues.md))
+- [x] **Step 10 before the first drive** (burned 2026-12-18). Overboost protection to fuel cut only and the AFR-safety spark-kill time to 0 s, because the car has a catalytic converter (see [open-issues.md](open-issues.md))
 - [ ] **VE table.** Free-rev cells are within a few percent of target from idle to 3,000 rpm (2026-12-15). Next: gentle **off-boost** driving at light throttle and cruise, corrected from logs. The overboost cut sits at 115 kPa as a guard while this is done
 - [ ] **Drivability pass, before any boost** (added 2026-12-18). Each from logs, in this order:
   - [ ] Accel enrichment: TPS-based, threshold set just above what a steady throttle produces, then the added pulse tuned from tip-ins (lean first means more, rich first means less). After the VE table, because it is added on top of it

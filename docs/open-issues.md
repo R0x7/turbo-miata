@@ -136,16 +136,18 @@ Sources:
 
 The first MiataTurbo thread and the ignition switch thread were read in full on 2026-12-18. The other MiataTurbo threads were read from search excerpts only.
 
-### Protections that cut spark, with a catalytic converter fitted
+### Protections that cut spark, with a catalytic converter fitted (fixed 2026-12-18)
 
-Found 2026-12-17 in a review of the tune. The car has a catalytic converter, and two protections that are live in the ECU cut spark:
+**Fixed 2026-12-18 by step 10** (`2026-12-18_step10-cat-fuel-cut.msq`, burned): overboost is on fuel cut only and the AFR-safety spark-kill time is 0 s.
+
+Found 2026-12-17 in a review of the tune. The car has a catalytic converter, and two protections that were live in the ECU cut spark:
 
 - **Overboost protection** cuts fuel and spark together (the 115 kPa guard).
 - **AFR safety** kills spark for 0.5 s with the injectors still firing, then cuts fuel.
 
 The MS3Pro manual says not to use spark cut for overboost on a car with a catalytic converter, because backfires can damage it, and to set the AFR-safety spark-kill time to 0. Both protections are likely to act on the first drives: the turbo can reach 115 kPa, and an untuned part of the fuel table can trip AFR safety.
 
-**Fix, before the first drive:** a new tune (step 10, not yet written) with overboost on fuel cut only and the AFR-safety spark-kill time at 0 s.
+**Fix, before the first drive:** a new tune (step 10) with overboost on fuel cut only and the AFR-safety spark-kill time at 0 s. Done 2026-12-18.
 
 ### Fuel readings to correct
 
@@ -174,7 +176,7 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 
 - [ ] Where the voltage drop in the switched engine feed is (tests 1–6 above). 2026-12-17: positive side, a poor contact; new main relay and fuses on order, then re-measure
 - [ ] Under-hood fuse positions 5 (ABS), 7 (AIR BAG, looks empty) and 10 (RETRACTOR, looks like a 20 A in a 30 A position): confirm on the car what is fitted and what belongs there
-- [ ] Step 10 burned before the first drive (overboost fuel cut only, AFR-safety spark-kill time 0 s)
+- [x] Step 10 burned 2026-12-18 (overboost fuel cut only, AFR-safety spark-kill time 0 s)
 - [ ] Timing rechecked at ~3,000 rpm with Trigger Angle -19
 - [ ] Are the 700–1200 rpm × 45–50 kPa VE cells too rich?
 - [ ] Injector dead times. No reliable published curve for the purple-top injectors was found (2026-12-17; forum values run from 0.6 ms at 13.2 V to 1.2–1.3 ms in vendor base maps). Check on the car: note warm idle AFR before and after the voltage-drop fix. A shift of more than about 0.3 means the curve's voltage slope is off. Second check (added 2026-12-18 as one AFR-target step, widened the same day to a sweep), before the driving logs: step the idle AFR target through 15.5, 14.5, 13.5, 12.5 and 11.5, holding each for 30–40 s, and plot pulse width against MAP ÷ AFR. The points should lie on a line, and where it meets zero fuel is the dead time at that voltage. The one forum figure for these injectors, 0.6 ms at 13.2 V, is well under the tune's curve (about 1.0 ms at 13.2 V), which is why one step was not enough. Method: [How to find your injector dead time](https://www.miataturbo.net/ecus-tuning-54/how-find-your-injector-dead-time-56061/)

@@ -104,7 +104,7 @@ Still to do: fit a proper adapter pigtail, Ballenger CONN-86059 (Yazaki 090II 5-
 | Dead-time curve | 1.935 / 1.410 / 1.115 / 0.915 / 0.850 / 0.785 ms at 8 / 10 / 12 / 14 / 15 / 16 V. No reliable published curve for these injectors was found (2026-12-17); the one forum figure is 0.6 ms at 13.2 V, against about 1.0 ms on this curve. To be measured on the car with a mixture sweep at idle (2026-12-18) |
 | EGO | Wide band, 1 sensor, port O2 In, **no correction** (closed loop off for VE tuning) |
 | Boost control | Off |
-| Overboost cut | Fuel + spark at **115 kPa** (about 2 psi) since 2026-12-15, as a guard for no-boost driving; it was 191 kPa. To become fuel cut only before the first drive (catalytic converter). Raised in stages for boost: 135 kPa for part-throttle boost, then 155 and 170 kPa for the full-throttle pulls |
+| Overboost cut | **Fuel cut only** at **115 kPa** (about 2 psi). The 115 kPa guard for no-boost driving dates from 2026-12-15; it was 191 kPa. Fuel cut only since step 10 on 2026-12-18 (catalytic converter); it cut fuel and spark before. Raised in stages for boost: 135 kPa for part-throttle boost, then 155 and 170 kPa for the full-throttle pulls |
 | Rev limit | Coolant-based curve: 4,500 rpm up to 100°F, 6,000 at 120–140°F, **7,200 at 160–215°F**, 3,000 at 220°F. Fixed hard limit 7,000, which applies instead of the curve above 90% throttle. Progressive retard + fuel cut. (Corrected 2026-12-17: this row used to say 6,000 warm.) Planned: 5,500 for the boost phase |
 | Idle | PWM valve, closed loop (Kp 65 / Ki 155 / Kd 15). Targets 1,100 rpm cold → 950 rpm at 160–210°F. Closed duty 10.2% |
 | Idle advance | On: 14° at 35 kPa and above, up to 30° at 20 kPa |
@@ -114,7 +114,7 @@ Still to do: fit a proper adapter pigtail, Ballenger CONN-86059 (Yazaki 090II 5-
 | Fixed timing value | 10° (used only for timing-light checks) |
 | TPS | Min 116, max 780 |
 | Fan | On, PWM Out 2. On at 190°F, off at 185°F |
-| AFR safety | **On.** Active above 55 kPa and 2,500 rpm. Trips when the mixture is leaner than target by 1.2 AFR (at 55 kPa) down to 0.9 (at 150 kPa) for 1.0 s. Cuts spark for 0.5 s, then fuel. Recovers below 20% throttle, 95 kPa and 3,000 rpm. The spark-kill time is to become 0 s before the first drive (catalytic converter) |
+| AFR safety | **On.** Active above 55 kPa and 2,500 rpm. Trips when the mixture is leaner than target by 1.2 AFR (at 55 kPa) down to 0.9 (at 150 kPa) for 1.0 s. Cuts fuel, with no spark cut first: the spark-kill time is 0 s since step 10 on 2026-12-18 (catalytic converter); it was 0.5 s. Recovers below 20% throttle, 95 kPa and 3,000 rpm |
 | AFR targets | 12.7–13.0 at 100 kPa, 12.4 at 125, 12.2 at 150, 12.0 at 175, 11.6 at 200. "Include AFR target" is on, so changing a target changes fuel directly |
 | Spark in boost | 150 kPa row: 15.0° at 2,240 rpm, 16.0° at 2,683, 16.5° at 3,092, 17.0–17.5° from 3,488 rpm up. Only three load rows sit above 100 kPa (110, 150, 200), in the spark and VE tables alike |
 | Base-map tables | The spark table, the AFR target table and the boost rows of the VE table are identical in every saved tune back to the Oct 17 backup. Never run under load |
@@ -124,6 +124,6 @@ Still to do: fit a proper adapter pigtail, Ballenger CONN-86059 (Yazaki 090II 5-
 | Dwell | 2.5 ms nominal, 1.0 ms spark duration (3.0 ms in the logs at the 12.6 V the ECU sees) |
 | Engine size | 1,860 cc, which matches a +0.5 mm bore. The build sheet says +1 mm (1,884 cc); see [open-issues.md](open-issues.md) |
 
-The rows from AFR safety down were read from `2026-12-15_step9-boost-guard.msq` on 2026-12-17.
+The rows from AFR safety down were read from `2026-12-15_step9-boost-guard.msq` on 2026-12-17; the overboost and AFR-safety rows were updated for step 10 on 2026-12-18.
 
 A key-on, engine-off AFR reading of ~18 is expected (the sensor sees air), as long as it matches the AEM gauge.
