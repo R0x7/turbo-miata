@@ -88,7 +88,7 @@ Taken from receipts, July 2023 – July 2026. Totals include tax and shipping un
 
 ## Ordered 2026-12-17 for the voltage-drop fix
 
-Prices are as shown at ordering and are not in the totals above.
+Prices are as shown at ordering and are not in the totals above. On 2026-12-18 the new fuses were fitted, including the 80 A main fuse (the old one had been cracked), and fixed the drop. The aftermarket relay is kept as a roadside spare, not fitted.
 
 | Vendor | Items | Price |
 |---|---|---|
@@ -104,5 +104,5 @@ Prices are as shown at ordering and are not in the totals above.
 |---|---|---|
 | Ballenger CONN-86059 pigtail (ordered 2026-12-15, not yet fitted) | Proper adapter for the IAT at the MAF harness plug | $8.99 |
 | Fuel pressure gauge that seals, or a rail test port | Idle fuel pressure check | |
-| Genuine Mazda main relay B5B4-18-811 | To replace the aftermarket copy once the diagnosis is proven | $32.99 at Flyin' Miata |
+| Genuine Mazda main relay B5B4-18-811 | The original relay is 30 years old; fit a genuine one rather than the aftermarket copy | $32.99 at Flyin' Miata |
 | Bigger injectors | Needed for ~200 hp with a safety margin. Not now | |

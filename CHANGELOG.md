@@ -4,6 +4,14 @@ Every change to the car and the tune, newest first. Tune file details are in [tu
 
 ## 2026-12-18
 
+Evening: **voltage drop fixed.** New engine fuses fitted in the under-hood block. The main relay is still the original. No tune change.
+
+- **What was found:** the old 80 A MAIN fuse had no plastic cover and had been cracked at some point, and the old INJ 30 A fuse had blue-green corrosion on its element. The rest looked sound.
+- **After, engine idling:** battery 14.2–14.3 V, diagnostic box +B 14.0 V (a 0.2–0.3 V drop, inside the target), ECU 13.7 V steady (was 12.5–12.6 V).
+- **Fuel pump prime now costs about 0.3–0.4 V** at the ECU, against about 1.1 V before (log `2026-12-18_20.24.21.mlg`). The pump's own relay is no longer needed on voltage grounds.
+- **Idle mixture held:** AFR mean 14.5 at 13.7 V against 14.75 at 12.86 V before, with the ECU shortening the pulse width about 0.17 ms. The dead-time voltage correction is roughly right; the dead-time sweep is still planned.
+- Still to do: a cover for the MAIN fuse, clean the INJ socket, genuine Mazda main relay later. See [docs/open-issues.md](docs/open-issues.md).
+
 Desk review of the tuning method against published practice (DIYAutoTune, the MegaSquirt manual, HP Academy, Miata turbo forums). The order of work was found sound. No work on the car and no tune change.
 
 - **Fuel pressure is now a gate before the driving logs** for the VE table: idle with the regulator hose on, then off and plugged, then a 7 psi hand-pump test of the regulator. It was "when convenient".

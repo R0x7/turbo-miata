@@ -17,10 +17,10 @@ The plan from first start to boost, in order. Checked items are done.
   - [x] Idle hunt fixed (timing correction curve)
   - [x] Idle fuel ~14.0–14.2 warm
   - [x] Idle screw set: 950 rpm at about 30% idle valve duty (2026-12-15)
-  - [ ] Injector dead times checked on the car before the driving logs, two ways (no reliable published purple-top data; see [open-issues.md](open-issues.md)): idle AFR before and after the voltage-drop fix, and a five-step mixture sweep at idle with a line fit (widened from a single AFR-target step on 2026-12-18)
+  - [ ] Injector dead times checked on the car before the driving logs, two ways (no reliable published purple-top data; see [open-issues.md](open-issues.md)): idle AFR before and after the voltage-drop fix (done 2026-12-18: 14.75 → 14.5 for +0.84 V, roughly right), and a five-step mixture sweep at idle with a line fit (widened from a single AFR-target step on 2026-12-18)
   - [ ] Warm-up enrichment (mixture read lean of target between ~120 and 160°F) and afterstart enrichment
   - [x] Hot restart without throttle (Cranking RPM 700 → 400, 2026-12-15)
-- [ ] **Fix the voltage drop in the switched engine feed** (found 2026-12-15; measured 2026-12-17: positive side, a poor contact, new main relay and fuses on order; see [open-issues.md](open-issues.md))
+- [x] **Fix the voltage drop in the switched engine feed** (found 2026-12-15; fixed 2026-12-18 by replacing a cracked 80 A MAIN fuse and a corroded INJ fuse; 0.2–0.3 V left at idle; see [open-issues.md](open-issues.md))
 - [ ] **Step 10 before the first drive.** Overboost protection to fuel cut only and the AFR-safety spark-kill time to 0 s, because the car has a catalytic converter (see [open-issues.md](open-issues.md))
 - [ ] **VE table.** Free-rev cells are within a few percent of target from idle to 3,000 rpm (2026-12-15). Next: gentle **off-boost** driving at light throttle and cruise, corrected from logs. The overboost cut sits at 115 kPa as a guard while this is done
 - [ ] **Drivability pass, before any boost** (added 2026-12-18). Each from logs, in this order:

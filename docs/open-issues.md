@@ -2,9 +2,25 @@
 
 ## Open faults
 
-### Voltage drop in the switched engine feed
+### Voltage drop in the switched engine feed (fixed 2026-12-18)
 
-Found 2026-12-15. With the engine idling:
+#### Fixed 2026-12-18
+
+New engine fuses in the under-hood block fixed it. The main relay is still the original.
+
+- **What was found:** the old INJ 30 A fuse had blue-green corrosion on its element. The old 80 A MAIN fuse had no plastic cover and had been cracked at some point. The other cartridges looked sound. Both sit in series in the white/green feed (battery → MAIN → INJ → main relay), so either could explain a drop that wandered. The MAIN fuse was probably the bigger part of it. The earlier reasoning that the INJ fuse was "probably fine" (from the alternator's sense voltage) did not hold.
+- **Meter, engine idling:** battery 14.2–14.3 V, diagnostic box +B to engine ground 14.0 V. A 0.2–0.3 V drop, inside the under 0.3 V target (was 0.45–1.8 V).
+- **ECU (TunerStudio):** 13.7 V steady at idle (was 12.5–12.6 V). It reads about 0.3 V under the meter's +B; the two agreed on 2026-12-15, so check once with both at the same moment.
+- **Fuel pump prime** (log `2026-12-18_20.24.21.mlg`): 11.4–11.5 V while the pump primes, 11.8 V after it stops. The pump now costs about 0.3–0.4 V, against about 1.1 V before. Cranking 8.9–9.0 V (was 7.9–8.9 V).
+- **Idle mixture barely moved.** Warm idle at ~180°F: AFR mean 14.5 at 13.7 V and 2.70 ms pulse width, against 14.75 at 12.86 V and 2.87 ms on 2026-12-15 (`2026-12-15_20.45.32.mlg`). The ECU shortened the pulse about 0.17 ms for +0.84 V and the mixture held, so the dead-time voltage correction is roughly right. This does not replace the dead-time sweep.
+- **Not needed now:** the fuel pump's own battery-fed relay (it was the fallback if more than about 0.5 V remained).
+- **Still to do:** fit a cover on the MAIN fuse, clean the INJ socket terminals, check the MAIN fuse bolts after a drive, and fit the genuine Mazda main relay when it arrives (the aftermarket copy stays a spare). Test 6 (ignition switch plug) is still worth doing as a side check.
+
+The record below is kept as it was while the fault was open.
+
+#### Found 2026-12-15
+
+With the engine idling:
 
 | Where | Voltage |
 |---|---|
@@ -176,11 +192,12 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 
 ## Resolved
 
+- [x] **Voltage drop in the switched engine feed (2026-12-15 → 2026-12-18)** → a cracked 80 A MAIN fuse and a corroded INJ 30 A fuse. Both replaced; the drop is now 0.2–0.3 V at idle and the ECU reads 13.7 V. Details in the section under Open faults.
 - [x] **Rev limit in the record (2026-12-17)** → the tune's warm limit is 7,200 rpm, or 7,000 above 90% throttle. The record said 6,000, which is the 120–140°F entry of the coolant curve. It comes down to 5,500 for the boost phase.
 - [x] **Fuel octane (2026-12-17)** → 91, California pump premium. The record said 93 until then.
 - [x] **Catalytic converter (2026-12-17)** → fitted.
 - [x] **Hot-restart stall (2026-12-13 → 2026-12-15)** → Cranking RPM was set to 700 (already so in the Oct 17 backup). On a hot start the engine fires to about 735–750 rpm, then dips to about 700 for a moment; below the Cranking RPM setting the ECU treats the engine as cranking, so it switched back to cranking mode on a running engine (timing 14° → 10°, dwell about 6 → 11 ms, pulse width about 10 → 18 ms) and it died. A throttle start worked because RPM went straight past 700. Cranking RPM 700 → 400 (the starter turns the engine at 200–240 rpm); three no-throttle hot starts at 181–186°F since, all clean. Low timing during the 2026-12-13 timing check was not the cause.
-- [x] **"Alternator not charging" (2026-12-13 → 2026-12-15)** → it charges: 14.2 V across the battery terminals at idle, and the charge light goes out once the car idles. The low voltage seen at the ECU comes from the drop in the switched feed (open fault above).
+- [x] **"Alternator not charging" (2026-12-13 → 2026-12-15)** → it charges: 14.2 V across the battery terminals at idle, and the charge light goes out once the car idles. The low voltage seen at the ECU came from the drop in the switched feed (fixed 2026-12-18).
 - [x] **Idle valve pinned closed with idle above target** → idle air screw turned in (2026-12-15). Warm idle holds 940–955 rpm at 27–33% idle valve duty.
 - [x] **Wideband cross-check off idle** → the AEM gauge matches TunerStudio at a steady ~1,900 rpm hold (2026-12-15).
 - [x] **Fan-on temperature** → 190°F on, 185°F off.

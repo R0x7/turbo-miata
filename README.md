@@ -30,7 +30,7 @@ So far, the obvious explanation has usually been wrong.
 
 **The idle sat too high,** over 1,100 rpm against a 950 target, with the idle valve already fully closed. The ECU had nothing left to pull, so I turned the idle air screw in. Now it idles at 950 with the valve around 30% open and room to work in both directions.
 
-**The alternator looked dead.** The ECU only saw about 12.5 V, but a meter across the battery read 14.2 V, so the alternator was fine and something between the battery and the ECU was losing voltage. In the logs the ECU voltage drops about a volt every time the fuel pump runs. That means resistance in the shared power feed to the ECU, injectors and fuel pump. More meter tests showed the ground side is good and the loss wanders from minute to minute, which points to a bad contact. The original main relay is the prime suspect. A new one is on order, along with fresh fuses. This one isn't fixed yet.
+**The alternator looked dead.** The ECU only saw about 12.5 V, but a meter across the battery read 14.2 V, so the alternator was fine and something between the battery and the ECU was losing voltage. In the logs the ECU voltage drops about a volt every time the fuel pump runs. That means resistance in the shared power feed to the ECU, injectors and fuel pump. More meter tests showed the ground side is good and the loss wandered from minute to minute, which pointed to a bad contact. The main relay was the first suspect, but it was the fuses: the 80 A main fuse had been cracked and the injector fuse was corroded. New fuses brought the ECU from 12.5 V to 13.7 V, and the fuel pump now pulls it down about a third of a volt instead of a full volt.
 
 Most of these were found by going through a log sample by sample, not by guessing.
 
@@ -96,7 +96,7 @@ The rest of the threads from the 2026-12-18 search are summarized in the [change
 
 The goal is roughly 200 hp, but I'd rather have a car that's safe than hit a number. So boost stays on the wastegate spring (around 7 psi), with no boost controller and conservative timing. There's no knock sensor (I may revisit that) and the fuel is 91 octane, so timing in boost will stay well under the base map. The stock-size injectors are staying for now, which caps the boost phase at 5,500 rpm.
 
-Boost is a long way off. First I need to fix the voltage drop, check fuel pressure and injector dead time, drive gently to fill in the fuel table, sort out drivability and do a boost leak test. Then boost comes in small steps. The full order is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
+Boost is a long way off. First I need to check fuel pressure and injector dead time, drive gently to fill in the fuel table, sort out drivability and do a boost leak test. Then boost comes in small steps. The full order is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
 
 This isn't a professional tune and there's no dyno. If something in here looks wrong to you, it might be.
 
@@ -110,19 +110,18 @@ _Last updated: 2026-12-18_
 | Warm idle | ~950 rpm, AFR ~14.1–14.5 |
 | Ignition timing | Verified with a timing light, Trigger Angle **-19**, on "Use Table" |
 | Tune in the ECU | `2026-12-15_step9-boost-guard.msq` |
-| Open fault | **The switched power feed to the ECU, injectors and fuel pump runs below battery voltage:** about 1.5–1.8 V low on 2026-12-15, 0.45–0.95 V low on 2026-12-17. The ground side tested good, so the loss is on the positive side, and it wanders, which points to a poor contact. The original main relay is the prime suspect; a new relay and fuses are on order. The alternator itself is charging (14.2–14.35 V at the battery) |
+| Electrical | **Voltage drop fixed 2026-12-18.** A cracked 80 A main fuse and a corroded injector fuse were replaced. Battery 14.2–14.3 V, diagnostic box +B 14.0 V, ECU 13.7 V at idle |
 | Power goal | About 200 hp, safety first: wastegate spring only (~7 psi), no boost controller, conservative timing |
 | Fuel and limits | 91 octane (California pump premium). Catalytic converter fitted. No knock sensor for now (to be revisited). The 265 cc injectors stay for now, so the boost phase is limited to 5,500 rpm |
 | Boost | None yet. Base tune first |
 
 ## Next steps
 
-1. **Fix the voltage drop in the switched engine feed.** Tests on 2026-12-17 put it on the positive side and point to a poor contact. When the parts arrive: note the warm idle AFR and voltages first, fit the new main relay, clean its socket, replace the tired fuse cartridges, then re-measure battery against diagnostic box +B (target under about 0.3 V). Still to do: the fuse voltage drops and the ignition switch feed at the ENGINE fuse. The steps and readings are in [docs/open-issues.md](docs/open-issues.md). Fix it before boost, and preferably before the first drive.
-2. **Step 10 before the first drive.** The car has a catalytic converter, so overboost protection goes to fuel cut only and the AFR-safety spark-kill time to 0 s. Not yet written.
-3. **Fuel pressure and dead-time checks, before the first drive.** Fuel pressure at idle with the regulator hose on and off, plus a 7 psi hand-pump test of the regulator; and a five-step mixture sweep at idle to measure injector dead time. The fuel table is built on both.
-4. **First light-load drive with a log running**, for the rest of the VE table. No boost: the overboost cut is set to 115 kPa as a guard. Light throttle only, under about 3,500 rpm and under about 90 kPa MAP, with steady cruises of 10 s or so at a few speeds. Watch coolant. AFR safety is on: a lean stretch under load above 2,500 rpm stops the engine until the throttle is lifted.
-5. **Recheck timing at ~3,000 rpm** with Trigger Angle -19.
-6. **Drivability pass before any boost:** accel enrichment, overrun fuel cut, warm-up and afterstart (the mixture reads 15–16 for about 10 s after a hot start), then closed-loop EGO back on.
+1. **Step 10 before the first drive.** The car has a catalytic converter, so overboost protection goes to fuel cut only and the AFR-safety spark-kill time to 0 s. Not yet written.
+2. **Fuel pressure and dead-time checks, before the first drive.** Fuel pressure at idle with the regulator hose on and off, plus a 7 psi hand-pump test of the regulator; and a five-step mixture sweep at idle to measure injector dead time. The fuel table is built on both.
+3. **First light-load drive with a log running**, for the rest of the VE table. No boost: the overboost cut is set to 115 kPa as a guard. Light throttle only, under about 3,500 rpm and under about 90 kPa MAP, with steady cruises of 10 s or so at a few speeds. Watch coolant. AFR safety is on: a lean stretch under load above 2,500 rpm stops the engine until the throttle is lifted.
+4. **Recheck timing at ~3,000 rpm** with Trigger Angle -19.
+5. **Drivability pass before any boost:** accel enrichment, overrun fuel cut, warm-up and afterstart (the mixture reads 15–16 for about 10 s after a hot start), then closed-loop EGO back on.
 
 Details for each are in [docs/open-issues.md](docs/open-issues.md) and [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
 
