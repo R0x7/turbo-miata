@@ -9,7 +9,7 @@
 
 Rules:
 
-- **Never overwrite `CurrentTune.msq`.** TunerStudio rewrites it itself from whatever is in the ECU.
+- **Never overwrite `CurrentTune.msq`.** TunerStudio rewrites it itself from whatever is in the ECU. It does not do so the moment a tune is opened: on 2026-12-20 it lagged a load by a minute or more, so the log is the quicker proof that a tune is active. The file never shows whether Burn was pressed.
 - Always diff a new tune against the one it was built from before loading it.
 - One change per file where possible, so a bad result points at one cause.
 - Adjustments that need eyes on the engine (timing light, idle screw) are made live in TunerStudio.
@@ -26,7 +26,8 @@ Rules:
 - **The ECU reads about 1.3–1.7 V below the battery** with the engine running, because the feed it measures really is that low (open fault, 2026-12-15). The gap wanders: at the diagnostic box it was 0.45–0.95 V on 2026-12-17. Expect the ECU reading to rise to about 14 V once it is fixed. Key-on with the engine off it reads 10.5–10.8 V while the fuel pump primes and 11.6–12.0 V once the pump stops.
 - **`porteh` bit 16 is the fuel pump output:** on for the two-second prime at key-on, off until cranking, then on while the engine runs.
 - Idle AFR drifts from about 14.5 at 170°F to 14.1–14.2 at 184°F and above.
-- The fan switches on at 190°F and off at 185°F.
+- The fan switches on at 190°F and off at 185°F. In the log, `portp` reads 4 while it runs, and the ECU voltage sits near 13.2 V instead of 13.6–13.7 V.
+- **A hot restart idles lean.** On 2026-12-20, two minutes after a hot restart (intake heat-soaked to 97°F, fan on), the idle read 15.3–15.5 where it had read 14.9 with a 76°F intake. The ECU's air-density correction accounts for about 2% of that.
 - The "Engine" field is a bit field: 1 = running, 2 = cranking, 4 = afterstart enrichment, 8 = warm-up, 16 = accel enrichment, 32 = decel.
 - Watch for lost-sync events. A count that appears at a stall is the stall itself, not a trigger fault.
 
@@ -42,7 +43,7 @@ Engine fully warm (180°F+), shut off, wait 2–3 minutes, start a log, restart 
 
 Fully warm, closed-loop off, nothing switching on or off (lights, blower), and note whether the radiator fan is running. Step the idle AFR target through 15.5, 14.5, 13.5, 12.5 and 11.5, holding each for 30–40 s. Skip a step if the idle turns rough or misfires. From the log: average pulse width, MAP, measured AFR and voltage for each step, then pulse width plotted against MAP ÷ AFR. The line's intercept is the dead time at that voltage. Put the normal tune back afterwards.
 
-**Pin the idle valve first (learned 2026-12-18).** With closed-loop idle on, the valve moves between steps, MAP shifts, and the intercept then depends on how airflow is assumed to follow MAP. Narrow the closed-loop idle duty limits to one step either side of the normal warm duty for the test. With the valve still and MAP well under half of atmospheric, the idle air flow is choked and constant, so plot pulse width against 1 ÷ (rpm × AFR) instead; idle speed will wander and that is fine. An intercept far below 0.5 ms is not a dead time: look for fuel that does not come from the injectors (fuel in the oil, a leaking regulator diaphragm) before touching the curve.
+**Pin the idle valve first (learned 2026-12-18).** With closed-loop idle on, the valve moves between steps, MAP shifts, and the intercept then depends on how airflow is assumed to follow MAP. Narrow the closed-loop idle duty limits to one step either side of the normal warm duty for the test. With the valve still and MAP well under half of atmospheric, the idle air flow is choked and constant, so plot pulse width against 1 ÷ (rpm × AFR) instead; idle speed will wander and that is fine. An intercept far below 0.5 ms is not a dead time: look for fuel that does not come from the injectors (fuel in the oil, a leaking regulator diaphragm) before touching the curve. On the lean steps the valve sits at the upper limit (73 steps, not 72), so fit the rich steps alone and then with the lean step added. Repeat the first step at the end: if the two agree, nothing drifted during the run.
 
 ## File formats
 

@@ -2,6 +2,18 @@
 
 Every change to the car and the tune, newest first. Tune file details are in [tunes/README.md](tunes/README.md).
 
+## 2026-12-20
+
+**Oil changed, the dead-time test repeated, the regulator checked, step 11 loaded and step 12 written.** Full numbers in [sessions/2026-12-20.md](sessions/2026-12-20.md).
+
+- **Oil and filter changed** before the session.
+- **Pinned dead-time sweep repeated on fresh oil: almost no change.** From the 13.0 step to the 10.5 step the ECU commanded 20.7% more fuel and the mixture showed 15.7% more (19.2% and 14.0% on 2026-12-18). The line fit gives 0.23–0.28 ms, against 0.01–0.07 ms for the 2026-12-18 run put through the same script. Fuel in the old oil was not the main cause. The dead-time curve is unchanged.
+- **Regulator hose-pull check: the mixture response passes.** Hose off and plugged, the AFR went from about 15.4 to 14.4 while the ECU shortened the pulse about 6%, so fuel per millisecond rose roughly 10%. Whether the hose and nipple were dry was not recorded.
+- **Step 11 loaded** (`2026-12-18_step11-idle-hang.msq`). After a blip the idle valve lands at 34.5% instead of 43.9%, and the engine is under 1,100 rpm in about 2 s instead of 4.5–5.4 s. A brief dip to 729–862 rpm is left. The tune TunerStudio saved at the end of the session matches step 11; whether it was burned is not confirmed.
+- **Small idle hunt explained.** About ±50 rpm on a 2 s cycle. The idle runs lean of its 14.5 target (14.9 with a cool intake, 15.3–15.5 heat-soaked) and the swing shrinks as the idle gets richer. The VE table is also about 1–1.5% per kPa too steep between 30 and 35 kPa at idle speed.
+- **Step 12 written, not loaded** (`2026-12-20_step12-idle-fuel.msq`): six VE cells and four AFR target cells in the idle corner. See [tunes/README.md](tunes/README.md).
+- **Added to the repo:** the step 11 tune and the 2026-12-18 sweep and idle-hang logs, which were missing.
+
 ## 2026-12-18
 
 Late night: **two dead-time sweeps at idle, and fuel found in the oil.** No tune change; the dead-time curve is as it was. Full numbers in [sessions/2026-12-18.md](sessions/2026-12-18.md).

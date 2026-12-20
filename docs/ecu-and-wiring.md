@@ -101,12 +101,12 @@ Still to do: fit a proper adapter pigtail, Ballenger CONN-86059 (Yazaki 090II 5-
 | Spark mode | **4G63** (the MS3 mode for the Miata NA CAS), wasted spark, noise filters off |
 | Trigger Angle / Offset | **-19** (was 10 until 2026-12-13). Each point moves timing about 1°; lowering it advances. Only meant to adjust ±20°; anything beyond that should come from rotating the CAS |
 | Injectors | 265 cc, required fuel 11.8 ms, 4 cylinders, fully sequential |
-| Dead-time curve | 1.935 / 1.410 / 1.115 / 0.915 / 0.850 / 0.785 ms at 8 / 10 / 12 / 14 / 15 / 16 V. No reliable published curve for these injectors was found (2026-12-17); the one forum figure is 0.6 ms at 13.2 V, against about 1.0 ms on this curve. Swept at idle twice on 2026-12-18; the fit gives about 0.1 ms, which is not a real dead time, so the curve is unchanged (see [open-issues.md](open-issues.md)) |
+| Dead-time curve | 1.935 / 1.410 / 1.115 / 0.915 / 0.850 / 0.785 ms at 8 / 10 / 12 / 14 / 15 / 16 V. No reliable published curve for these injectors was found (2026-12-17); the one forum figure is 0.6 ms at 13.2 V, against about 1.0 ms on this curve. Swept at idle twice on 2026-12-18 and again on fresh oil on 2026-12-20; the fits give 0.1–0.25 ms, which is not a real dead time, so the curve is unchanged (see [open-issues.md](open-issues.md)) |
 | EGO | Wide band, 1 sensor, port O2 In, **no correction** (closed loop off for VE tuning) |
 | Boost control | Off |
 | Overboost cut | **Fuel cut only** at **115 kPa** (about 2 psi). The 115 kPa guard for no-boost driving dates from 2026-12-15; it was 191 kPa. Fuel cut only since step 10 on 2026-12-18 (catalytic converter); it cut fuel and spark before. Raised in stages for boost: 135 kPa for part-throttle boost, then 155 and 170 kPa for the full-throttle pulls |
 | Rev limit | Coolant-based curve: 4,500 rpm up to 100°F, 6,000 at 120–140°F, **7,200 at 160–215°F**, 3,000 at 220°F. Fixed hard limit 7,000, which applies instead of the curve above 90% throttle. Progressive retard + fuel cut. (Corrected 2026-12-17: this row used to say 6,000 warm.) Planned: 5,500 for the boost phase |
-| Idle | PWM valve, closed loop (Kp 65 / Ki 155 / Kd 15). Targets 1,100 rpm cold → 950 rpm at 160–210°F. Closed duty 10.2% |
+| Idle | PWM valve, closed loop (Kp 65 / Ki 155 / Kd 15). Targets 1,100 rpm cold → 950 rpm at 160–210°F. Closed duty 10.2%. Since step 11 (loaded 2026-12-20) the initial-value table is looked up by coolant: 26.7 / 31.0 / 34.9 / 38.8 / 42.7% for targets 800–1,600 rpm at 160°F and above, 37.6–53.7% at 100°F and below. After a blip the valve lands at 34.5% warm |
 | Idle advance | On: 14° at 35 kPa and above, up to 30° at 20 kPa |
 | Idle timing assist | Closed loop, on. Curve: +5 / +4 / +3 / +2.5 / 0 / -1 / -2 / -3° over -400 … +300 rpm from target (corrected 2026-12-13) |
 | Cranking timing | 10° |
@@ -124,6 +124,6 @@ Still to do: fit a proper adapter pigtail, Ballenger CONN-86059 (Yazaki 090II 5-
 | Dwell | 2.5 ms nominal, 1.0 ms spark duration (3.0 ms in the logs at the 12.6 V the ECU sees) |
 | Engine size | 1,860 cc, which matches a +0.5 mm bore. The build sheet says +1 mm (1,884 cc); see [open-issues.md](open-issues.md) |
 
-The rows from AFR safety down were read from `2026-12-15_step9-boost-guard.msq` on 2026-12-17; the overboost and AFR-safety rows were updated for step 10 on 2026-12-18.
+The rows from AFR safety down were read from `2026-12-15_step9-boost-guard.msq` on 2026-12-17; the overboost and AFR-safety rows were updated for step 10 on 2026-12-18, and the idle and dead-time rows on 2026-12-20.
 
 A key-on, engine-off AFR reading of ~18 is expected (the sensor sees air), as long as it matches the AEM gauge.

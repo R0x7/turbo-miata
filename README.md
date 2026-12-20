@@ -32,7 +32,11 @@ So far, the obvious explanation has usually been wrong.
 
 **The alternator looked dead.** The ECU only saw about 12.5 V, but a meter across the battery read 14.2 V, so the alternator was fine and something between the battery and the ECU was losing voltage. In the logs the ECU voltage drops about a volt every time the fuel pump runs. That means resistance in the shared power feed to the ECU, injectors and fuel pump. More meter tests showed the ground side is good and the loss wandered from minute to minute, which pointed to a bad contact. The main relay was the first suspect, but it was the fuses: the 80 A main fuse had been cracked and the injector fuse was corroded. New fuses brought the ECU from 12.5 V to 13.7 V, and the fuel pump now pulls it down about a third of a volt instead of a full volt.
 
-**The dead-time test gave an impossible answer.** To measure injector dead time I stepped the idle mixture target and watched how far the wideband moved. It only moved about two-thirds as far as commanded. The first run couldn't say more than that, because the idle valve kept adjusting and the airflow changed between steps. So we pinned the valve and ran it again. That gave a clean straight line pointing at a dead time of about 0.1 ms, which no injector has. Something is adding fuel that doesn't respond to the ECU. The oil has a slight fuel smell, probably from a flood a while back that I never changed the oil after, and fuel boiling out of hot oil into the intake would do exactly this. That isn't confirmed yet. The oil gets changed, then the test gets repeated.
+**The dead-time test gave an impossible answer.** To measure injector dead time I stepped the idle mixture target and watched how far the wideband moved. It only moved about two-thirds as far as commanded. The first run couldn't say more than that, because the idle valve kept adjusting and the airflow changed between steps. So we pinned the valve and ran it again. That gave a clean straight line pointing at a dead time of about 0.1 ms, which no injector has. Something is adding fuel that doesn't respond to the ECU. The oil has a slight fuel smell, probably from a flood a while back that I never changed the oil after, and fuel boiling out of hot oil into the intake would do exactly this. So I changed the oil and we ran the pinned test again on 2026-12-20. It barely moved. The mixture still follows only about three-quarters of a commanded change, and the line now points at about 0.25 ms, which still isn't a dead time. So it wasn't the oil, or not mainly. What's left is a real dead time shorter than the one in the tune, a small steady fuel leak, or the wideband, and idle data can't tell those apart. The curve stays as it is until the driving logs, where the pulses are longer.
+
+**The idle hung after a rev.** After a throttle blip it sat at 1,350–1,550 rpm for six to eight seconds. Whenever the throttle opens, the ECU parks the idle valve at a preset opening, and that preset (44%) was left over from before I turned the idle screw in. The engine only needs about 29% now. Lowering the warm preset got the return to idle down to about two seconds.
+
+**A small idle hunt came back,** about 50 rpm either side of 950, enough to hear. This time it's fuel. The idle was running leaner than its target, and the logs from the dead-time steps show the swing shrinking as the idle gets richer (about ±20 rpm at 14.0 against ±48 at 14.8). The fuel table is also too steep right where the idle sits, so a small rise in manifold pressure adds more fuel than the extra air needs. A tune for it is written and not loaded yet.
 
 Most of these were found by going through a log sample by sample, not by guessing.
 
@@ -98,31 +102,32 @@ The rest of the threads from the 2026-12-18 search are summarized in the [change
 
 The goal is roughly 200 hp, but I'd rather have a car that's safe than hit a number. So boost stays on the wastegate spring (around 7 psi), with no boost controller and conservative timing. There's no knock sensor (I may revisit that) and the fuel is 91 octane, so timing in boost will stay well under the base map. The stock-size injectors are staying for now, which caps the boost phase at 5,500 rpm.
 
-Boost is a long way off. First I need to change the oil and re-check injector dead time, drive gently to fill in the fuel table, sort out drivability, check fuel pressure with a gauge and do a boost leak test. Then boost comes in small steps. The full order is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
+Boost is a long way off. First I need to settle the idle fuel, drive gently to fill in the fuel table, sort out drivability, check fuel pressure with a gauge and do a boost leak test. Then boost comes in small steps. The full order is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
 
 This isn't a professional tune and there's no dyno. If something in here looks wrong to you, it might be.
 
 ## Current status
 
-_Last updated: 2026-12-19_
+_Last updated: 2026-12-20_
 
 | | |
 |---|---|
-| Running? | **Starts hot and cold without throttle, idles steadily and free-revs cleanly.** Not yet driven on the new ECU (about 300 miles of break-in on the old piggyback) |
-| Warm idle | ~950 rpm, AFR ~14.1–14.5 |
+| Running? | **Starts hot and cold without throttle, idles with a small hunt and free-revs cleanly.** Not yet driven on the new ECU (about 300 miles of break-in on the old piggyback) |
+| Warm idle | ~950 rpm, swinging about ±50 rpm. AFR 14.9 with a cool intake and 15.3–15.5 heat-soaked, against a 14.5 target. Step 12 (written, not loaded) is aimed at about 14.2 |
 | Ignition timing | Verified with a timing light, Trigger Angle **-19**, on "Use Table" |
-| Tune in the ECU | `2026-12-18_step10-cat-fuel-cut.msq` |
+| Tune in the ECU | `2026-12-18_step11-idle-hang.msq`, loaded 2026-12-20. Whether it was burned is not confirmed |
 | Electrical | **Voltage drop fixed 2026-12-18.** A cracked 80 A main fuse and a corroded injector fuse were replaced. Battery 14.2–14.3 V, diagnostic box +B 14.0 V, ECU 13.7 V at idle |
 | Power goal | About 200 hp, safety first: wastegate spring only (~7 psi), no boost controller, conservative timing |
 | Fuel and limits | 91 octane (California pump premium). Catalytic converter fitted. No knock sensor for now (to be revisited). The 265 cc injectors stay for now, so the boost phase is limited to 5,500 rpm |
-| Oil | **A slight fuel smell, 2026-12-18.** Probably from an earlier flood; not changed since. Oil and filter change before driving |
+| Oil | Changed 2026-12-20, after a slight fuel smell was found on 2026-12-18 (probably from an earlier flood) |
+| Injector dead time | Unresolved. Two pinned sweeps, before and after the oil change, give 0.1–0.25 ms, which is not a real dead time. The tune's curve is unchanged |
 | Boost | None yet. Base tune first |
 
 ## Next steps
 
-1. **Oil and filter change, then repeat the dead-time sweep.** The oil smells slightly of fuel. On fresh oil, fully hot, repeat three steps of the pinned-valve sweep (13.0, 10.5, 15.5) and see whether the mixture follows the targets more closely than the two-thirds it managed on 2026-12-18.
-2. **Regulator hose-pull check, before the first drive.** Pull the regulator's vacuum hose at warm idle and plug it: the wideband should go about 10% richer, with no fuel in the hose. The gauge check of fuel pressure (hose on and off, plus a 7 psi test of the regulator) waits until before boost.
-3. **Load step 11** (written, not loaded) and check that the idle no longer hangs after a rev.
+1. **Load step 12** (`2026-12-20_step12-idle-fuel.msq`, written, not loaded) and burn it. It includes step 11. Idle for a minute with a log running, then three throttle blips. The idle should sit near 14.2 and hunt less.
+2. **Say whether the regulator hose was dry.** The hose-pull check passed on the wideband on 2026-12-20, but whether the hose and the regulator's nipple were dry was not recorded. Fuel there means a torn diaphragm, and no drive.
+3. **Cold-start check of step 11.** Its cold rows were left alone, so look for an idle hang during warm-up.
 4. **First light-load drive with a log running**, for the rest of the VE table. No boost: the overboost cut is set to 115 kPa as a guard. Light throttle only, under about 3,500 rpm and under about 90 kPa MAP, with steady cruises of 10 s or so at a few speeds. Watch coolant. AFR safety is on: a lean stretch under load above 2,500 rpm stops the engine until the throttle is lifted.
 5. **Recheck timing at ~3,000 rpm** with Trigger Angle -19.
 6. **Drivability pass before any boost:** accel enrichment, overrun fuel cut, warm-up and afterstart (the mixture reads 15–16 for about 10 s after a hot start), then closed-loop EGO back on.

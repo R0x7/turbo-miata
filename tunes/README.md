@@ -2,7 +2,9 @@
 
 Tune files (`.msq`) for the MSPNP-Pro, one file per change. File names start with the date.
 
-**In the ECU now:** `2026-12-18_step10-cat-fuel-cut.msq`
+**In the ECU now:** `2026-12-18_step11-idle-hang.msq`, loaded 2026-12-20. The tune TunerStudio saved at the end of that session matches it; whether it was burned is not confirmed.
+
+**Written, not loaded:** `2026-12-20_step12-idle-fuel.msq`
 
 Every file listed below is in this folder.
 
@@ -10,7 +12,9 @@ Every file listed below is in this folder.
 
 | File | Change from the one before |
 |---|---|
-| `2026-12-18_step10-cat-fuel-cut.msq` | **Latest.** For the catalytic converter: overboost protection "Both" → "Fuel Cut", and the AFR-safety spark-kill time 0.5 → 0.0 s. Nothing else changes: the cut stays at 115 kPa with 10 kPa hysteresis and AFR safety stays on |
+| `2026-12-20_step12-idle-fuel.msq` | **Written, not loaded.** Idle fuel, built on step 11. VE Table 1 at 500 / 700 / 1200 rpm: 30 kPa row 38.9 / 39.5 / 40.0 → 42.4 / 43.1 / 43.6, 35 kPa row 46.1 / 47.9 / 49.5 → 47.5 / 49.1 / 51.0. AFR Table 1 at 800 and 1100 rpm, 30 and 40 kPa rows: 14.5 → 14.2. Ten cells, nothing else. Aimed at a warm idle near 14.2 (about 14.4 heat-soaked) and a flatter VE slope across the idle range, to cut the idle hunt. Two tables in one file, because both move the same thing, the idle mixture |
+| `2026-12-18_step11-idle-hang.msq` | **Latest loaded** (2026-12-20). Idle hang after a rev. Closed-loop idle initial values looked up by coolant instead of intake temperature; the table's temperature axis 20 / 50 / 80 / 110 / 140 → 20 / 60 / 100 / 160 / 200°F; the 160 and 200°F rows 37.6 / 41.9 / 45.9 / 49.8 / 53.7% → 26.7 / 31.0 / 34.9 / 38.8 / 42.7% for targets 800–1,600 rpm. The 20, 60 and 100°F rows are unchanged |
+| `2026-12-18_step10-cat-fuel-cut.msq` | For the catalytic converter: overboost protection "Both" → "Fuel Cut", and the AFR-safety spark-kill time 0.5 → 0.0 s. Nothing else changes: the cut stays at 115 kPa with 10 kPa hysteresis and AFR safety stays on |
 | `2026-12-15_step9-boost-guard.msq` | Overboost cut 191 → 115 kPa (fuel and spark cut, 10 kPa hysteresis unchanged), so the engine cannot make more than about 2 psi by accident during no-boost tuning. Raise it to about 170 kPa for the first boost run |
 | `2026-12-15_step8-crank-rpm.msq` | Cranking RPM 700 → 400. Fixes the hot-restart stall |
 | `2026-12-13_step7-timing-set.msq` | Use Table, Trigger Angle -19 |

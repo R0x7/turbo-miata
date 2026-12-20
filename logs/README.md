@@ -6,6 +6,13 @@ Not every log needs to be here. Keep the log that explains a change, name the tu
 
 | Log | Tune in the ECU | What it shows |
 |---|---|---|
+| `2026-12-20_13.42.08.mlg` | `step11` | **Step 11 test.** Five blips to 3,800–4,300 rpm at 190–201°F. The idle valve lands at 34.5% and the engine is under 1,100 rpm in 1.9–2.1 s, with a dip to 729–862 rpm about 2.4 s after the throttle closes |
+| `2026-12-20_13.37.30.mlg` | `step10` | **Regulator hose-pull check,** after a hot restart (intake 97°F, fan on, 13.2 V). Hose on: AFR 15.5, MAP 33.0 kPa, pulse width 2.72 ms. Hose off and plugged, about 24–45 s: 14.4, 31.4 kPa, 2.54 ms. Hose back on: 15.3 |
+| `2026-12-20_13.26.19.mlg` | `step10`, then the pinned sweep tunes, then `step10` | **Pinned dead-time sweep on fresh oil.** Targets 13.0, 10.5, 15.5, then 13.0 again. Intercept 0.23–0.28 ms |
+| `smallIdlehunt.mlg` | `step10` | **The small idle hunt,** recorded 2026-12-20 before the sweep. 181°F, 950 rpm swinging 872–1,015 on a 2 s cycle, AFR mean 14.86 |
+| `2026-12-18_21.10.12.mlg` | `step10`, then the pinned sweep tunes, then `step10` | **Second dead-time sweep, idle valve pinned at 28.2%.** Targets 14.5, 13.0, 11.5, 10.5, 15.5, 14.5. Intercept about 0.1 ms |
+| `2026-12-18_20.56.56.mlg` | `step10`, then the sweep tunes, then `step10` | **First dead-time sweep, closed-loop idle on.** Targets 14.5, 13.5, 12.5, 11.5, 15.5. The mixture moves about two-thirds as far as commanded |
+| `2026-12-18_20.45.30.mlg` | `step9`, then `step10` burned | **The idle hang.** Five throttle blips at 568–605 s: the idle valve lands at 43.9% and the idle sits at 1,350–1,550 rpm for 6–8 s |
 | `2026-12-18_20.24.21.mlg` | `step9` | **After the voltage-drop fix (new fuses).** Hot start at ~180°F, partway into the key-on prime: 11.4–11.5 V while the pump primes, 11.8 V after (the pump cost about 1.1 V before). Cranking 8.9–9.0 V. Warm idle at 950 rpm, 13.7 V, AFR 14.4–14.7, pulse width 2.70 ms |
 | `2026-12-15_20.50.37.mlg` | `step8`, then `step9` burned afterwards | Third clean hot start, five minutes of idle at 950 rpm (AFR 14.1–14.5), coolant peaking at about 201°F and coming back down |
 | `2026-12-15_20.45.32.mlg` | `step8` (Cranking RPM 400) | Two no-throttle hot starts at 181–184°F, both clean. The dip to 704–760 rpm after firing is still there but harmless |
