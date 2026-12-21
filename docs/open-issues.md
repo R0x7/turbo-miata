@@ -153,7 +153,7 @@ The MS3Pro manual says not to use spark cut for overboost on a car with a cataly
 
 **Repeated on fresh oil, 2026-12-20: almost no change.** Three pinned steps plus a repeat of the first, fully hot. From the 13.0 step to the 10.5 step the ECU commanded 20.7% more fuel flow and the mixture showed 15.7% more (19.2% and 14.0% on 2026-12-18). The line fit gives an intercept of 0.23–0.28 ms (likely range 0.18–0.31), against 0.01–0.07 ms for the 2026-12-18 run put through the same script. The repeated step agreed with the first to about 0.5%. Read as steady fuel, with a real dead time of 0.8 ms, the share fell from about 21% of idle fuel to about 17%. So the oil change removed a small part at most, and fuel boiling out of the oil is not the main cause. Table in [../sessions/2026-12-20.md](../sessions/2026-12-20.md).
 
-Still not told apart: a real dead time shorter than the tune's 0.96 ms together with how these injectors behave at short pulses, a steady fuel source (a leaking injector; the regulator diaphragm looks less likely after the hose-pull check), or a wideband that compresses its readings. Idle data cannot separate them. **The curve stays as it is, and the question no longer holds up the first drive:** the driving logs have longer pulses, where a steady fuel source would nearly vanish and a dead-time error would not. The idle cells of the VE table will need redoing if the curve ever changes.
+Still not told apart: a real dead time shorter than the tune's 0.96 ms together with how these injectors behave at short pulses, a steady fuel source (a leaking injector; the regulator diaphragm is ruled out, since the hose-pull check passed and the hose was dry), or a wideband that compresses its readings. Idle data cannot separate them. **The curve stays as it is, and the question no longer holds up the first drive:** the driving logs have longer pulses, where a steady fuel source would nearly vanish and a dead-time error would not. The idle cells of the VE table will need redoing if the curve ever changes.
 
 The record below is as written on 2026-12-18.
 
@@ -173,7 +173,9 @@ Possible causes, not yet told apart:
 
 Found 2026-12-18. After a throttle blip the idle sits at 1,350–1,550 rpm for 6–8 s before closed loop winds it down. Whenever the throttle leaves closed, the idle valve goes to the closed-loop initial-value table plus the dashpot adder: 40.9% + 3.1% = 43.9%. Since the idle screw was set on 2026-12-15 the engine needs only 28–29% to idle at 950, so it lands with far too much air. A step 11 tune is written (initial-value lookup by coolant instead of intake temperature; the 160 and 200°F rows lowered by about 11 points) and **not loaded yet**. The cold rows were left alone, so some hang may remain during warm-up.
 
-### Idle hunt and a lean idle
+### Idle hunt and a lean idle (step 12 burned 2026-12-20)
+
+**Step 12 burned and tested 2026-12-20.** Warm idle 14.17–14.26 against the 14.2 target. The mixture swing is nearly halved (standard deviation 0.09–0.10 against 0.16) and the dip after a rev is gone (lowest 940–975 rpm against 729–862). The rpm hunt is only a little smaller: standard deviation 20–21 against 23. Left over after a blip: one rebound to about 1,100 rpm, settled within about 5 s. Tables in [../sessions/2026-12-20.md](../sessions/2026-12-20.md).
 
 Found 2026-12-20 (`smallIdlehunt.mlg`, 181°F, step 10). The idle swings mostly 25–50 rpm either side of 950 (872–1,015 at worst) on a cycle of about 2 s. It is harmless but audible.
 
@@ -181,9 +183,31 @@ Found 2026-12-20 (`smallIdlehunt.mlg`, 181°F, step 10). The idle swings mostly 
 - **The swing follows the mixture.** Pinned steps the same day: about ±18 rpm at AFR 12.1, ±20 at 14.0, ±33 at 15.4; ±48 at 14.84 with the valve free. The 2026-12-18 sweeps show the same order.
 - **The VE table is too steep where the idle sits.** At 950 rpm it goes from 39.75 at 30 kPa to 48.7 at 35 kPa, about 4% per kPa. When rpm dips, MAP rises about 2 kPa and the fuel over-responds, while the idle valve and the idle timing correction both chase rpm. From the pinned steps (air flow fixed, fuel taken as it measured), the table is 1–1.5% per kPa too steep.
 
-**Step 12 is written for it and not loaded** (`2026-12-20_step12-idle-fuel.msq`): the 30 and 35 kPa VE rows raised at 500–1200 rpm, the 30 kPa row more than the 35, and the idle AFR target 14.5 → 14.2. Expected: about 14.2 with a cool intake, about 14.4 heat-soaked. The mixture moves only about three-quarters of what is commanded (the dead-time question above), and the changes allow for that.
+**Step 12 was written for it** (`2026-12-20_step12-idle-fuel.msq`): the 30 and 35 kPa VE rows raised at 500–1200 rpm, the 30 kPa row more than the 35, and the idle AFR target 14.5 → 14.2. Expected: about 14.2 with a cool intake, about 14.4 heat-soaked. The mixture moves only about three-quarters of what is commanded (the dead-time question above), and the changes allow for that.
 
 ### Fuel readings to correct
+
+**First drive, 2026-12-20** (`firstdrive.mlg`, steady samples only). Within about 5% of target nearly everywhere it reached. Step 13 moves 16 cells; the next drive checks them.
+
+| Where | Off target | |
+|---|---|---|
+| Idle cells | 1% rich | Left alone |
+| 20 kPa at 1,500–2,300 rpm (closed-throttle coasting) | 6–12% rich | Corrected in step 13 by about 1–6% |
+| 25–30 kPa at 2,300 rpm | 5–6% rich | Corrected in step 13 |
+| 35–40 kPa at 1,500 rpm | 5% lean | Corrected in step 13 |
+| 2,900 rpm at 35–45 kPa | 5–6% lean | Corrected in step 13. The table has a dip in this column |
+| 45–70 kPa at 2,300 rpm | Within 2% | |
+| Above 50 kPa, and above 2,900 rpm | | Almost no data yet |
+
+### Stall pulling away, and the idle valve off idle
+
+Found 2026-12-20 on the first drive. One stall and one near-stall (304 rpm) pulling away from a stop with about 2% throttle. The mixture was on target, so it is not fuel. With the throttle barely open the idle valve winds down from 28% to 19% in about 1.5 s (11.8% in a cruise), which takes air away just as the clutch bites. Coming to a stop, revs dipped to 530–750 rpm nine times without stalling. For now: more throttle when pulling away. Look at the valve's off-idle behaviour in the drivability pass.
+
+### Lean on throttle opening, rich on the overrun
+
+Found 2026-12-20 on the first drive. Nineteen lean spikes to 16.3–17.9: 13 on a throttle opening from closed or nearly closed (accel enrichment was active on only 6), 4 at a steady light throttle and 2 after the overrun fuel cut. Coasting with the throttle closed reads 11.0–11.9 at 19–22 kPa and 2,000–2,500 rpm, with the overrun fuel cut flickering on and off. Both belong to the drivability pass, after the VE table.
+
+The free-rev readings below are from 2026-12-15.
 
 Steady free-rev holds, fully warm, 2026-12-15 (wideband cross-check passed):
 
@@ -204,7 +228,7 @@ After a hot start the mixture reads 15–16 for about 10 s before settling near 
 
 ### Cooling at a long idle
 
-The fan switches on at 190°F and off at 185°F. At a long stationary idle coolant climbed to 202°F on 2026-12-13 and peaked at about 201°F on 2026-12-15 before coming back down with the fan running. Watch it on the first drive.
+The fan switches on at 190°F and off at 185°F. At a long stationary idle coolant climbed to 202°F on 2026-12-13 and peaked at about 201°F on 2026-12-15 before coming back down with the fan running. On the first drive (2026-12-20) it ran 192–203°F with the fan on throughout.
 
 ## To verify
 
@@ -212,15 +236,16 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 - [x] Oil and filter change before driving: slight fuel smell in the oil (2026-12-18). Done 2026-12-20
 - [x] Pinned dead-time sweep repeated on fresh oil (13.0, 10.5 and 15.5 steps), 2026-12-20. Almost no change; see the section above
 - [x] Step 11 loaded and the idle checked after a rev, 2026-12-20
-- [ ] Step 11 burned? The saved tune matches it, but the burn was not confirmed. Loading and burning step 12 settles it
-- [ ] Step 12 (idle fuel) loaded, burned and checked: idle near 14.2, smaller hunt
+- [x] Step 11 burned: it is part of step 12, which was burned 2026-12-20 (the ECU restarted on the first drive and still held it)
+- [x] Step 12 (idle fuel) loaded, burned and checked 2026-12-20: idle at 14.2, steadier mixture, rpm hunt only a little smaller
+- [ ] Step 13 (first VE correction) burned? Loaded and burned 2026-12-20 and the saved tune matches; the next drive log confirms it
 - [ ] Step 11 on a cold start: any idle hang during warm-up?
 - [ ] Under-hood fuse positions 5 (ABS), 7 (AIR BAG, looks empty) and 10 (RETRACTOR, looks like a 20 A in a 30 A position): confirm on the car what is fitted and what belongs there
 - [x] Step 10 burned 2026-12-18 (overboost fuel cut only, AFR-safety spark-kill time 0 s)
 - [ ] Timing rechecked at ~3,000 rpm with Trigger Angle -19
 - [ ] Are the 700–1200 rpm × 45–50 kPa VE cells too rich?
 - [ ] Injector dead times. **Swept twice on 2026-12-18 and again on fresh oil on 2026-12-20; the result is not a usable dead time (section above). Next look: the driving logs.** Background: no reliable published curve for the purple-top injectors was found (2026-12-17; forum values run from 0.6 ms at 13.2 V to 1.2–1.3 ms in vendor base maps). Check on the car: note warm idle AFR before and after the voltage-drop fix. A shift of more than about 0.3 means the curve's voltage slope is off. Second check (added 2026-12-18 as one AFR-target step, widened the same day to a sweep), before the driving logs: step the idle AFR target through 15.5, 14.5, 13.5, 12.5 and 11.5, holding each for 30–40 s, and plot pulse width against MAP ÷ AFR. The points should lie on a line, and where it meets zero fuel is the dead time at that voltage. The one forum figure for these injectors, 0.6 ms at 13.2 V, is well under the tune's curve (about 1.0 ms at 13.2 V), which is why one step was not enough. Method: [How to find your injector dead time](https://www.miataturbo.net/ecus-tuning-54/how-find-your-injector-dead-time-56061/)
-- [ ] Regulator hose-pull check at warm idle, read on the wideband (about 10% richer with the hose off and plugged; no fuel in the hose). **Before the first drive** (added 2026-12-18). Run 2026-12-20: the mixture response passes (roughly 10% more fuel per millisecond). **Still to record: were the hose and nipple dry?**
+- [x] Regulator hose-pull check at warm idle, read on the wideband (about 10% richer with the hose off and plugged; no fuel in the hose). **Before the first drive** (added 2026-12-18). Run 2026-12-20: the mixture response passes (roughly 10% more fuel per millisecond) and the hose was dry
 - [ ] Fuel pressure with a gauge at idle, vacuum line on vs off, plus a 7 psi test of the regulator (a parts-store loaner gauge kit with a 5/16" hose tee, and a bicycle pump kept under 10 psi; decided 2026-12-19). **Gate: before any boost** (moved 2026-12-18 from before the driving logs; see [tuning-roadmap.md](tuning-roadmap.md))
 - [ ] Knock sensing. None is fitted (decided 2026-12-17); reopened 2026-12-18, to be revisited later. Suggested in the meantime, not decided: a one-time listen with det cans on the first boost pulls, or pulling the plugs afterwards
 - [ ] Fuel pressure regulator type: is it boost-referenced 1:1?

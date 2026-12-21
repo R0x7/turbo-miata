@@ -6,6 +6,8 @@ Not every log needs to be here. Keep the log that explains a change, name the tu
 
 | Log | Tune in the ECU | What it shows |
 |---|---|---|
+| `firstdrive.mlg` | `step12` | **First drive on the new ECU,** 2026-12-20. 7.6 minutes, fully warm (192–203°F, fan on), up to 2,972 rpm, 14.8% throttle and about 81 kPa. One stall pulling away at 96.7 s with about 2% throttle; the wideband reads 7.3–7.9 for about 25 s after the restart, so 96–126 s is left out of the fuel numbers. Steady cruise is within about 5% of target nearly everywhere it reached. Step 13 was built from it |
+| `2026-12-20_16.25.53.mlg` | `step12` | **Step 12 test.** Warm-up from 111°F, then three blips at 180°F. Warm idle 14.17–14.26 against the 14.2 target. After a blip the idle valve lands at 32.9%, the engine is under 1,100 rpm in 1.5–2.0 s and the dip is gone (lowest 940–975 rpm) |
 | `2026-12-20_13.42.08.mlg` | `step11` | **Step 11 test.** Five blips to 3,800–4,300 rpm at 190–201°F. The idle valve lands at 34.5% and the engine is under 1,100 rpm in 1.9–2.1 s, with a dip to 729–862 rpm about 2.4 s after the throttle closes |
 | `2026-12-20_13.37.30.mlg` | `step10` | **Regulator hose-pull check,** after a hot restart (intake 97°F, fan on, 13.2 V). Hose on: AFR 15.5, MAP 33.0 kPa, pulse width 2.72 ms. Hose off and plugged, about 24–45 s: 14.4, 31.4 kPa, 2.54 ms. Hose back on: 15.3 |
 | `2026-12-20_13.26.19.mlg` | `step10`, then the pinned sweep tunes, then `step10` | **Pinned dead-time sweep on fresh oil.** Targets 13.0, 10.5, 15.5, then 13.0 again. Intercept 0.23–0.28 ms |

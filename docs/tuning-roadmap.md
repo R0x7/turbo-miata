@@ -12,10 +12,10 @@ The plan from first start to boost, in order. Checked items are done.
   - [x] AFR matches the gauge off idle (steady ~1,900 rpm, 2026-12-15)
 - [x] **Ignition timing check** (2026-12-13, Trigger Angle -19, CAS paint-marked)
   - [ ] Recheck at ~3,000 rpm
-- [ ] **Regulator hose-pull check, before the first drive** (added 2026-12-18; no gauge needed). **Run 2026-12-20: the mixture response passes** (fuel per millisecond up roughly 10% with the hose off). Still open: whether the hose and nipple were dry was not recorded. At warm idle, pull the vacuum hose off the fuel pressure regulator and plug the hose end. The wideband should go about 10% richer straight away (roughly 14.5 → 13.2) and come back when the hose goes on again. No change means the regulator is not seeing vacuum: fix that before logging. Look at and smell the hose end: fuel there means a torn regulator diaphragm, and no drive
+- [x] **Regulator hose-pull check, before the first drive** (added 2026-12-18; no gauge needed). **Run 2026-12-20: passes.** Fuel per millisecond up roughly 10% with the hose off, and the hose was dry. At warm idle, pull the vacuum hose off the fuel pressure regulator and plug the hose end. The wideband should go about 10% richer straight away (roughly 14.5 → 13.2) and come back when the hose goes on again. No change means the regulator is not seeing vacuum: fix that before logging. Look at and smell the hose end: fuel there means a torn regulator diaphragm, and no drive
 - [ ] **Idle and drivability**
   - [x] Idle hunt fixed (timing correction curve)
-  - [ ] Idle fuel. It read 14.0–14.2 warm on 2026-12-13, but 14.9 (cool intake) to 15.3–15.5 (heat-soaked) on 2026-12-20, against a 14.5 target, with a hunt of about ±50 rpm. Step 12 is written for it (2026-12-20), not loaded
+  - [x] Idle fuel. It read 14.0–14.2 warm on 2026-12-13, but 14.9 (cool intake) to 15.3–15.5 (heat-soaked) on 2026-12-20, against a 14.5 target, with a hunt of about ±50 rpm. Step 12 burned 2026-12-20: 14.2 against a 14.2 target, a steadier mixture and no dip after a rev; the rpm hunt is only a little smaller
   - [x] Idle screw set: 950 rpm at about 30% idle valve duty (2026-12-15)
   - [ ] Injector dead times checked on the car before the driving logs, two ways (no reliable published purple-top data; see [open-issues.md](open-issues.md)): idle AFR before and after the voltage-drop fix (done 2026-12-18: 14.75 → 14.5 for +0.84 V, roughly right), and a five-step mixture sweep at idle with a line fit (widened from a single AFR-target step on 2026-12-18). Swept twice on 2026-12-18, the second time with the idle valve pinned: the intercept came out at about 0.1 ms, which is not a real dead time, so the curve is unchanged. Repeated on fresh oil on 2026-12-20: about 0.25 ms, still not a dead time, so the oil was not the main cause. Left unresolved for the driving logs, where the pulses are longer; it no longer holds up the first drive (see [open-issues.md](open-issues.md))
   - [x] Idle hang after a rev: step 11 loaded and tested 2026-12-20 (under 1,100 rpm about 2 s after a blip, was about 5 s). Check a cold start, because the cold rows were left alone
@@ -24,10 +24,13 @@ The plan from first start to boost, in order. Checked items are done.
 - [x] **Oil and filter change before driving** (slight fuel smell in the oil, 2026-12-18; most likely from an earlier flood). Done 2026-12-20
 - [x] **Fix the voltage drop in the switched engine feed** (found 2026-12-15; fixed 2026-12-18 by replacing a cracked 80 A MAIN fuse and a corroded INJ fuse; 0.2–0.3 V left at idle; see [open-issues.md](open-issues.md))
 - [x] **Step 10 before the first drive** (burned 2026-12-18). Overboost protection to fuel cut only and the AFR-safety spark-kill time to 0 s, because the car has a catalytic converter (see [open-issues.md](open-issues.md))
-- [ ] **VE table.** Free-rev cells are within a few percent of target from idle to 3,000 rpm (2026-12-15). Next: gentle **off-boost** driving at light throttle and cruise, corrected from logs. The overboost cut sits at 115 kPa as a guard while this is done
+- [ ] **VE table.** Free-rev cells are within a few percent of target from idle to 3,000 rpm (2026-12-15). Gentle **off-boost** driving at light throttle and cruise, corrected from logs. The overboost cut sits at 115 kPa as a guard while this is done
+  - [x] First drive, 2026-12-20: within about 5% of target in the cells reached (idle, and 20–45 kPa around 1,500–2,900 rpm). Step 13 corrects 16 cells
+  - [ ] More drives for the cells not reached yet: 50–90 kPa, and 3,000–3,500 rpm
 - [ ] **Drivability pass, before any boost** (added 2026-12-18). Each from logs, in this order:
   - [ ] Accel enrichment: TPS-based, threshold set just above what a steady throttle produces, then the added pulse tuned from tip-ins (lean first means more, rich first means less). After the VE table, because it is added on top of it
-  - [ ] Overrun fuel cut: no bucking on lift-off, clean pick-up
+  - [ ] Overrun fuel cut: no bucking on lift-off, clean pick-up. On the first drive coasting read 11.0–11.9 with the cut flickering on and off
+  - [ ] Idle valve off idle (added 2026-12-20): with the throttle barely open it winds down from 28% to 19% in about 1.5 s, which probably makes a pull-away stall easier
   - [ ] Warm-up and afterstart enrichment, from one cold-start log per session
   - [ ] Closed-loop EGO back on, last, with small authority below 90 kPa and none in boost
 - [ ] **Safety sensors and protections.** Oil pressure and second coolant temp into the ECU, with timing pull or boost cut on low oil pressure or high coolant temp

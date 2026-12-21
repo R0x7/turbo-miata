@@ -4,7 +4,17 @@ Every change to the car and the tune, newest first. Tune file details are in [tu
 
 ## 2026-12-20
 
-**Oil changed, the dead-time test repeated, the regulator checked, step 11 loaded and step 12 written.** Full numbers in [sessions/2026-12-20.md](sessions/2026-12-20.md).
+Evening: **step 12 in, first drive on the new ECU, step 13 written from it.** Full numbers in [sessions/2026-12-20.md](sessions/2026-12-20.md).
+
+- **Regulator hose was dry** at the hose-pull check, so the regulator passes: right mixture response and no fuel in the hose.
+- **Step 12 loaded and burned** (`2026-12-20_step12-idle-fuel.msq`). Warm idle 14.17–14.26 against the 14.2 target (14.86 on step 10). The mixture swing at idle is nearly halved; the rpm swing is only a little smaller (about ±20 against ±23). After a blip the dip is gone: lowest 940–975 rpm, against 729–862 on step 11 alone.
+- **First drive,** 7.6 minutes, gentle: up to 2,972 rpm, 14.8% throttle, about 81 kPa. Coolant 192–203°F with the fan on. No overboost or lean-safety cut.
+- **One stall,** pulling away from a stop with about 2% throttle. The mixture was on target (13.9–14.3), so it was not fuel. A near-stall the same way earlier (304 rpm).
+- **The fuel table is close.** Over 205 s of steady running the mixture averaged within 1% of target, and nearly every cell reached was within about 5%. Rich: closed-throttle coasting (6–12%) and 25–30 kPa at 2,300 rpm (about 5%). Lean: 35–40 kPa at 1,500 rpm and the 2,900 rpm column at 35–45 kPa (5–6%). Almost no data above 50 kPa.
+- **Step 13 loaded and burned** (`2026-12-20_step13-ve-drive1.msq`): 16 VE cells moved by 1–6%, nothing else. Not yet run.
+- **Left for the drivability pass:** lean spikes to 16.3–17.9 on throttle openings, rich coasting (11.0–11.9) with the overrun fuel cut flickering, and the idle valve winding shut while the throttle is barely open.
+
+Earlier: **Oil changed, the dead-time test repeated, the regulator checked, step 11 loaded and step 12 written.** Full numbers in [sessions/2026-12-20.md](sessions/2026-12-20.md).
 
 - **Oil and filter changed** before the session.
 - **Pinned dead-time sweep repeated on fresh oil: almost no change.** From the 13.0 step to the 10.5 step the ECU commanded 20.7% more fuel and the mixture showed 15.7% more (19.2% and 14.0% on 2026-12-18). The line fit gives 0.23–0.28 ms, against 0.01–0.07 ms for the 2026-12-18 run put through the same script. Fuel in the old oil was not the main cause. The dead-time curve is unchanged.
