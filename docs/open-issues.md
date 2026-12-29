@@ -187,7 +187,21 @@ Found 2026-12-20 (`smallIdlehunt.mlg`, 181°F, step 10). The idle swings mostly 
 
 ### Fuel readings to correct
 
-**First drive, 2026-12-20** (`firstdrive.mlg`, steady samples only). Within about 5% of target nearly everywhere it reached. Step 13 moves 16 cells; the next drive checks them.
+**After five more drives, 2026-12-28** (steps 14, 15 and 16; numbers in [../sessions/2026-12-28.md](../sessions/2026-12-28.md)). The off-boost table is done for now. On the drive home (`2026-12-28_16.06.21.mlg`, step 16) steady running averaged 1.0% lean.
+
+| Where | Off target | |
+|---|---|---|
+| Idle | About 1% lean | Left alone |
+| 65–85 kPa at 2,000–3,600 rpm | Within 1.5% | Corrected in step 16 on thin data, then confirmed |
+| 42–55 kPa at 2,000–3,050 rpm | Within 4% | |
+| 2,750–3,050 rpm at 32–52 kPa | Was 8–9% lean on step 13; 1.5% at light load on step 14 | The dip in the 2,900 column, filled by steps 14 and 15 |
+| 1,150–1,650 rpm at 22–42 kPa, coasting down with the throttle closed | 6–10% lean with a 112–125°F intake; within 2–4% at 80–100°F | Heat soak, not the table. Not corrected |
+| 17–22 kPa right after an overrun fuel cut | Reads 8–15% lean | Not trusted: the AFR swings from 13 to 17.8 for several seconds after a cut. Left alone |
+| About 1,800 rpm at 75–110 kPa | About 5% lean on 2.5 s of data | +3% at 90 and 100 kPa in step 17 |
+| Heavy load under 2,000 rpm, and above 3,600 rpm | | Little or no data |
+| Above 100 kPa | 2–5% lean of a 12.5–12.8 target in about 11 s of unplanned boost | Base-map rows. To be redone in the first-boost tune |
+
+**First drive, 2026-12-20** (`firstdrive.mlg`, steady samples only). Within about 5% of target nearly everywhere it reached. Step 13 moved 16 cells. Kept for the record; the table above supersedes it.
 
 | Where | Off target | |
 |---|---|---|
@@ -203,9 +217,22 @@ Found 2026-12-20 (`smallIdlehunt.mlg`, 181°F, step 10). The idle swings mostly 
 
 Found 2026-12-20 on the first drive. One stall and one near-stall (304 rpm) pulling away from a stop with about 2% throttle. The mixture was on target, so it is not fuel. With the throttle barely open the idle valve winds down from 28% to 19% in about 1.5 s (11.8% in a cruise), which takes air away just as the clutch bites. Coming to a stop, revs dipped to 530–750 rpm nine times without stalling. For now: more throttle when pulling away. Look at the valve's off-idle behaviour in the drivability pass.
 
+**Cause found 2026-12-28: Close Delay, 3 s.** Every drive that day had near-stalls pulling away with 1–3% throttle (481–632 rpm). In 35 throttle openings across the logs the idle valve always reaches its closed position 3.0 s after the throttle passes 1%, whatever duty it starts from and whatever the revs are doing. Closed is 10.2% with the fan off, 11.8% with it on. The clearest case is at 85.8 s in `2026-12-28_15.54.09.mlg`: 31% to 12% while the revs fall to 504. The help text in the ECU's definition file says the timer waits until the revs are 200 above target; the logs do not show that.
+
+The dips when coming to a stop have the same cause. After about 3 s of driving the valve is fully closed, and when the clutch goes in it only creeps open through the closed-loop control as the revs fall (10% to 21% while the revs went from 1,350 to 536 on the drive home).
+
+**Fix: step 17,** Close Delay 3 → 0 s ("do not close", the starting value in [DIYAutoTune's closed-loop idle guide](https://www.diyautotune.com/support/closed-loop-idle-pwm/)). Loaded 2026-12-28 with the engine off; not yet run.
+
+To check on the next drive:
+
+- Pull-aways with light throttle, and stops.
+- Lift-offs in gear. With the valve staying open, manifold pressure on the overrun will rise from 15–18 kPa, perhaps to 20–25. The ECU counts it as overrun only below 20 kPa, so the overrun fuel cut may stop working and engine braking will be a little weaker. If so, raise the overrun threshold; idle sits at 32–33 kPa, so there is room.
+
 ### Lean on throttle opening, rich on the overrun
 
 Found 2026-12-20 on the first drive. Nineteen lean spikes to 16.3–17.9: 13 on a throttle opening from closed or nearly closed (accel enrichment was active on only 6), 4 at a steady light throttle and 2 after the overrun fuel cut. Coasting with the throttle closed reads 11.0–11.9 at 19–22 kPa and 2,000–2,500 rpm, with the overrun fuel cut flickering on and off. Both belong to the drivability pass, after the VE table.
+
+Seen again 2026-12-28: 17 lean spikes to 16.3–17.6 on the second drive, most on a throttle opening from closed with accel enrichment not active, or at 20–25 kPa while coasting. The coasting cells were leaned in steps 13 and 14 and now read within a few percent between fuel cuts.
 
 The free-rev readings below are from 2026-12-15.
 
@@ -222,13 +249,35 @@ Steady free-rev holds, fully warm, 2026-12-15 (wideband cross-check passed):
 
 No fuel change was made. These free-rev cells are barely used on the road, so they are left for the driving logs. The big lean readings from 2026-12-13 (15.5 at 1,350 rpm, 16.5 at 2,900 rpm) were taken with retarded timing, which raised MAP for the same revs.
 
+### Boost on part throttle, with untested boost rows
+
+Found 2026-12-28 (`2026-12-28_15.44.47.mlg`). On a drive aimed at 75–95 kPa the engine spent 10.8 s above 100 kPa in eight excursions, peaking at 101–122 kPa (up to about 3 psi) between 2,470 and 3,455 rpm. One was a full-throttle stab at 2,500 rpm; the rest were at 19–57% throttle. At 2,500–3,000 rpm the turbo reaches 100–114 kPa on only 18–30% throttle.
+
+- The 115 kPa overboost guard cut fuel three times (0.3–0.6 s each) and worked. Peaks above 115 kPa are overshoot past the cut.
+- In boost before the cuts: AFR 12.5–13.4 against a 12.5–12.8 target, spark 17.4–23.6°, intake 111–117°F, injector duty at most 33%.
+- Nothing in the log looks wrong. The log cannot show knock, there is no knock sensor, the fuel is 91 octane, and those spark and fuel rows are base-map values that had never run.
+
+Until the first-boost tune is in: stay under 100 kPa by the MAP gauge, lift at 95, no full throttle. The guard stays at 115 kPa.
+
+### ECU voltage lower than after the fuse fix
+
+Found 2026-12-28. The ECU read 13.0–13.5 V on every drive, mean 13.0–13.2, with the fan off as well as on. It read 13.7 V at idle on 2026-12-18 right after the fuses were replaced, and 13.3 V with the fan off on 2026-12-20. Not explained: the fan, lights or blower, a hot alternator, or the feed contact getting worse again. Check battery against diagnostic box +B with a meter at idle, with TunerStudio connected (target: under 0.3 V apart). The MAIN fuse bolts and the INJ socket were already on the list to look at.
+
+### A hot intake leans the idle and the low-flow cells
+
+Found 2026-12-28; first seen at idle on 2026-12-20. Over the afternoon the intake sensor climbed from 78°F to 125°F and the idle went from about 1% rich to 1.5% lean, while closed-throttle running at 1,150–1,650 rpm went from within 2–4% to 6–10% lean. At low air flow the sensor heat-soaks and reads hotter than the air actually reaching the cylinders, so the ECU's air-density correction takes out too much fuel. Not corrected in the VE table on purpose. Look at the intake-temperature correction against air flow with the warm-up work.
+
+### Idle hang around 140°F (minor)
+
+Found 2026-12-28. After a blip at 140°F coolant the engine takes 4.4 s to drop under 1,100 rpm (idle valve 37.2%), against 1.9 s at 153°F. The closed-loop initial-value table is interpolated there between the old cold rows and the warm rows changed in step 11. Trim the 100°F row when a cold-start log exists.
+
 ### Afterstart fuel (minor)
 
 After a hot start the mixture reads 15–16 for about 10 s before settling near 14.6. Harmless. Look at afterstart enrichment at the hot end when doing the warm-up work.
 
 ### Cooling at a long idle
 
-The fan switches on at 190°F and off at 185°F. At a long stationary idle coolant climbed to 202°F on 2026-12-13 and peaked at about 201°F on 2026-12-15 before coming back down with the fan running. On the first drive (2026-12-20) it ran 192–203°F with the fan on throughout.
+The fan switches on at 190°F and off at 185°F. At a long stationary idle coolant climbed to 202°F on 2026-12-13 and peaked at about 201°F on 2026-12-15 before coming back down with the fan running. On the first drive (2026-12-20) it ran 192–203°F with the fan on throughout. On 2026-12-28, over five drives with stops in between, 189–206°F.
 
 ## To verify
 
@@ -238,8 +287,13 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 - [x] Step 11 loaded and the idle checked after a rev, 2026-12-20
 - [x] Step 11 burned: it is part of step 12, which was burned 2026-12-20 (the ECU restarted on the first drive and still held it)
 - [x] Step 12 (idle fuel) loaded, burned and checked 2026-12-20: idle at 14.2, steadier mixture, rpm hunt only a little smaller
-- [ ] Step 13 (first VE correction) burned? Loaded and burned 2026-12-20 and the saved tune matches; the next drive log confirms it
-- [ ] Step 11 on a cold start: any idle hang during warm-up?
+- [x] Step 13 (first VE correction) active: the second drive log (2026-12-28) matches its table
+- [x] Steps 14 and 16 burned: the ECU restarted before the third drive and before the drive home and still ran them (2026-12-28)
+- [ ] Step 17 (Close Delay 0) in the ECU and burned? Loaded 2026-12-28 with the engine off; the saved tune matches. The next log confirms it
+- [ ] Pull-aways, stops and the overrun fuel cut on step 17
+- [ ] ECU voltage against the battery with a meter (13.0–13.2 V while driving on 2026-12-28)
+- [ ] Purge-hose pinch test at warm idle, for the dead-time question (suggested 2026-12-20, not yet done)
+- [ ] Step 11 on a cold start: any idle hang during warm-up? Partly checked 2026-12-28: fine at 153°F, 4.4 s at 140°F. Nothing below 115°F yet
 - [ ] Under-hood fuse positions 5 (ABS), 7 (AIR BAG, looks empty) and 10 (RETRACTOR, looks like a 20 A in a 30 A position): confirm on the car what is fitted and what belongs there
 - [x] Step 10 burned 2026-12-18 (overboost fuel cut only, AFR-safety spark-kill time 0 s)
 - [ ] Timing rechecked at ~3,000 rpm with Trigger Angle -19
@@ -251,7 +305,7 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 - [ ] Fuel pressure regulator type: is it boost-referenced 1:1?
 - [ ] Return line size (measure before buying fittings)
 - [ ] How high coolant gets at a long idle and on the road
-- [ ] Actual wastegate spring pressure (from the first boosted datalog)
+- [ ] Actual wastegate spring pressure (from the first boosted datalog). The unplanned boost on 2026-12-28 does not answer it: the 115 kPa cut stopped every excursion
 - [ ] Static compression ratio and exact ring gaps (the machine shop may have the figures)
 - [ ] Which timing belt is fitted: the Gates TCK179 kit belt (Feb 2025) or the Gates T179RB (April 2026)?
 - [ ] Some parts were listed by the vendor for a 1.6 car (valve cover gasket and seals, clutch master and slave). Confirm they went on this car

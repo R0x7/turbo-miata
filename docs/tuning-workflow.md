@@ -29,11 +29,28 @@ Rules:
 - The fan switches on at 190°F and off at 185°F. In the log, `portp` reads 4 while it runs, and the ECU voltage sits near 13.2 V instead of 13.6–13.7 V.
 - **A hot restart idles lean.** On 2026-12-20, two minutes after a hot restart (intake heat-soaked to 97°F, fan on), the idle read 15.3–15.5 where it had read 14.9 with a 76°F intake. The ECU's air-density correction accounts for about 2% of that.
 - The "Engine" field is a bit field: 1 = running, 2 = cranking, 4 = afterstart enrichment, 8 = warm-up, 16 = accel enrichment, 32 = decel.
+- **The idle valve's closed position is 10.2% duty with the fan off and 11.8% with it on.**
 - Watch for lost-sync events. A count that appears at a stall is the stall itself, not a trigger fault.
 
 ## A good fuel-tuning log
 
 Fully warm, then: idle 30 s, steady holds at 1,500 / 2,000 / 2,500 / 3,000 rpm, back to idle.
+
+## Correcting the fuel table from a drive
+
+How steps 14 to 16 were made (2026-12-28):
+
+1. **Keep only steady samples.** MAP within 3 kPa, rpm within 150 and throttle within 1.5% over the previous 0.8 s, fully warm, with no accel enrichment, decel or fuel cut in that window. Read the AFR 0.3 s later and compare it with the target at the sample.
+2. **Spread each sample over the four cells around it,** with the same weights the ECU uses to interpolate (weighted by each cell's VE), and fit all the cell corrections together. Booking each sample to its nearest cell under-corrects when the driving sits between two columns; that is how the dip at 2,900 rpm survived step 13.
+3. **Scale by how much data a cell has:** nothing under 1 s of weight, the full correction at 5 s. Drop anything under 1.5% and cap a single step at 8%.
+4. **Leave idle samples out** of the fit. The idle cells are set separately.
+5. When the driving is too unsteady for that filter, a looser one (MAP within 6 kPa, rpm within 250, throttle within 4% over 0.6 s) shows the direction. Say so when a change rests on it.
+
+Things that fool it:
+
+- **After an overrun fuel cut the wideband swings for several seconds** (13 to 17.8). Throw out closed-throttle samples that follow a cut.
+- **A hot intake leans the low-flow end.** Readings taken with the intake sensor above about 110°F are 2–3% lean at idle and more when coasting. Do not correct the table for them.
+- **A rising MAP reads a little lean,** because the target gets richer with load and the wideband lags. Check that samples with MAP flat or falling agree before believing it.
 
 ## A hot-restart log
 

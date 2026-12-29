@@ -2,6 +2,23 @@
 
 Every change to the car and the tune, newest first. Tune file details are in [tunes/README.md](tunes/README.md).
 
+## 2026-12-28
+
+**Five drives, three fuel-table corrections, first boost by accident, and the pull-away stall explained.** Full numbers in [sessions/2026-12-28.md](sessions/2026-12-28.md).
+
+- **Step 13 confirmed running,** then driven for 12 minutes. Lean by 7–9% around 2,900 rpm at light to medium load (a dip in the table that step 13 only half filled), rich by 9–13% coasting with the throttle closed, within 2% around 2,300 rpm.
+- **Step 14 burned** (`2026-12-28_step14-ve-drive2.msq`): 19 VE cells. The corrections are now fitted across the four cells around each sample instead of booking each sample to its nearest cell. The light-load lean spot at 2,900 rpm went from 9% to 1.5%.
+- **Step 15 loaded** (`2026-12-28_step15-ve-drive3.msq`): 6 VE cells, for 2,450–3,300 rpm at 42–65 kPa, which was still 3–7% lean.
+- **First boost on this ECU, not planned.** On a drive aimed at 75–95 kPa the engine spent about 11 s above 100 kPa, peaking at 122 kPa (about 3 psi), once at full throttle. The 115 kPa guard cut fuel three times and worked. AFR in boost 12.5–13.4 against a 12.5–12.8 target, spark 17–24°, injector duty at most 33%. Nothing looks wrong in the log, but it cannot show knock, and that part of the spark table is untested. At 2,500–3,000 rpm the turbo reaches 100–114 kPa on 18–30% throttle.
+- **Step 16 burned** (`2026-12-28_step16-ve-drive4.msq`): 9 VE cells at 70–110 kPa, 2–4.4% richer. Applied on thin data because every heavy-load band read lean.
+- **The fuel table off boost is done for now.** On the drive home steady running averaged 1.0% lean; 65–85 kPa from 2,000 to 3,600 rpm is within 1.5% and the mid range within 4%. What is left reads lean only with a hot intake (112–125°F), which is a temperature-correction question and not a table one.
+- **Pull-away stall explained.** The idle valve shuts over exactly 3 s every time the throttle opens, so it takes idle air away as the clutch bites. The setting is Close Delay. The same thing causes the dips when coming to a stop.
+- **Step 17 written and loaded, not yet run** (`2026-12-28_step17-idle-pullaway.msq`): Close Delay 3 → 0 s, plus two VE cells at 1,800 rpm.
+- **Step 11 on a warming engine:** fine at 153°F (under 1,100 rpm in 1.9 s after a blip), a little hang left at 140°F (4.4 s).
+- **Wideband gauge matches TunerStudio at idle.**
+- **Noticed, not explained:** the ECU reads 13.0–13.2 V while driving, against 13.7 V after the fuse fix.
+- **Not done:** the cold start was not logged, and the purge-hose pinch test was skipped.
+
 ## 2026-12-20
 
 Evening: **step 12 in, first drive on the new ECU, step 13 written from it.** Full numbers in [sessions/2026-12-20.md](sessions/2026-12-20.md).

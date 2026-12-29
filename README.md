@@ -40,6 +40,12 @@ So far, the obvious explanation has usually been wrong.
 
 **Then I drove it.** The first drive on the new ECU was seven and a half minutes of light throttle on 2026-12-20. It stalled once pulling away with about 2% throttle. The mixture was on target, so it wasn't fuel; the log shows the idle valve closing as the throttle comes off idle, which probably doesn't help. The fuel table turned out to be close already: within about 5% of target nearly everywhere the drive reached, which wasn't far (light throttle, under 3,000 rpm). That log became a first correction of 16 cells.
 
+**Then five more drives in one afternoon.** On 2026-12-28 I'd drive for ten minutes or so, stop, have the log read and a corrected fuel table written, load it and go again. The first of those logs showed the table 7–9% lean around 2,900 rpm and too rich when coasting. The earlier correction had only half fixed that lean spot, and the reason was the method: each reading was being booked to its nearest cell in the table, when most driving sits between cells. Spreading each reading over the four cells around it fixed the spot in one pass. Three corrections later, the drive home averaged 1% off target.
+
+**I made boost by accident.** I was trying to hold 75–95 kPa to fill in the heavier-load cells, and it turns out that at 2,500 rpm this turbo is already past atmospheric at a quarter throttle or less. The log shows about eleven seconds in boost, up to about 3 psi, and the 115 kPa guard that was set for exactly this cut the fuel three times. The mixture was fine. The timing up there is still the untested base map, on 91 octane with no knock sensor, so I'm staying out of boost until the boost tune is written.
+
+**The pull-away stall has a cause.** Every one of those drives had a near-stall pulling away gently, always with the mixture on target. The logs show the idle valve shutting over exactly three seconds every time the throttle opens, 35 times out of 35, which takes idle air away just as the clutch loads the engine. It's a setting called Close Delay, and the ECU maker's own idle guide says to start with it at 0. That change is loaded, but I haven't driven on it yet.
+
 Most of these were found by going through a log sample by sample, not by guessing.
 
 ## Some ground rules
@@ -79,6 +85,7 @@ Factory and ECU documents:
 - [AMP MM9495 install guide](https://ampenginemanagement.com/blogs/mspnp-pro-documentation/pro-mm9495-installation)
 - [MS3Pro manual, firmware 1.6.1](https://cdn.shopify.com/s/files/1/0960/0014/7754/files/MS3Pro_User_Manual_Firmware_1.6.1_MSPNP.pdf)
 - [DIYAutoTune MSPNP-Pro MM9495 page](https://www.diyautotune.com/product/mspnppro-mm9495/)
+- [DIYAutoTune: MS3Pro closed-loop idle, PWM valve](https://www.diyautotune.com/support/closed-loop-idle-pwm/) (Close Delay of 0 as the starting value)
 
 Forum threads:
 
@@ -104,34 +111,37 @@ The rest of the threads from the 2026-12-18 search are summarized in the [change
 
 The goal is roughly 200 hp, but I'd rather have a car that's safe than hit a number. So boost stays on the wastegate spring (around 7 psi), with no boost controller and conservative timing. There's no knock sensor (I may revisit that) and the fuel is 91 octane, so timing in boost will stay well under the base map. The stock-size injectors are staying for now, which caps the boost phase at 5,500 rpm.
 
-Boost is a long way off. First I need to keep driving gently to fill in the fuel table, sort out drivability, check fuel pressure with a gauge and do a boost leak test. Then boost comes in small steps. The full order is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
+Boost on purpose is still a way off. The fuel table off boost is done for now. Next is drivability, then a fuel pressure check with a gauge, a boost leak test and a conservative first-boost tune. Then boost comes in small steps. The full order is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
 
 This isn't a professional tune and there's no dyno. If something in here looks wrong to you, it might be.
 
 ## Current status
 
-_Last updated: 2026-12-20_
+_Last updated: 2026-12-28_
 
 | | |
 |---|---|
-| Running? | **Starts hot and cold without throttle, idles on target and drives.** First drive on the new ECU 2026-12-20: 7.6 minutes off boost, one stall pulling away (about 300 miles of break-in before that were on the old piggyback) |
-| Warm idle | ~950 rpm, swinging about ±30 rpm. AFR 14.2 against a 14.2 target since step 12 |
-| Fuel table | Within about 5% of target in the light-load cells reached on the first drive. Almost no data above 50 kPa yet. First correction (step 13) is in |
+| Running? | **Starts hot and cold without throttle, idles on target and drives.** Six drives on the new ECU so far (2026-12-20 and 2026-12-28), about 50 minutes in all. One stall on the first, and near-stalls pulling away on every one since; the cause is found (about 300 miles of break-in before that were on the old piggyback) |
+| Warm idle | ~950 rpm, swinging about ±30 rpm. AFR within about 1% of the 14.2 target; up to 1.5% lean with a hot intake |
+| Fuel table | **Done for now off boost** (steps 13–16). On the last drive steady running averaged 1% lean: within 1.5% at 65–85 kPa from 2,000 to 3,600 rpm, within 4% in the mid range. Little data under 2,000 rpm at heavy load or above 3,600 rpm. The boost rows are untested |
 | Ignition timing | Verified with a timing light, Trigger Angle **-19**, on "Use Table" |
-| Tune in the ECU | `2026-12-20_step13-ve-drive1.msq`, loaded and burned 2026-12-20. Not yet run |
-| Electrical | **Voltage drop fixed 2026-12-18.** A cracked 80 A main fuse and a corroded injector fuse were replaced. Battery 14.2–14.3 V, diagnostic box +B 14.0 V, ECU 13.7 V at idle |
+| Tune in the ECU | Most likely `2026-12-28_step17-idle-pullaway.msq`, loaded 2026-12-28 with the engine off and not yet run. The last tune driven is `2026-12-28_step16-ve-drive4.msq`, confirmed burned |
+| Electrical | **Voltage drop fixed 2026-12-18.** A cracked 80 A main fuse and a corroded injector fuse were replaced. Battery 14.2–14.3 V, diagnostic box +B 14.0 V, ECU 13.7 V at idle that day. On 2026-12-28 the ECU read 13.0–13.2 V while driving; to be rechecked with a meter |
 | Power goal | About 200 hp, safety first: wastegate spring only (~7 psi), no boost controller, conservative timing |
 | Fuel and limits | 91 octane (California pump premium). Catalytic converter fitted. No knock sensor for now (to be revisited). The 265 cc injectors stay for now, so the boost phase is limited to 5,500 rpm |
 | Oil | Changed 2026-12-20, after a slight fuel smell was found on 2026-12-18 (probably from an earlier flood) |
 | Injector dead time | Unresolved. Two pinned sweeps, before and after the oil change, give 0.1–0.25 ms, which is not a real dead time. The tune's curve is unchanged |
-| Boost | None yet. Base tune first |
+| Boost | **None on purpose.** About 11 s of unplanned boost on 2026-12-28, up to 122 kPa (about 3 psi), caught by the 115 kPa fuel-cut guard. Nothing wrong in the log, but the boost timing is untested. The turbo passes 100 kPa on 18–30% throttle at 2,500–3,000 rpm |
 
 ## Next steps
 
-1. **Second drive with a log running,** on step 13, for more of the VE table. More throttle to pull away. Steady holds of 10 s or so at about 2,000, 2,500, 3,000 and 3,500 rpm in third and fourth gear, some of them up a gentle hill or under mild acceleration so MAP sits at 50–90 kPa. No boost: the overboost cut is set to 115 kPa as a guard. Watch coolant. AFR safety is on: a lean stretch under load above 2,500 rpm stops the engine until the throttle is lifted.
-2. **Cold-start check of step 11.** Its cold rows were left alone, so look for an idle hang during warm-up.
-3. **Recheck timing at ~3,000 rpm** with Trigger Angle -19.
-4. **Drivability pass before any boost:** accel enrichment (lean spikes on throttle openings on the first drive), overrun fuel cut (rich coasting), the idle valve closing off idle, warm-up and afterstart, then closed-loop EGO back on.
+1. **Check which tune is in the ECU.** If TunerStudio reports a difference between the ECU and the project on connecting, step 17 was not burned.
+2. **Cold start with the log running** from before the key turns, for the cold rows of step 11 and the warm-up mixture.
+3. **Pull-aways and stops on step 17** (Close Delay 0), plus a few lift-offs in gear from about 3,000 rpm down to 1,500 to see whether the overrun fuel cut still works.
+4. **Stay under 100 kPa.** At 2,500 rpm and above that means less than about 18% throttle. The 115 kPa guard is still set.
+5. **The rest of the drivability pass:** accel enrichment (lean spikes on throttle openings), overrun fuel cut, warm-up and afterstart, the intake-temperature correction at low air flow, then closed-loop EGO back on.
+6. **Recheck timing at ~3,000 rpm** with Trigger Angle -19.
+7. **Before any more boost:** fuel pressure with a gauge, a boost leak test, and the first-boost tune (lower boost timing, richer boost rows, 5,500 rpm limit).
 
 Details for each are in [docs/open-issues.md](docs/open-issues.md) and [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
 
