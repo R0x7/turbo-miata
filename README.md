@@ -111,13 +111,13 @@ The rest of the threads from the 2026-12-18 search are summarized in the [change
 
 The goal is roughly 200 hp, but I'd rather have a car that's safe than hit a number. So boost stays on the wastegate spring (around 7 psi), with no boost controller and conservative timing. There's no knock sensor (I may revisit that) and the fuel is 91 octane, so timing in boost will stay well under the base map. The stock-size injectors are staying for now, which caps the boost phase at 5,500 rpm.
 
-Boost on purpose is still a way off. The fuel table off boost is done for now. Next is drivability, then a fuel pressure check with a gauge, a boost leak test and a conservative first-boost tune. Then boost comes in small steps. The full order is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
+Boost on purpose is still a way off. The fuel table off boost is done for now. Next is drivability, then a boost leak test and a conservative first-boost tune. Then boost comes in small steps. The full order is in [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
 
 This isn't a professional tune and there's no dyno. If something in here looks wrong to you, it might be.
 
 ## Current status
 
-_Last updated: 2026-12-28_
+_Last updated: 2026-12-29_
 
 | | |
 |---|---|
@@ -141,7 +141,7 @@ _Last updated: 2026-12-28_
 4. **Stay under 100 kPa.** At 2,500 rpm and above that means less than about 18% throttle. The 115 kPa guard is still set.
 5. **The rest of the drivability pass:** accel enrichment (lean spikes on throttle openings), overrun fuel cut, warm-up and afterstart, the intake-temperature correction at low air flow, then closed-loop EGO back on.
 6. **Recheck timing at ~3,000 rpm** with Trigger Angle -19.
-7. **Before any more boost:** fuel pressure with a gauge, a boost leak test, and the first-boost tune (lower boost timing, richer boost rows, 5,500 rpm limit).
+7. **Before any more boost:** a boost leak test and the first-boost tune (lower boost timing, richer boost rows, 5,500 rpm limit). The fuel pressure gauge check is optional since 2026-12-29: worth doing when convenient, for the real base pressure and a leak-down reading.
 
 Details for each are in [docs/open-issues.md](docs/open-issues.md) and [docs/tuning-roadmap.md](docs/tuning-roadmap.md).
 

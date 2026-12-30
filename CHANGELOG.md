@@ -2,6 +2,16 @@
 
 Every change to the car and the tune, newest first. Tune file details are in [tunes/README.md](tunes/README.md).
 
+## 2026-12-29
+
+**The fuel pressure gauge check is no longer a gate before boost.** A decision, with no work on the car and no tune change.
+
+- **Why:** the hose-pull check on 2026-12-20 already showed the regulator follows manifold pressure, a static test at idle cannot show the pump falling behind under load, and the wideband, the lean-safety cut and the staged approach to boost cover what is left.
+- **What only a gauge still tells:** the real base pressure (the injector limit assumes about 43.5 psi; the key-on prime read about 40) and a leak-down reading, which would point to a weeping injector in the dead-time question. So it stays on the list as worth doing when a loaner gauge is to hand.
+- **Dropped:** the 7 psi step with a bicycle pump.
+- **Still required before boost on purpose:** the boost leak test, the first-boost tune and the staged approach.
+- **Not measured:** that the regulator follows boost the way it follows vacuum. The staged boost logs will show it.
+
 ## 2026-12-28
 
 **Five drives, three fuel-table corrections, first boost by accident, and the pull-away stall explained.** Full numbers in [sessions/2026-12-28.md](sessions/2026-12-28.md).
