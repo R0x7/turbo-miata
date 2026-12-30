@@ -4,7 +4,24 @@ Every change to the car and the tune, newest first. Tune file details are in [tu
 
 ## 2026-12-29
 
-**The fuel pressure gauge check is no longer a gate before boost.** A decision, with no work on the car and no tune change.
+**The cold start logged, the stop and pull-away dips fixed at the second attempt, and the voltage drop back.** Full numbers in [sessions/2026-12-29.md](sessions/2026-12-29.md).
+
+- **Step 17 was burned** (Close Delay 0); the cold-start log shows the ECU booting with it.
+- **Cold start at 61°F logged for the first time since the idle work: clean.** Fires within about a second, flares to 2,045 rpm, on the 1,100 rpm target by about 13 s.
+- **The warm-up idle runs fast with the idle valve fully closed:** 20–140 rpm over target from about 95 to 180°F after a cold start. Below about 22–25% duty the valve does nothing, so the air is coming from somewhere else. Not explained; it fades once the engine is heat-soaked.
+- **After a blip on a warming engine the idle takes 5–6 s to settle** at 100, 121 and 141°F (3.7 s hot). The valve lands at 37–46% where the engine needed 22% or less.
+- **Voltage drop back:** 14.4 V at the battery, 13.56–13.6 V at diagnostic box +B, 13.3 V at the ECU, engine idling with the fan off. About 0.8 V lost, against 0.2–0.3 V after the fuses were replaced on 2026-12-18.
+- **New main relay fitted** (the aftermarket copy). **No change in the readings.** The 80 A main fuse reads 0 V across it. The injector fuse could not be probed.
+- **Charcoal canister vacuum line found disconnected, with the engine-side nipples capped.** No leak, and no purge vapour reaching the intake, so that is ruled out of the dead-time question and the pinch test is dropped.
+- **Step 17 driven: the dips stayed.** Eight clutch-in stops fell to 392–725 rpm and three pull-aways to 504–687. With the valve left open, coasting sits at 20–28 kPa, above the 20 kPa overrun threshold, so the ECU classed the engine as idling and shut the valve itself. The overrun fuel cut worked for only about 8 s of the drive.
+- **Step 18 loaded and driven** (`2026-12-29_step18-overrun-threshold.msq`): overrun MAP threshold 20 → 30 kPa, and the highest speed at which fuel returns after a cut 1,400 → 1,700 rpm. **Clutch-in stops now bottom out at 801–965 rpm and road pull-aways at 895–1,091.** The overrun fuel cut works again (116 s of the drive). Burn not confirmed.
+- **Side effect of step 18:** neutral blips undershoot to 676–817 rpm before recovering. **Step 19 written, not loaded** (`2026-12-29_step19-fuel-cut-delay.msq`): fuel-cut delay 0.5 → 1.0 s.
+- **Parking-speed clutch work** pulled the engine down to 351 rpm once, with the idle valve open throughout.
+- **Headlights:** switching them off at idle dropped manifold pressure from 33 to 31 kPa and sent the idle valve to its floor with the revs still 15–45 over target. With no electrical load the warm engine idles slightly high on the idle screw alone. The screw wants turning in a little.
+- **Fuel read 3–6% rich on the first drive (intake 76–92°F) and 1–3% rich an hour later (90–101°F),** on a table that read 1% lean on 2026-12-28 at 112–124°F. Read as the intake-temperature correction, not the table; not proven. No VE change.
+- **Tip-in still lean:** 15.3–17.6 on throttle openings.
+
+Earlier the same day: **the fuel pressure gauge check is no longer a gate before boost.** A decision, with no work on the car and no tune change.
 
 - **Why:** the hose-pull check on 2026-12-20 already showed the regulator follows manifold pressure, a static test at idle cannot show the pump falling behind under load, and the wideband, the lean-safety cut and the staged approach to boost cover what is left.
 - **What only a gauge still tells:** the real base pressure (the injector limit assumes about 43.5 psi; the key-on prime read about 40) and a leak-down reading, which would point to a weeping injector in the dead-time question. So it stays on the list as worth doing when a loaner gauge is to hand.

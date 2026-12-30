@@ -2,7 +2,19 @@
 
 ## Open faults
 
-### Voltage drop in the switched engine feed (fixed 2026-12-18)
+### Voltage drop in the switched engine feed (fixed 2026-12-18, back 2026-12-29)
+
+#### Back, 2026-12-29
+
+**Open again.** Engine idling, fan off, during a warm-up from cold:
+
+- **Meter:** 14.4 V across the battery; 13.56–13.6 V from diagnostic box +B to its ground, and the same to the chassis. About 0.8 V lost (0.2–0.3 V on 2026-12-18). The ground side is still good, so the loss is on the positive side.
+- **ECU:** 13.3 V at the same time (log `2026-12-29_17.30.58.mlg`). It reads about 0.3 V under +B, as on 2026-12-18, and about 1.1 V under the battery.
+- **New main relay fitted** (the aftermarket copy that was on hand): **no change in the readings.** The relay itself is not the cause.
+- **80 A MAIN fuse: 0 V across it** at idle. The INJ 30 A fuse could not be probed.
+- **What is left:** the INJ fuse and its socket, the relay socket terminals, and the white/green and white/red wires either side of the relay. The battery sits at a normal 14.4 V, and the alternator's sense wire is on white/green, which hints that the loss is after that point; that reasoning was wrong once before (2026-12-18), so it is a hint and no more.
+- **Next:** battery negative off, pull the INJ fuse and the relay, look at the contacts in both sockets for corrosion, browning or looseness, clean and tighten, and measure again.
+- **Why it matters:** this feed runs the fuel pump and the injectors, and the loss grows with load. It is to be fixed before any boost on purpose. If it cannot be found, the fuel pump's own battery-fed relay is back on the table.
 
 #### Fixed 2026-12-18
 
@@ -155,6 +167,8 @@ The MS3Pro manual says not to use spark cut for overboost on a car with a cataly
 
 Still not told apart: a real dead time shorter than the tune's 0.96 ms together with how these injectors behave at short pulses, a steady fuel source (a leaking injector; the regulator diaphragm is ruled out, since the hose-pull check passed and the hose was dry), or a wideband that compresses its readings. Idle data cannot separate them. **The curve stays as it is, and the question no longer holds up the first drive:** the driving logs have longer pulses, where a steady fuel source would nearly vanish and a dead-time error would not. The idle cells of the VE table will need redoing if the curve ever changes.
 
+**Purge vapour ruled out, 2026-12-29.** The charcoal canister's vacuum line was found disconnected, with the nipples on the engine side capped. Nothing from the canister reaches the intake, so it cannot be the steady fuel source, and the purge-hose pinch test is dropped.
+
 The record below is as written on 2026-12-18.
 
 Found 2026-12-18. Two mixture sweeps at warm idle, the second with the idle valve pinned, both say the fuel delivered at idle behaves like k × (pulse width − about 0.1 ms). The tune's dead time at that voltage is 0.97 ms, and 0.5–0.8 ms is normal for this kind of injector, so 0.1 ms is not a dead time. The mixture follows only about two-thirds of a commanded change. Tables and fits are in [../sessions/2026-12-18.md](../sessions/2026-12-18.md).
@@ -228,11 +242,22 @@ To check on the next drive:
 - Pull-aways with light throttle, and stops.
 - Lift-offs in gear. With the valve staying open, manifold pressure on the overrun will rise from 15–18 kPa, perhaps to 20–25. The ECU counts it as overrun only below 20 kPa, so the overrun fuel cut may stop working and engine braking will be a little weaker. If so, raise the overrun threshold; idle sits at 32–33 kPa, so there is room.
 
+**Step 17 driven 2026-12-29: not enough by itself.** The valve no longer shuts when the throttle opens. But with it held open, closed-throttle manifold pressure in gear is 20–28 kPa (about 21 at 1,800–2,400 rpm, 23–28 lower down), at or above the 20 kPa overrun threshold. This ECU decides between "idling" and "overrun" from that threshold, so it classed a coasting engine as idling, switched closed-loop idle on after its 1 s delay and wound the valve from about 30% to the 10.2% floor in 1–1.5 s. Eight clutch-in stops dipped to 392–725 rpm and three pull-aways to 504–687 (`2026-12-29_17.55.41.mlg`).
+
+**Fix: step 18,** overrun MAP threshold 20 → 30 kPa (and fuel back at 1,700 rpm instead of 1,400 on a fast fall). Driven the same day (`2026-12-29_18.11.54.mlg`): five clutch-in stops bottomed out at 801–965 rpm, six road pull-aways at 895–1,091, with the valve at 30–34.5% each time. **Fixed on the road.** Burn not confirmed.
+
+Left over:
+
+- **Parking-speed clutch work.** Slipping the clutch at 0.5–2.7% throttle pulled the engine down to 847, 691, 608 and 351 rpm at the end of that drive. Manifold pressure rose to 57–70 kPa, so it is clutch load with almost no throttle; the valve was open at 31–35% throughout. Nothing changed for it yet.
+- **A steady closed-throttle descent** at constant revs is not "decelerating", so the valve may still wind down there. Not seen yet.
+
 ### Lean on throttle opening, rich on the overrun
 
 Found 2026-12-20 on the first drive. Nineteen lean spikes to 16.3–17.9: 13 on a throttle opening from closed or nearly closed (accel enrichment was active on only 6), 4 at a steady light throttle and 2 after the overrun fuel cut. Coasting with the throttle closed reads 11.0–11.9 at 19–22 kPa and 2,000–2,500 rpm, with the overrun fuel cut flickering on and off. Both belong to the drivability pass, after the VE table.
 
 Seen again 2026-12-28: 17 lean spikes to 16.3–17.6 on the second drive, most on a throttle opening from closed with accel enrichment not active, or at 20–25 kPa while coasting. The coasting cells were leaned in steps 13 and 14 and now read within a few percent between fuel cuts.
+
+2026-12-29: every throttle opening still reads lean, 15.3–16.1 on the road pull-aways and 16.4–17.6 on neutral blips, with accel enrichment at 115–154%. The overrun fuel cut worked for only about 8 s of the step 17 drive (the overrun state flickered at 19–20 kPa) and for 116 s of the step 18 drive, where it now cuts on every lift-off and returns the fuel at about 1,250–1,290 rpm in gear. After a cut the mixture reads 14.5–15.6 for a moment.
 
 The free-rev readings below are from 2026-12-15.
 
@@ -249,6 +274,10 @@ Steady free-rev holds, fully warm, 2026-12-15 (wideband cross-check passed):
 
 No fuel change was made. These free-rev cells are barely used on the road, so they are left for the driving logs. The big lean readings from 2026-12-13 (15.5 at 1,350 rpm, 16.5 at 2,900 rpm) were taken with retarded timing, which raised MAP for the same revs.
 
+### Neutral blips undershoot (step 18 side effect)
+
+Found 2026-12-29. On step 18, three blips to about 3,100 rpm fell through to 676, 763 and 817 rpm before recovering to target in about 1.5 s; on step 17 they landed at 950–1,000. On the way down the engine now counts as on the overrun: fuel is cut from 0.5 s after the throttle closes until 1,700 rpm, and the idle advance (up to 30° at low manifold pressure) does not apply, so it arrives at idle speed still falling at 700–1,250 rpm per second. No stall. **Step 19 is written for it, not loaded:** fuel-cut delay 0.5 → 1.0 s, so a free-rev fall is over before the cut starts. If blips still undershoot with fuel on, the spark on the way down is the other half.
+
 ### Boost on part throttle, with untested boost rows
 
 Found 2026-12-28 (`2026-12-28_15.44.47.mlg`). On a drive aimed at 75–95 kPa the engine spent 10.8 s above 100 kPa in eight excursions, peaking at 101–122 kPa (up to about 3 psi) between 2,470 and 3,455 rpm. One was a full-throttle stab at 2,500 rpm; the rest were at 19–57% throttle. At 2,500–3,000 rpm the turbo reaches 100–114 kPa on only 18–30% throttle.
@@ -263,13 +292,30 @@ Until the first-boost tune is in: stay under 100 kPa by the MAP gauge, lift at 9
 
 Found 2026-12-28. The ECU read 13.0–13.5 V on every drive, mean 13.0–13.2, with the fan off as well as on. It read 13.7 V at idle on 2026-12-18 right after the fuses were replaced, and 13.3 V with the fan off on 2026-12-20. Not explained: the fan, lights or blower, a hot alternator, or the feed contact getting worse again. Check battery against diagnostic box +B with a meter at idle, with TunerStudio connected (target: under 0.3 V apart). The MAIN fuse bolts and the INJ socket were already on the list to look at.
 
+**Measured 2026-12-29: about 0.8 V between battery and +B.** The feed fault is back; see the first section on this page.
+
 ### A hot intake leans the idle and the low-flow cells
 
 Found 2026-12-28; first seen at idle on 2026-12-20. Over the afternoon the intake sensor climbed from 78°F to 125°F and the idle went from about 1% rich to 1.5% lean, while closed-throttle running at 1,150–1,650 rpm went from within 2–4% to 6–10% lean. At low air flow the sensor heat-soaks and reads hotter than the air actually reaching the cylinders, so the ECU's air-density correction takes out too much fuel. Not corrected in the VE table on purpose. Look at the intake-temperature correction against air flow with the warm-up work.
 
+**The other side of it, 2026-12-29:** on a cool evening the same table reads rich. Intake 76–92°F: idle 6% rich, cruise 1.5–6% rich. An hour later at 90–101°F: idle 1–3% rich, cruise 0–5% rich. On 2026-12-28 at 112–124°F it averaged 1% lean. The fuel commanded per kPa at idle is the same on both days. So the mixture moves by several percent more than the real air density does as the intake sensor reading changes, across the whole map and not only at low flow. Read as the intake-temperature correction; fuel pressure and the wideband are not ruled out. No VE change, since leaning the table on a cool day would leave it lean when hot.
+
 ### Idle hang around 140°F (minor)
 
 Found 2026-12-28. After a blip at 140°F coolant the engine takes 4.4 s to drop under 1,100 rpm (idle valve 37.2%), against 1.9 s at 153°F. The closed-loop initial-value table is interpolated there between the old cold rows and the warm rows changed in step 11. Trim the 100°F row when a cold-start log exists.
+
+**Cold-start log, 2026-12-29:** after a blip the valve lands at 46.3% at 100°F, 40.8% at 121°F and 36.8% at 141°F, and the idle takes about 5.1, 5.6 and 5.5 s to come back within 150 rpm of target (3.7 s hot, after three quick blips). No undershoot. The engine needed 22% or less at those temperatures that day. The cold rows are to be lowered together with the idle screw change below, since that moves every row.
+
+### Idle air with the valve shut (idle screw)
+
+Found 2026-12-29. Two things point the same way:
+
+- **After a cold start the idle runs fast with the valve on its 10.2% floor:** 1,069 rpm against 1,050 at 90–100°F, 1,037 against 984 at 120–130°F, 1,092 against 950 at 160–170°F, 1,032 against 950 at 170–180°F (`2026-12-29_17.30.58.mlg`, started at 61°F). On 2026-12-20 and 2026-12-28, in logs that began at 111–115°F, the same bands were on target with the valve at 17–31%. Air flow with the valve shut was about 14% higher than on 2026-12-28 at the same coolant temperature. The extra air fades as the engine heat-soaks. Where it comes from is not known.
+- **Fully warm with no electrical load the idle sits 15–45 rpm over target with the valve shut.** At the end of `2026-12-29_18.11.54.mlg` the headlights were switched off: manifold pressure fell from 33.2 to 31.0 kPa, and the valve wound from 30% to the floor over a minute while the revs stayed at 965–995. With headlights and fan on it needs 32–33%.
+
+The traces after blips show the revs following the valve down to about 22% duty and not at all between 22% and 10%. So the valve's working range starts at roughly 22–25%, and the 27–33% the idle screw was set for on 2026-12-15 is right at the bottom of it.
+
+**To do:** fully warm, headlights and fan off, turn the idle air screw in until the valve sits at about 35–40% at 950 rpm. Then rewrite the landing (initial-value) table: warm rows up by the same amount, cold rows down from the base-map values.
 
 ### Afterstart fuel (minor)
 
@@ -281,7 +327,7 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 
 ## To verify
 
-- [x] Where the voltage drop in the switched engine feed is: the MAIN and INJ fuses, replaced 2026-12-18 (0.2–0.3 V left). Test 6, the ignition switch plug, is still worth doing as a side check
+- [ ] Where the voltage drop in the switched engine feed is. The MAIN and INJ fuses were replaced 2026-12-18 (0.2–0.3 V left); **about 0.8 V again on 2026-12-29.** Not the main relay (swapped, no change), not the MAIN fuse (0 V across it). Next: the INJ fuse and socket, the relay socket, the wires either side. Test 6, the ignition switch plug, is still worth doing as a side check
 - [x] Oil and filter change before driving: slight fuel smell in the oil (2026-12-18). Done 2026-12-20
 - [x] Pinned dead-time sweep repeated on fresh oil (13.0, 10.5 and 15.5 steps), 2026-12-20. Almost no change; see the section above
 - [x] Step 11 loaded and the idle checked after a rev, 2026-12-20
@@ -289,11 +335,15 @@ The fan switches on at 190°F and off at 185°F. At a long stationary idle coola
 - [x] Step 12 (idle fuel) loaded, burned and checked 2026-12-20: idle at 14.2, steadier mixture, rpm hunt only a little smaller
 - [x] Step 13 (first VE correction) active: the second drive log (2026-12-28) matches its table
 - [x] Steps 14 and 16 burned: the ECU restarted before the third drive and before the drive home and still ran them (2026-12-28)
-- [ ] Step 17 (Close Delay 0) in the ECU and burned? Loaded 2026-12-28 with the engine off; the saved tune matches. The next log confirms it
-- [ ] Pull-aways, stops and the overrun fuel cut on step 17
-- [ ] ECU voltage against the battery with a meter (13.0–13.2 V while driving on 2026-12-28)
-- [ ] Purge-hose pinch test at warm idle, for the dead-time question (suggested 2026-12-20, not yet done)
-- [ ] Step 11 on a cold start: any idle hang during warm-up? Partly checked 2026-12-28: fine at 153°F, 4.4 s at 140°F. Nothing below 115°F yet
+- [x] Step 17 (Close Delay 0) burned: the ECU booted with it for the cold-start log on 2026-12-29
+- [x] Pull-aways, stops and the overrun fuel cut on step 17, 2026-12-29: the dips stayed and the fuel cut almost stopped. Step 18 fixed both on the road
+- [ ] Step 18 (overrun threshold 30 kPa) burned? Loaded and driven 2026-12-29; TunerStudio did not rewrite its saved tune. A difference reported at the next connect means it was not
+- [ ] Step 19 (fuel-cut delay 1.0 s): neutral blips landing at about 900 rpm or above, stops and pull-aways unchanged
+- [x] ECU voltage against the battery with a meter, 2026-12-29: battery 14.4 V, +B 13.6 V, ECU 13.3 V. The feed fault is back (first section)
+- [x] Purge-hose pinch test: dropped 2026-12-29. The canister line is disconnected and the nipples capped, so there is no purge flow to pinch
+- [x] Step 11 on a cold start, 2026-12-29: 5–6 s to settle after a blip at 100, 121 and 141°F. The cold rows are too high
+- [ ] Idle screw turned in so the no-load warm idle needs about 35–40% valve, then a new landing table
+- [ ] Where the extra idle air after a cold start comes from (valve shut, idle up to 140 rpm fast between 95 and 180°F)
 - [ ] Under-hood fuse positions 5 (ABS), 7 (AIR BAG, looks empty) and 10 (RETRACTOR, looks like a 20 A in a 30 A position): confirm on the car what is fitted and what belongs there
 - [x] Step 10 burned 2026-12-18 (overboost fuel cut only, AFR-safety spark-kill time 0 s)
 - [ ] Timing rechecked at ~3,000 rpm with Trigger Angle -19

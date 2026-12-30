@@ -88,7 +88,7 @@ Taken from receipts, July 2023 – July 2026. Totals include tax and shipping un
 
 ## Ordered 2026-12-17 for the voltage-drop fix
 
-Prices are as shown at ordering and are not in the totals above. On 2026-12-18 the new fuses were fitted, including the 80 A main fuse (the old one had been cracked), and fixed the drop. The aftermarket relay is kept as a roadside spare, not fitted.
+Prices are as shown at ordering and are not in the totals above. On 2026-12-18 the new fuses were fitted, including the 80 A main fuse (the old one had been cracked), and fixed the drop. The aftermarket relay was kept as a spare until 2026-12-29, when the drop was back at about 0.8 V; it was fitted that day and made no difference to the readings. The original relay is now the spare.
 
 | Vendor | Items | Price |
 |---|---|---|

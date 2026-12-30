@@ -23,13 +23,17 @@ Rules:
 - **Tune fuel only when fully warm.** Warm-up enrichment ends at about 172°F, and the mixture drifts richer as the engine warms even beyond what the enrichment accounts for.
 - **At warm idle on table timing the ECU commands about 14°,** so a timing light shows ~14°, not 10°.
 - **Cranking voltage is only 7.9–8.9 V at the ECU**, and cranking speed is 200–240 rpm. That figure includes the feed loss below, so the battery itself is probably nearer 9.5–10 V while cranking.
-- **The ECU reads about 1.3–1.7 V below the battery** with the engine running, because the feed it measures really is that low (open fault, 2026-12-15). The gap wanders: at the diagnostic box it was 0.45–0.95 V on 2026-12-17. Expect the ECU reading to rise to about 14 V once it is fixed. Key-on with the engine off it reads 10.5–10.8 V while the fuel pump primes and 11.6–12.0 V once the pump stops.
+- **The ECU reads below the battery,** because the feed it measures really is lower, and it sits about 0.3 V under the diagnostic box +B terminal on top of that. Battery to +B was 1.3–1.7 V on 2026-12-15, 0.2–0.3 V after new fuses on 2026-12-18 (ECU 13.7 V) and about 0.8 V again on 2026-12-29 (ECU 13.3 V with 14.4 V at the battery). An open fault; see [open-issues.md](open-issues.md). Key-on with the engine off it reads 10.5–10.8 V while the fuel pump primes and 11.6–12.0 V once the pump stops.
 - **`porteh` bit 16 is the fuel pump output:** on for the two-second prime at key-on, off until cranking, then on while the engine runs.
 - Idle AFR drifts from about 14.5 at 170°F to 14.1–14.2 at 184°F and above.
 - The fan switches on at 190°F and off at 185°F. In the log, `portp` reads 4 while it runs, and the ECU voltage sits near 13.2 V instead of 13.6–13.7 V.
 - **A hot restart idles lean.** On 2026-12-20, two minutes after a hot restart (intake heat-soaked to 97°F, fan on), the idle read 15.3–15.5 where it had read 14.9 with a 76°F intake. The ECU's air-density correction accounts for about 2% of that.
 - The "Engine" field is a bit field: 1 = running, 2 = cranking, 4 = afterstart enrichment, 8 = warm-up, 16 = accel enrichment, 32 = decel.
 - **The idle valve's closed position is 10.2% duty with the fan off and 11.8% with it on.**
+- **Below about 22–25% duty the idle valve does nothing.** In the traces after a blip the revs follow the duty down to about 22% and not at all from there to the 10.2% floor. A valve sitting on the floor with the idle over target means the engine has more air than it needs from elsewhere.
+- **"Engine in overrun" and "Engine idling" are the ECU's own state flags.** Closed-loop idle runs only in the idling state. If a coasting engine shows as idling, the idle control will wind the valve shut (2026-12-29).
+- **Electrical load shows in the idle.** Switching the headlights off at a warm idle dropped manifold pressure from 33 to 31 kPa and raised the ECU voltage from 13.1 to 13.4 V.
+- **Log file names use the laptop's clock,** which runs an hour ahead of local time.
 - Watch for lost-sync events. A count that appears at a stall is the stall itself, not a trigger fault.
 
 ## A good fuel-tuning log
